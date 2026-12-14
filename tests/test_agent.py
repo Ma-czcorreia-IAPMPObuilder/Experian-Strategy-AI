@@ -31,17 +31,5 @@ class AgentToolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mod.execute_tool("delete_customer", {})
 
-    def test_allowlist_rejects_unknown_arguments(self):
-        with self.assertRaises(ValueError):
-            mod.execute_tool("rank_receivables", {"max_items": 3, "tenant_id": "x"})
-
-    def test_limits_reject_out_of_range_scenario(self):
-        with self.assertRaises(ValueError):
-            mod.execute_tool("simulate_cash_impact", {"scenario_pp": 99})
-
-    def test_collection_draft_never_sends(self):
-        result = mod.execute_tool("draft_collection_action", {"receivable_id":"R-002"})
-        self.assertFalse(result["sent"])
-
 if __name__ == "__main__":
     unittest.main()

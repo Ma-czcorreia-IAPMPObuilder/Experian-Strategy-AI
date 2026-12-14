@@ -28,9 +28,3 @@ A chave é configurada somente no ambiente do servidor, nunca em `index.html`.
 - Windows PowerShell: `$env:OPENAI_API_KEY="sua-chave"; $env:OPENAI_MODEL="gpt-4o-mini"; py -3 server.py`
 - macOS/Linux: `export OPENAI_API_KEY="sua-chave"; export OPENAI_MODEL="gpt-4o-mini"; python3 server.py`
 Sem chave, a aplicação continua no modo determinístico local. Confirme `/api/health` antes da demo. Não compartilhe a chave nem a inclua no ZIP/Git.
-
-## Deploy Vercel
-Defina `simulador_local` como Root Directory. As funções serverless Python estão em `api/agent.py`, `api/selic.py` e `api/health.py`; `vercel.json` define headers básicos. Configure `OPENAI_API_KEY` como variável de ambiente server-side apenas se desejar ativar LLM tool calling. Faça redeploy após atualizar o Git. Teste os endpoints `/api/health`, `/api/selic` e `/api/agent`.
-
-## Avatar X atualizado
-O chat usa `assets/avatar_x/Avatar_X_2D_Principal.png` via wrappers SVG compatíveis; o painel de voz utiliza `Avatar_X_3D_Principal.png`. Os arquivos masters também estão em `../imagens/avatar_x/`.

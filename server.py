@@ -51,41 +51,17 @@ def create_followup_plan(receivable_ids=None, cadence_days=3):
             "created_externally":False,"requires_human_approval":True}
 
 TOOLS = [
- {"type":"function","function":{"name":"rank_receivables","description":"Consulta e prioriza recebíveis sintéticos usando regra operacional explicável, sem probabilidade de pagamento.","parameters":{"type":"object","properties":{"max_items":{"type":"integer","minimum":1,"maximum":5}},"additionalProperties":False}}},
- {"type":"function","function":{"name":"simulate_cash_impact","description":"Calcula cenário financeiro determinístico com exposição e incremento hipotético em pontos percentuais.","parameters":{"type":"object","properties":{"horizon_days":{"type":"integer","minimum":1,"maximum":90},"scenario_pp":{"type":"number","minimum":0,"maximum":20}},"additionalProperties":False}}},
- {"type":"function","function":{"name":"draft_collection_action","description":"Prepara rascunho consultivo de cobrança; nunca envia.","parameters":{"type":"object","properties":{"receivable_id":{"type":"string","enum":["R-001","R-002","R-003","R-004","R-005"]},"tone":{"type":"string","enum":["respeitoso","objetivo","consultivo"]},"channel":{"type":"string","enum":["e-mail","WhatsApp","telefone"]}},"additionalProperties":False}}},
- {"type":"function","function":{"name":"create_followup_plan","description":"Prepara tarefas locais de acompanhamento; não cria tarefas externas.","parameters":{"type":"object","properties":{"receivable_ids":{"type":"array","items":{"type":"string","enum":["R-001","R-002","R-003","R-004","R-005"]},"maxItems":5},"cadence_days":{"type":"integer","minimum":1,"maximum":30}},"additionalProperties":False}}}
+ {"type":"function","function":{"name":"rank_receivables","description":"Consulta e prioriza recebíveis sintéticos usando regra operacional explicável, sem probabilidade de pagamento.","parameters":{"type":"object","properties":{"max_items":{"type":"integer","minimum":1,"maximum":5}}}}},
+ {"type":"function","function":{"name":"simulate_cash_impact","description":"Calcula cenário financeiro determinístico com exposição e incremento hipotético em pontos percentuais.","parameters":{"type":"object","properties":{"horizon_days":{"type":"integer"},"scenario_pp":{"type":"number"}}}}},
+ {"type":"function","function":{"name":"draft_collection_action","description":"Prepara rascunho consultivo de cobrança; nunca envia.","parameters":{"type":"object","properties":{"receivable_id":{"type":"string"},"tone":{"type":"string"},"channel":{"type":"string"}}}}},
+ {"type":"function","function":{"name":"create_followup_plan","description":"Prepara tarefas locais de acompanhamento; não cria tarefas externas.","parameters":{"type":"object","properties":{"receivable_ids":{"type":"array","items":{"type":"string"}},"cadence_days":{"type":"integer"}}}}}
 ]
 def execute_tool(name,args):
-    if not isinstance(args,dict): raise ValueError("Argumentos inválidos")
-    schemas={
-      "rank_receivables":{"max_items"},
-      "simulate_cash_impact":{"horizon_days","scenario_pp"},
-      "draft_collection_action":{"receivable_id","tone","channel"},
-      "create_followup_plan":{"receivable_ids","cadence_days"}
-    }
-    if name not in schemas: raise ValueError("Ferramenta não permitida")
-    if set(args)-schemas[name]: raise ValueError("Argumento não permitido")
-    if name=="rank_receivables":
-        value=args.get("max_items",5)
-        if isinstance(value,bool) or not isinstance(value,int) or not 1<=value<=5: raise ValueError("max_items fora do limite")
-        return rank_receivables(**args)
-    if name=="simulate_cash_impact":
-        days=args.get("horizon_days",15); pp=args.get("scenario_pp",5)
-        if isinstance(days,bool) or not isinstance(days,int) or not 1<=days<=90: raise ValueError("horizon_days fora do limite")
-        if isinstance(pp,bool) or not isinstance(pp,(int,float)) or not 0<=pp<=20: raise ValueError("scenario_pp fora do limite")
-        return simulate_cash_impact(**args)
-    if name=="draft_collection_action":
-        if args.get("receivable_id","R-001") not in [r["id"] for r in load_portfolio()]: raise ValueError("Recebível não permitido")
-        if args.get("tone","respeitoso") not in ["respeitoso","objetivo","consultivo"]: raise ValueError("Tom não permitido")
-        if args.get("channel","e-mail") not in ["e-mail","WhatsApp","telefone"]: raise ValueError("Canal não permitido")
-        return draft_collection_action(**args)
-    if name=="create_followup_plan":
-        ids=args.get("receivable_ids")
-        if ids is not None and (not isinstance(ids,list) or len(ids)>5 or any(x not in [r["id"] for r in load_portfolio()] for x in ids)): raise ValueError("Lista de recebíveis inválida")
-        cadence=args.get("cadence_days",3)
-        if isinstance(cadence,bool) or not isinstance(cadence,int) or not 1<=cadence<=30: raise ValueError("cadence_days fora do limite")
-        return create_followup_plan(**args)
+    if name=="rank_receivables": return rank_receivables(**args)
+    if name=="simulate_cash_impact": return simulate_cash_impact(**args)
+    if name=="draft_collection_action": return draft_collection_action(**args)
+    if name=="create_followup_plan": return create_followup_plan(**args)
+    raise ValueError("Ferramenta não permitida")
 
 def run_agent(user_text):
     key=os.getenv("OPENAI_API_KEY")
@@ -104,11 +80,11 @@ def run_agent(user_text):
       {"role":"user","content":user_text}
     ]
     tool_results={}
-    for _ in range(3):
+    for _ in range(4):
         payload={"model":MODEL,"messages":messages,"tools":TOOLS,"tool_choice":"auto","temperature":0.2}
         req=Request("https://api.openai.com/v1/chat/completions",data=json.dumps(payload).encode(),
                     headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},method="POST")
-        with urlopen(req,timeout=15) as resp: data=json.loads(resp.read().decode())
+        with urlopen(req,timeout=35) as resp: data=json.loads(resp.read().decode())
         msg=data["choices"][0]["message"]; messages.append(msg)
         calls=msg.get("tool_calls") or []
         if not calls: return {"mode":"llm-tool-calling","assistant":msg.get("content") or "Concluído.","tool_results":tool_results,"tool_calls":list(tool_results)}

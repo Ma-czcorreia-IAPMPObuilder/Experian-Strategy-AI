@@ -47,13 +47,13 @@ table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;colo
 </section>
 <section class="chatbox">
 <div class="card chat">
-<div class="chathead"><div class="avatar"><img src="/assets/avatar_x/X_01_ouvindo.svg" alt="Avatar X ouvindo"></div><div><strong>Converse com o X</strong><small>Pronúncia: “Éks” · Avatar X · Tool Calling executado no servidor</small></div><span class="pill" style="margin-left:auto">● Disponível</span></div>
+<div class="chathead"><div class="avatar"><img src="/assets/avatar_x/X_01_ouvindo.png" alt="Avatar X ouvindo"></div><div><strong>Converse com o X</strong><small>Pronúncia: “Éks” · Avatar X · Tool Calling executado no servidor</small></div><span class="pill" style="margin-left:auto">● Disponível</span></div>
 <div id="messages"><div class="bubble user">Tenho R$ 50 mil para pagar nos próximos 15 dias e vários clientes em atraso. Como posso melhorar meu caixa?</div>
 <div class="bubble bot">Entendi. Vou analisar os recebíveis, simular o impacto no caixa e preparar um plano priorizado. Nenhuma cobrança será enviada sem sua aprovação.</div></div>
 <div class="toolstatus" id="toolstatus"><span class="tool">rank_receivables</span><span class="tool">simulate_cash_impact</span><span class="tool">draft_collection_action</span><span class="tool">create_followup_plan</span></div>
 <div class="chat-input"><input id="prompt" placeholder="Digite sua pergunta para o X..." onkeydown="if(event.key==='Enter')askX()"><button class="btn" onclick="askX()">Enviar ↗</button><button class="btn secondary" onclick="startVoice()" title="Falar com X">🎙</button></div>
 </div>
-<div class="card voice-panel"><h2>Converse por voz com X</h2><div class="voice-orb"><img src="/assets/avatar_x/Avatar_X_3D_Principal.png" alt="Avatar X modelo 3D"></div><div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="card voice-panel"><h2>Converse por voz com X</h2><div class="voice-orb"><img src="/assets/avatar_x/X_03_orquestrando.png" alt="Avatar X em interação"></div><div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <p style="text-align:center">“Olá, sou o X (Éks). Posso analisar sua carteira, simular cenários e preparar ações para você aprovar.”</p>
 <div class="voice-controls"><button class="btn" onclick="startVoice()">🎙 Falar</button><button class="btn secondary" onclick="speakX()">🔊 Ouvir X</button></div><div class="small" style="color:#e7d9f8;text-align:center;margin-top:9px" id="voiceStatus">Voz depende do suporte do navegador.</div></div>
 </section>
@@ -86,7 +86,7 @@ const rows=[
 document.getElementById("receivables").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pill ${r[3]==='Alta'?'warn':''}">${r[3]}</span></td></tr>`).join("");
 function toast(t){let e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2800)}
 function addBubble(text,who="bot"){let d=document.createElement("div");d.className="bubble "+who;d.textContent=text;document.getElementById("messages").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"nearest"})}
-const avatarStates={"listening": "/assets/avatar_x/X_01_ouvindo.svg", "analyzing": "/assets/avatar_x/X_02_analisando.svg", "orchestrating": "/assets/avatar_x/X_03_orquestrando.svg", "recommending": "/assets/avatar_x/X_04_recomendando.svg", "safe": "/assets/avatar_x/X_05_seguro.svg"};
+const avatarStates={"listening": "/assets/avatar_x/X_01_ouvindo.png", "analyzing": "/assets/avatar_x/X_02_analisando.png", "orchestrating": "/assets/avatar_x/X_03_orquestrando.png", "recommending": "/assets/avatar_x/X_04_recomendando.png", "safe": "/assets/avatar_x/X_05_seguro.png"};
 function setAvatarState(state){const src=avatarStates[state]||avatarStates.safe;document.querySelectorAll('.chathead .avatar img,.voice-orb img').forEach(el=>el.src=src);}
 async function runTools(message="Analise minha carteira, simule o impacto e prepare um plano de acompanhamento."){
  setAvatarState("analyzing");
