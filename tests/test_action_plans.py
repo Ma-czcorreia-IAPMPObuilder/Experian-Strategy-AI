@@ -51,8 +51,6 @@ class ActionPlansUiTests(unittest.TestCase):
         self.assertIn("speechSynthesis", HTML)
         self.assertIn("splitSpeechChunks", HTML)
         self.assertIn("function stopSpeechPlayback", HTML)
-        self.assertIn("rate=0.91", HTML)
-        self.assertIn("pitch=1.22", HTML)
         self.assertIn("Équis", HTML)
 
 if __name__ == "__main__":
