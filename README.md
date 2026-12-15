@@ -1,30 +1,58 @@
-# Experian Strategy AI — simulador local revisado
+# Experian Strategy AI — atualização do agente X
 
-Agente X (pronúncia “Éks”) para triagem de recebíveis, simulação matemática de cenários e preparação de ações com aprovação humana.
+Aplicação web demonstrativa em português brasileiro, com páginas navegáveis, abas de conversa, avatar X, API serverless Python e fallback determinístico explicitamente identificado.
 
-## Rodar
-- Python 3.9+, sem dependências externas.
-- Windows: `INICIAR_WINDOWS.bat`
-- macOS/Linux: `chmod +x INICIAR_MAC_LINUX.sh && ./INICIAR_MAC_LINUX.sh`
-- Navegue para http://127.0.0.1:8000
+## Executar localmente
 
-## Modos do agente
-- Sem `OPENAI_API_KEY`: quatro funções reais e determinísticas executadas no servidor local.
-- Com `OPENAI_API_KEY` definida no ambiente do servidor: Chat Completions com tool calling, modelo opcional em `OPENAI_MODEL` (padrão `gpt-4o-mini`), limite de quatro ciclos e allowlist de ferramentas.
-- A chave nunca deve ser colocada no HTML/JavaScript. Configure apenas no terminal/ambiente do servidor.
-- Endpoint `GET /api/health` informa se LLM está configurado; `POST /api/agent` executa a jornada.
+```bash
+cd simulador_local
+python -m venv .venv
+# macOS/Linux
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+cp .env.example .env
+# Defina OPENAI_API_KEY e OPENAI_MODEL no ambiente; não coloque a chave no Git.
+python server.py
+```
 
-## API pública
-`GET /api/selic` consulta SGS 432 do Banco Central como contexto macroeconômico. Não é usada para estimar score ou probabilidade individual de pagamento.
+Abra `http://127.0.0.1:8000`. Sem `OPENAI_API_KEY`, a aplicação funciona em modo demonstrativo determinístico e mostra essa condição. Com a variável configurada no ambiente do servidor, o endpoint executa OpenAI Chat Completions com function calling.
 
-## Avatar X
-Cinco estados visuais: ouvindo, analisando, orquestrando, recomendando e seguro. A voz usa Web Speech API do navegador quando suportada; não é full-duplex.
+## Deploy Vercel
 
-## Limites
-Dados sintéticos. Nenhuma mensagem, pagamento ou alteração externa é executada. HITL registra somente uma decisão local. Deploy público, Git remoto, teste E2E e validação com PMEs ainda pendentes.
+O Root Directory do projeto deve ser `simulador_local`. O diretório `api/` contém `agent.py` (`POST /api/agent`) e `health.py` (`GET /api/health`). Configure em Project Settings → Environment Variables:
 
-## Habilitar LLM (opcional)
-A chave é configurada somente no ambiente do servidor, nunca em `index.html`.
-- Windows PowerShell: `$env:OPENAI_API_KEY="sua-chave"; $env:OPENAI_MODEL="gpt-4o-mini"; py -3 server.py`
-- macOS/Linux: `export OPENAI_API_KEY="sua-chave"; export OPENAI_MODEL="gpt-4o-mini"; python3 server.py`
-Sem chave, a aplicação continua no modo determinístico local. Confirme `/api/health` antes da demo. Não compartilhe a chave nem a inclua no ZIP/Git.
+- `OPENAI_API_KEY`: chave da API OpenAI (Production/Preview/Development conforme necessário)
+- `OPENAI_MODEL`: modelo habilitado para sua conta, por exemplo `gpt-4o-mini`
+
+Depois de alterar variáveis, gere novo deployment. Nunca use prefixos `VITE_`, `NEXT_PUBLIC_` ou equivalentes para a chave. Não versione `.env`.
+
+## Diagnóstico do Tool Calling
+
+1. Acesse `/api/health`. `openai_configured` deve ser `true` para chamadas reais.
+2. Faça uma solicitação simples no chat. Resposta com `mode=openai-tool-calling` confirma o caminho OpenAI; `deterministic-demo` indica ausência de chave no runtime.
+3. Se houver erro, consulte Vercel → Deployments → Functions → logs. O frontend exibe código de erro não sensível; o backend não devolve a chave nem o corpo completo da resposta do provedor.
+4. Verifique saldo/créditos, permissões do projeto, modelo habilitado, limites e variáveis aplicadas ao ambiente correto.
+
+## Ferramentas e limites
+
+- `rank_receivables`: priorização operacional transparente.
+- `simulate_cash_impact`: cálculo determinístico de cenário.
+- `draft_collection_action`: apenas prepara rascunho; não envia.
+- `create_followup_plan`: apenas prepara tarefas locais; não cria tarefas externas.
+
+O MVP usa dados sintéticos, não executa pagamentos, não envia mensagens, não altera cadastro e não toma decisões de crédito. Aprovação HITL é demonstrativa.
+
+## Voz e pronúncia
+
+O nome visual continua escrito `X`. Na síntese de fala, a transformação é aplicada somente ao token isolado `X`, que é pronunciado “Éks”; palavras como “execução”, “experiência” e “próximo” não são alteradas.
+
+## Testes
+
+```bash
+python -m unittest discover -s tests -v
+python -m py_compile server.py api/agent.py api/health.py
+```
+
+## Segurança
+
+Use somente variáveis de ambiente protegidas. Não registre prompt sensível, credenciais ou dados pessoais. Em produção, acrescente autenticação, rate limit, controle de orçamento, tracing e política de retenção conforme LGPD. O exemplo é um protótipo de case e não deve receber dados reais sem controles adicionais.
