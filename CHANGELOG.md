@@ -38,3 +38,11 @@
 - Adicionado feedback de resolução após respostas do agente e transição para suporte humano com a pergunta original pré-preenchida.
 - Adicionado endpoint `POST /api/handoff` com validação, consentimento, webhook HTTPS, token server-side e Idempotency-Key.
 - Protocolo local e status explícito impedem afirmar que o atendimento foi encaminhado sem confirmação do canal.
+
+
+## 2026-12-15 — estratégia de cobrança, voz mobile e casepack
+- Adicionada API determinística `POST /api/collections/strategy` com criticidade, score/rating/perfil simulados, canal elegível, régua, custo ilustrativo e mensagem consultiva.
+- Adicionada interface responsiva em Cobrança e Recebíveis para simular e revisar a melhor estratégia por título.
+- Voz do X segmentada em blocos curtos e serializados, com preferência por voz pt-BR, opção de parar e parâmetros expressivos.
+- Corrigido o vocabulário das métricas para “corte de análise” e instrução de execução para a raiz real do repositório.
+- Adicionado pacote organizado do case, pitch em 8 slides, roteiro de demo, Q&A, arquitetura, scale e avaliação independente indicativa.
