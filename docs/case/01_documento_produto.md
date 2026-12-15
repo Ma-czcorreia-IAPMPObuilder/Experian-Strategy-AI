@@ -1,0 +1,35 @@
+# Documento de Produto — Experian Strategy AI (PME)
+
+## Resumo executivo
+Copiloto financeiro para pequenas e médias empresas, com foco em recebíveis vencidos, priorização de cobrança e preservação do relacionamento com o cliente. O agente X transforma dados sintéticos e regras explicáveis em visão de criticidade, régua sugerida e rascunhos de comunicação para revisão humana.
+
+## Dor, persona e oportunidade
+**Persona primária:** proprietário, controller ou analista financeiro de PME que acumula atividades de faturamento, cobrança e gestão de caixa.
+
+**Dor:** a carteira é acompanhada de modo fragmentado; a priorização tende a ser manual, o canal nem sempre reflete o perfil de contato e o custo de cobrança pode superar o valor incremental esperado.
+
+**Job to be done:** “Quando tenho títulos vencidos, quero saber quem tratar primeiro, qual canal respeita o consentimento e qual sequência tem melhor custo-benefício, sem prejudicar a relação comercial.”
+
+## Tamanho e impacto (hipótese a validar)
+Hipótese bottom-up: 100 mil PMEs elegíveis, 20% com uso recorrente e 30 minutos poupados por empresa por semana. Isso equivale a 20 mil empresas × 0,5 hora × 52 semanas = **520 mil horas/ano de capacidade potencial**. Trata-se de sizing ilustrativo, não TAM validado nem resultado observado. Validar base elegível, frequência, baseline de horas e valor-hora em pesquisa/piloto.
+
+## Alternativas atuais
+Planilhas e ERP; régua fixa sem contexto; BPO de cobrança; operação manual por telefone/e-mail; dashboards sem recomendação acionável. O diferencial proposto é combinar explicabilidade, simulação de custo de canal, orientação consultiva e decisão humana em um fluxo único.
+
+## Solução e hipótese
+O X prioriza recebíveis; o endpoint determinístico calcula criticidade; associa perfil e score/rating sintéticos; considera canais elegíveis e custos unitários ilustrativos; sugere cadência e prepara mensagem consultiva.
+
+**Hipótese:** uma recomendação contextual com régua econômica, respeito ao consentimento e revisão humana reduz o tempo de preparação e o custo por contato efetivo, sem elevar reclamações, opt-out ou contatos indevidos.
+
+## Métricas
+**North Star:** planos de cobrança revisados por humano e cujo resultado foi conciliado.
+
+Indicadores: ativação; tempo até primeira estratégia; taxa de edição/rejeição; custo por estratégia e contato efetivo; promessa de pagamento; recuperação conciliada; reclamações/opt-out; ações externas sem aprovação (guardrail = zero).
+
+## Escopo
+**MVP:** dados sintéticos; painel de recebíveis; score/rating/perfil simulados; indicação de canal (sem dados reais de contato); régua; custo estimado; rascunho; aprovação/rejeição; explicação e logs técnicos.
+
+**Fora de escopo:** consultas privadas Serasa Experian; score oficial; concessão de crédito; negativação; envio real; pagamentos; integração CRM/ERP; alteração cadastral. Esses pontos exigem contratos, base legal, autenticação, qualidade de dados e governança específicos.
+
+## Critérios de sucesso do piloto
+Tempo de preparação reduzido versus baseline; ganho de cobertura da régua; custo por contato efetivo reduzido; qualidade da recomendação (aceitação/edição/rejeição); taxa de regularização conciliada; reclamações e opt-out sem piora. Medir por grupo de controle e cortes de análise definidos no desenho analítico.
