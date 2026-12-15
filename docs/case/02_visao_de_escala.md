@@ -21,3 +21,6 @@ Alucinação → tools determinísticas, limites e fontes; recomendação envies
 ## Domínio financeiro e risco explicável nesta release
 Os cálculos de fluxo, prestação e índice operacional são determinísticos no frontend, com premissas visíveis e dados sintéticos. O LLM não calcula juros, score, probabilidade de default ou risco. Evolução real deve mover regras para serviço testado no backend, usar conectores autorizados, versionar premissas e auditar alterações.
 Crédito real requer CET/tarifas completas, política da instituição, explicação formal de negativa e revisão especializada. Risco exige validação estatística, calibração, drift, viés, explicabilidade, contestação e governança.
+
+## Dashboard executivo e preferências
+Os widgets usam cálculos determinísticos e estados existentes: carteira sintética, premissas de caixa, sinais de risco, planos e recomendações. A consulta de status do backend e BCB/SGS ocorre sob demanda; indisponibilidade é mostrada sem mascarar erro. Visibilidade/ordem ficam em localStorage no dispositivo, sem nova API. Para uso multiempresa real, perfil autenticado e preferências sincronizadas exigiriam autenticação, segregação por tenant, RBAC e retenção definida.

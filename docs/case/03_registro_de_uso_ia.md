@@ -25,3 +25,6 @@
 
 ## Uso de IA e cálculos determinísticos — evolução financeira
 Cenário de caixa, prestação Price e índice operacional são determinísticos, mostram premissas e usam dados artificiais. A IA pode explicar cenários e estruturar perguntas/ações, sem decidir concessão, recusa, limite, cobrança ou contratação. A explicação de negativa é educativa e depende de hipótese escolhida pelo usuário; somente o credor confirma o motivo efetivo.
+
+## Uso de IA na Tela Inicial
+Os resumos, cobertura de liquidez, ordenação de recebíveis, índice operacional de risco, contagem de ações/recomendações e orientações dos widgets são determinísticos. Não são fatos inventados pelo LLM. O status do backend/BCB é consultado nos endpoints existentes. A IA não aprova ações, contrata crédito ou altera limites; CTAs direcionam o usuário para análise e decisão humana.

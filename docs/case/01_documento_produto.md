@@ -37,3 +37,6 @@ Tempo de preparação reduzido versus baseline; ganho de cobertura da régua; cu
 ## Evolução do produto — saúde financeira, crédito e risco
 A jornada conecta fluxo de caixa, recebíveis e estrutura de dívida. O painel apresenta cobertura de caixa de curto prazo, atraso relativo, concentração por cliente e cenários de recebimentos/saídas. O simulador compara custos nominais fictícios e oferece trilha educativa para organizar evidências após negativa.
 A área de Riscos explica sinais por cliente (dias em atraso, exposição e concentração), mitigação e consequências operacionais possíveis. O índice é heurística demonstrativa, não score de bureau, PD, perda esperada ou decisão automatizada.
+
+## Tela Inicial — cockpit de decisão da PME
+A Tela Inicial é a porta de entrada e consolida os sinais da jornada: caixa e cobertura de obrigações, principais exposições por cliente, risco operacional prioritário, cuidados de crédito/endividamento, ações e recomendações pendentes, status das integrações e governança. Cada painel combina indicador, contexto, orientação e CTA para aprofundamento na página lateral. O usuário pode ocultar/reexibir painéis e reorganizar a ordem de leitura. A preferência é local ao navegador; os indicadores são derivados dos mesmos dados sintéticos das páginas de domínio.

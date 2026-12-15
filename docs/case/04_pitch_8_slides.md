@@ -36,3 +36,6 @@ Produção depende de aprovação explícita do Product Owner e gates de seguran
 
 ## Atualização do pitch — visão financeira integrada
 Destacar que X conecta caixa, carteira de clientes e custo de dívida: cobertura das obrigações, cenários conservador/base/favorável, concentração e comparação de prestações. Demonstrar risco por cliente, fatores e mitigação. Reforçar que números são sintéticos e que X apoia, mas não substitui, decisão humana.
+
+## Abertura revisada — Tela Inicial
+Começar pelo cockpit executivo: explicar alerta de capital de giro e cobertura de obrigações, mostrar principais recebíveis e risco prioritário, depois conectar crédito, planos e decisões pendentes. Personalizar o painel ao vivo, ocultando/reexibindo um módulo e alterando sua ordem. Demonstrar o CTA que abre Financeiro, Análises de Riscos ou Planos. Reforçar que dados são sintéticos e a preferência fica no navegador.

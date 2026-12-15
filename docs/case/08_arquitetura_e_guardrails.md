@@ -45,3 +45,10 @@ flowchart TD
 - Taxa simulada não é oferta bancária nem taxa BCB atual.
 - Falha BCB deve informar indisponibilidade e oferecer Integrações.
 - Dados reais exigem origem autorizada, autenticação, minimização, segregação e auditoria.
+
+## Tela Inicial — arquitetura dos widgets
+- Widgets de leitura consomem os mesmos estados e funções determinísticas das páginas de domínio.
+- Preferências de visibilidade/ordem mantidas em localStorage, sob chave versionada.
+- CTAs usam navegação interna para Financeiro, Cobrança e Recebíveis, Riscos, Planos, Converse com X, Integrações e Métricas PM.
+- Atualização sob demanda usa apenas /api/health e /api/selic; HTTP 503 e payload indisponível são apresentados como indisponibilidade.
+- Não armazenar PII, credenciais ou dados financeiros sensíveis em localStorage. Dados reais exigem autenticação, autorização, isolamento e auditoria.
