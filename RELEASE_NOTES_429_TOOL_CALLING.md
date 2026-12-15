@@ -1,25 +1,22 @@
-# Release notes — correção do agente X e diagnóstico de integrações
+# Release notes — Agent X Reliability & Integrations · 15/12/2026
 
-## Alterações
-- Retry limitado para HTTP 429 transitório, respeitando `Retry-After` e backoff exponencial limitado.
-- Separação de erro de quota/billing (`openai_quota_exceeded`) e rate limit persistente (`openai_rate_limit_exceeded`). Erros de quota não são repetidos inutilmente.
-- Payload Responses API sem parâmetros de sampling desnecessários, reduzindo risco de incompatibilidade entre famílias de modelos.
-- Uso do modelo configurado no ambiente; fallback padrão do pacote atualizado para `gpt-6-luna`. A disponibilidade real do modelo precisa ser confirmada no projeto OpenAI.
-- Mensagens de erro mais amigáveis e rastreáveis, com orientação para configuração e fallback.
-- Endpoint `POST /api/agent/demo` para acionar fallback local explicitamente.
-- Endpoint `GET /api/brasilapi` para teste público de conectividade BrasilAPI/CNPJ com status e latência mínimos.
-- Página Integrações com botões de verificação de configuração, teste de APIs públicas e teste do Tool Calling.
-- Fala do nome próprio `X` como `Équis`, preservando a grafia `X` na interface; voz com pitch mais amigável e animação do avatar durante a fala.
+- OpenAI Responses API com Function Calling, modelo padrão `gpt-6-luna` e parâmetros de raciocínio/salida configuráveis.
+- Retry 429 apenas para `rate_limit_exceeded` / `slow_down`, respeitando `Retry-After`; quota, crédito e spend limits não são repetidos.
+- Códigos rastreáveis e mensagens amigáveis para `openai_credit_balance_exhausted`, `openai_project_spend_limit_exceeded`, `openai_rate_limit_wait_required`, entre outros; respostas trazem `request_id`, `fallback` e orientação HITL.
+- Fallback local explícito por `POST /api/agent/demo`.
+- Diagnóstico por `GET /api/health`; teste BrasilAPI por `GET /api/brasilapi`, com status, latência e amostra pública mínima; BCB/SGS 432 permanece contexto macroeconômico.
+- UI da integração exige evidência de tool name e tool result para classificar Tool Calling como real; modo deterministic-demo é indicado como fallback.
+- Grafia de tela preserva `X`; síntese pronuncia o nome próprio como “Équis”, com fala automática configurável e avatar fornecido animado durante fala.
+- Menu Planos de Ações mantém três casos editáveis, histórico local, aprovar, rejeitar, contrapropor e reavaliar.
 
-## Validação executada nesta versão
-- 8 testes unitários passaram, incluindo Tool Calling mockado, retry 429 e quota sem retry.
-- `py_compile` passou para `server.py` e módulos em `api/`.
-- `node --check` passou para o JavaScript extraído de `index.html`.
-- Testes HTTP locais passaram para `/api/health`, `/api/agent` em modo demo e `/api/agent/demo`.
+## Validação local
+- 22/22 testes unitários passaram.
+- `py_compile` e `node --check` passaram.
+- `/api/health`, `/api/agent/demo` e `/api/agent` em modo sem chave retornaram HTTP 200 local; o último respondeu `deterministic-demo`.
+- Pitch validado em 8 slides e 8 páginas PDF.
 
-## Não comprovado / pendente
-- Chamada real à OpenAI com a chave e o modelo do projeto Vercel.
-- Disponibilidade/compatibilidade do alias `gpt-6-luna` com Responses API e Tools na conta configurada.
-- Chamadas externas BCB/BrasilAPI no ambiente de Preview.
-- Build/deploy Vercel, logs remotos, branch, commit e Pull Request: não executados por falta de integração autenticada.
-- Produção: não alterada.
+## Não comprovado
+- Chamada real OpenAI no projeto Vercel, quota/Billing e logs remotos.
+- APIs públicas em Preview, Browser E2E e publicação Vercel.
+- Commit e Pull Request: branch remota foi criada; commit/PR pendentes.
+- Produção não alterada.

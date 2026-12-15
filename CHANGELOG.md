@@ -1,0 +1,19 @@
+# Histórico de evolução — Experian Strategy AI
+
+## 2026-12-15 — confiabilidade do agente, experiência X, integrações e HITL
+- Migração do caminho do agente para Responses API com Function Calling no pacote de referência.
+- Retry limitado para 429 transitório, usando `Retry-After` e backoff; quota/billing separado de rate limit.
+- Mensagens de erro amigáveis com código rastreável e fallback demonstrativo explícito, usando o mesmo helper no servidor local e no handler Vercel.
+- Inclusão de `POST /api/agent/demo` e `GET /api/brasilapi`.
+- Health check expõe modelo e configuração sem revelar segredo.
+- Voz usa `Équis` apenas na camada de fala, mantendo `X` escrito na interface; voz do navegador configurada com pitch mais lúdico.
+- Avatar X atualiza estado no painel de conversa e no painel de voz durante fala; layout reserva área de imagem para evitar sobreposição.
+- Menu Integrações apresenta teste de Tool Calling e APIs públicas com retorno de valores/latência.
+- Planos de Ações: três casos sintéticos, edição de ações, adição/remoção, duplicação, aprovação, rejeição com motivo e contraproposta, reavaliação e histórico local.
+- Mantidos dados sintéticos, guardrails e bloqueio de efeitos externos.
+
+## Limitações registradas
+- Disponibilidade de `gpt-6-luna` depende da conta/projeto OpenAI e precisa de teste real com as variáveis protegidas no Vercel.
+- `429 insufficient_quota` exige correção de billing/quota fora do código.
+- Persistência dos planos permanece local ao navegador; produção requer backend autenticado, tenant, RBAC e auditoria.
+- Voz usa Web Speech API, cuja voz e qualidade dependem das vozes instaladas no navegador/OS.

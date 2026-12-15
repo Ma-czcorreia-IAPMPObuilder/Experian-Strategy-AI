@@ -11,7 +11,18 @@ def check_brasilapi():
     try:
         with urlopen(req,timeout=8) as response:
             payload=json.loads(response.read().decode("utf-8"))
-            return {"name":"BrasilAPI · CNPJ","available":bool(payload),"status_code":response.status,"latency_ms":round((time.monotonic()-started)*1000),"test":"consulta pública de conectividade; dados pessoais/empresariais não são armazenados","returned_fields":["cnpj","razao_social"] if payload else []}
+            sample = {
+                "razao_social": payload.get("razao_social"),
+                "situacao_cadastral": payload.get("descricao_situacao_cadastral"),
+                "municipio": payload.get("municipio"),
+                "uf": payload.get("uf"),
+            }
+            sample = {key: value for key, value in sample.items() if value not in (None, "")}
+            return {"name":"BrasilAPI · CNPJ","available":bool(payload),"status_code":response.status,
+                    "latency_ms":round((time.monotonic()-started)*1000),
+                    "test":"consulta pública de conectividade; amostra resumida não é armazenada",
+                    "test_cnpj_masked":"00.000.000/0001-91",
+                    "sample_values":sample,"returned_fields":list(sample.keys())}
     except Exception as exc:
         return {"name":"BrasilAPI · CNPJ","available":False,"latency_ms":round((time.monotonic()-started)*1000),"error":"public_api_unavailable","message":"A BrasilAPI não respondeu ao teste. Tente novamente mais tarde."}
 

@@ -1,7 +1,7 @@
 """Vercel Python serverless endpoint for Experian Strategy AI.
 OpenAI Responses API function calling; deterministic demo is explicit and never claims LLM success.
 """
-import json, os, time, email.utils, urllib.request, urllib.error, uuid
+import json, os, time, email.utils, urllib.request, urllib.error, uuid, random
 from http.server import BaseHTTPRequestHandler
 
 MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
@@ -10,6 +10,14 @@ try:
 except (TypeError, ValueError):
     MAX_RATE_LIMIT_RETRIES = 2
 MAX_BODY = 20_000
+MAX_RETRY_WAIT_SECONDS = 8.0
+try:
+    MAX_OUTPUT_TOKENS = max(256, min(int(os.getenv("OPENAI_MAX_OUTPUT_TOKENS", "2048")), 8192))
+except (TypeError, ValueError):
+    MAX_OUTPUT_TOKENS = 2048
+REASONING_EFFORT = os.getenv("OPENAI_REASONING_EFFORT", "low")
+if REASONING_EFFORT not in {"none", "low", "medium", "high", "xhigh", "max"}:
+    REASONING_EFFORT = "low"
 
 PORTFOLIO = [
     {"id":"R-001","client":"Alfa Distribuidora","amount":24500.0,"days_overdue":28},
@@ -69,32 +77,49 @@ def demo_response(prompt):
              "draft_collection_action":draft_collection_action(),"create_followup_plan":create_followup_plan()}
     return {"ok":True,"mode":"deterministic-demo","assistant":"Sou X. Analisei a carteira sintética e executei as ferramentas locais. A exposição vencida é R$ 64.300. No cenário hipotético de +5 p.p., o impacto matemático incremental é R$ 3.215 em 15 dias. Isso não é previsão nem probabilidade de pagamento. Preparei rascunho e tarefas; nada foi enviado ou criado fora desta demonstração.","tool_results":results,"tool_calls":list(results),"notice":"Modo demonstrativo local: OPENAI_API_KEY não configurada no servidor."}
 
+class AgentFailure(RuntimeError):
+    """Falha do provedor com código seguro para o cliente e request ID rastreável."""
+    def __init__(self, code, retry_after=None):
+        super().__init__(code)
+        self.code = code
+        self.retry_after = retry_after
+
+
 def _retry_delay(headers, attempt):
-    """Respeita Retry-After e usa backoff limitado para rate limit transitório."""
+    """Lê Retry-After; quando ausente, aplica backoff exponencial com jitter."""
     raw = headers.get("Retry-After") or headers.get("retry-after")
     if raw:
         try:
-            return max(0.0, min(float(raw), 12.0))
+            return max(0.0, float(raw))
         except (TypeError, ValueError):
             try:
                 parsed = email.utils.parsedate_to_datetime(raw)
-                return max(0.0, min(parsed.timestamp() - time.time(), 12.0))
+                return max(0.0, parsed.timestamp() - time.time())
             except Exception:
                 pass
-    return min(1.5 * (2 ** attempt), 6.0)
+    return min(1.5 * (2 ** attempt) + random.uniform(0.0, 0.35), 6.0)
+
+
+BILLING_CODES = {
+    "insufficient_quota", "billing_hard_limit_reached", "credit_balance_exhausted",
+    "project_spend_limit_exceeded", "organization_spend_limit_exceeded",
+    "api_key_spend_limit_exceeded", "organization_usage_limit_exceeded"
+}
+TRANSIENT_RATE_CODES = {"rate_limit_exceeded", "rate_limit_error", "slow_down"}
 
 
 def _openai_request(payload, key, request_id):
-    """Executa chamada compatível com Responses API, com retry apenas para 429 transitório/5xx."""
+    """Responses API + retry controlado. Não repete falhas de quota/faturamento."""
     req = urllib.request.Request(
         os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/") + "/responses",
         data=json.dumps(payload).encode(),
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
                  "X-Client-Request-Id": request_id}, method="POST")
     attempt = 0
+    server_retry_count = 0
     while True:
         try:
-            with urllib.request.urlopen(req, timeout=45) as response:
+            with urllib.request.urlopen(req, timeout=40) as response:
                 return json.loads(response.read().decode())
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", "replace")[:2000]
@@ -103,25 +128,33 @@ def _openai_request(payload, key, request_id):
                 provider_code = err.get("code") or err.get("type") or "provider_error"
             except Exception:
                 provider_code = "provider_error"
+
             if exc.code == 429:
-                # Quota/billing não melhora com retry: retorna diagnóstico distinto.
-                if provider_code in ("insufficient_quota", "billing_hard_limit_reached"):
-                    raise RuntimeError("openai_quota_exceeded") from exc
-                if attempt < MAX_RATE_LIMIT_RETRIES:
-                    time.sleep(_retry_delay(exc.headers, attempt))
-                    attempt += 1
+                if provider_code in BILLING_CODES:
+                    raise AgentFailure("openai_" + provider_code) from exc
+                if provider_code in TRANSIENT_RATE_CODES and attempt < MAX_RATE_LIMIT_RETRIES:
+                    delay = _retry_delay(exc.headers, attempt)
+                    # Nunca tenta antes do Retry-After. Se exceder a janela síncrona,
+                    # devolve erro amigável e mantém o fallback disponível.
+                    if delay <= MAX_RETRY_WAIT_SECONDS:
+                        time.sleep(delay)
+                        attempt += 1
+                        continue
+                    raise AgentFailure("openai_rate_limit_wait_required", retry_after=round(delay)) from exc
+                raise AgentFailure("openai_rate_limit_exceeded") from exc
+
+            if exc.code == 503 and provider_code == "server_is_overloaded" and server_retry_count < 1:
+                delay = _retry_delay(exc.headers, 0)
+                if delay <= MAX_RETRY_WAIT_SECONDS:
+                    time.sleep(delay)
+                    server_retry_count += 1
                     continue
-                raise RuntimeError("openai_rate_limit_exceeded") from exc
-            if exc.code >= 500 and attempt < 1:
-                time.sleep(1.0)
-                attempt += 1
-                continue
-            raise RuntimeError(f"openai_http_{exc.code}:{provider_code}") from exc
+            raise AgentFailure(f"openai_http_{exc.code}_{provider_code}") from exc
         except (urllib.error.URLError, TimeoutError) as exc:
-            raise RuntimeError("openai_network_or_timeout") from exc
+            raise AgentFailure("openai_network_or_timeout") from exc
 
 
-def run_agent(prompt):
+def run_agent(prompt, request_id=None):
     key=os.getenv("OPENAI_API_KEY")
     if not key: return demo_response(prompt)
     instructions=("Você é X, copiloto financeiro de PMEs. Responda em português brasileiro. "
@@ -130,10 +163,11 @@ def run_agent(prompt):
       "Nunca afirme que enviou mensagens ou executou ações externas. Explique que os dados são sintéticos "
       "e exija aprovação humana para ações.")
     input_items=[{"role":"user","content":prompt}]
-    collected={}; request_id=str(uuid.uuid4())
+    collected={}; request_id=request_id or str(uuid.uuid4())
     for _ in range(5):
         payload={"model":MODEL,"instructions":instructions,"input":input_items,
-                 "tools":RESPONSES_TOOLS,"tool_choice":"auto"}
+                 "tools":RESPONSES_TOOLS,"tool_choice":"auto",
+                 "reasoning":{"effort":REASONING_EFFORT},"max_output_tokens":MAX_OUTPUT_TOKENS}
         data=_openai_request(payload,key,request_id)
         output=data.get("output") or []
         calls=[item for item in output if item.get("type")=="function_call"]
@@ -156,12 +190,55 @@ def run_agent(prompt):
             name=call.get("name")
             try: args=json.loads(call.get("arguments") or "{}")
             except json.JSONDecodeError: raise RuntimeError("openai_invalid_tool_arguments")
-            result=execute_tool(name,args); collected[name]=result
+            if not isinstance(args, dict): raise RuntimeError("openai_invalid_tool_arguments")
+            try:
+                result=execute_tool(name,args)
+            except (TypeError, ValueError) as exc:
+                raise RuntimeError("openai_invalid_tool_arguments") from exc
+            collected[name]=result
             call_id=call.get("call_id") or call.get("id")
             if not call_id: raise RuntimeError("openai_invalid_tool_call_id")
             input_items.append({"type":"function_call_output","call_id":call_id,
                                 "output":json.dumps(result,ensure_ascii=False)})
     raise RuntimeError("tool_call_iteration_limit")
+
+
+ERROR_MESSAGES = {
+    "openai_insufficient_quota":"A API respondeu, mas a conta/projeto informou quota insuficiente. Revise saldo, créditos, limites e a organização associada à chave. A análise demonstrativa continua disponível.",
+    "openai_billing_hard_limit_reached":"O limite de faturamento da conta foi atingido. O responsável deve revisar Billing/limites antes de tentar novamente.",
+    "openai_credit_balance_exhausted":"O saldo de créditos da API foi esgotado. Reponha créditos no projeto e depois repita o teste.",
+    "openai_project_spend_limit_exceeded":"O limite de gastos do projeto OpenAI foi atingido. Revise o spend limit do projeto.",
+    "openai_organization_spend_limit_exceeded":"O limite de gastos da organização OpenAI foi atingido. Solicite revisão ao administrador da organização.",
+    "openai_api_key_spend_limit_exceeded":"O limite de gastos da chave API foi atingido. Revise os limites da chave/projeto; não gere outra chave para contornar governança.",
+    "openai_organization_usage_limit_exceeded":"O limite mensal de uso da organização foi atingido. Solicite aumento de capacidade ou aguarde o ciclo de renovação.",
+    "openai_rate_limit_exceeded":"O serviço de IA está recebendo solicitações acima do limite. Aguarde, reduza a frequência e tente novamente. O modo demonstrativo está disponível.",
+    "openai_rate_limit_wait_required":"O provedor pediu uma espera maior que a janela segura desta chamada. Aguarde o intervalo indicado e tente novamente; o modo demonstrativo está disponível.",
+    "openai_network_or_timeout":"Não consegui alcançar o serviço de IA a tempo. Verifique a conectividade e tente novamente.",
+    "openai_empty_choices":"O serviço de IA respondeu sem conteúdo utilizável. Tente novamente ou use o modo demonstrativo.",
+    "openai_invalid_tool_arguments":"A IA retornou parâmetros inválidos para uma ferramenta. Nenhuma ação externa foi executada; tente reformular a solicitação.",
+    "openai_invalid_tool_call_id":"A resposta do provedor não trouxe identificador válido para a ferramenta. Nenhuma ação externa foi executada.",
+    "tool_call_iteration_limit":"A solicitação exigiu etapas demais. Divida-a em perguntas menores.",
+    "openai_http_400_invalid_request_error":"O provedor recusou o formato da chamada. Confira o payload Responses API, as ferramentas e os parâmetros aceitos pelo modelo.",
+    "openai_http_404_model_not_found":"O modelo configurado não foi encontrado ou não está habilitado para este projeto. Confirme OPENAI_MODEL no Vercel."
+}
+
+
+def public_error_payload(exc, request_id=None):
+    """Retorna somente diagnóstico seguro e orientação operacional ao cliente."""
+    code = getattr(exc, "code", str(exc).split(":", 1)[0])
+    payload = {
+        "ok": False,
+        "error": "agent_provider_failure",
+        "code": code,
+        "message": ERROR_MESSAGES.get(code, "Não foi possível concluir a chamada ao provedor de IA. O modo demonstrativo permanece disponível."),
+        "fallback": "deterministic-demo",
+        "human_review_required": True,
+        "request_id": request_id
+    }
+    retry_after = getattr(exc, "retry_after", None)
+    if retry_after is not None:
+        payload["retry_after_seconds"] = retry_after
+    return payload
 
 class handler(BaseHTTPRequestHandler):
     def _json(self,status,obj):
@@ -173,29 +250,20 @@ class handler(BaseHTTPRequestHandler):
     def do_POST(self):
         route=self.path.split('?')[0]
         if route not in ("/api/agent", "/api/agent/demo"): return self._json(404,{"error":"not_found"})
+        request_id = str(uuid.uuid4())
         try:
             length=int(self.headers.get("Content-Length","0"))
             if length<=0 or length>MAX_BODY: return self._json(413,{"error":"invalid_payload_size"})
             body=json.loads(self.rfile.read(length).decode()); prompt=str(body.get("message","")).strip()
             if not prompt: return self._json(400,{"error":"message_required"})
             if len(prompt)>3000: return self._json(400,{"error":"message_too_long"})
-            result=demo_response(prompt) if route=="/api/agent/demo" else run_agent(prompt)
+            result=demo_response(prompt) if route=="/api/agent/demo" else run_agent(prompt, request_id=request_id)
             if route=="/api/agent/demo": result["notice"]="Fallback demonstrativo solicitado. Nenhuma chamada OpenAI ou ação externa foi executada."
             return self._json(200,result)
-        except RuntimeError as e:
-            code=str(e).split(':',1)[0]
-            messages={
-              "openai_quota_exceeded":"A conexão com a IA respondeu, mas o projeto OpenAI está sem crédito ou atingiu o limite de gastos. A análise demonstrativa continua disponível; peça ao administrador para revisar Billing e limites.",
-              "openai_rate_limit_exceeded":"O serviço de IA está recebendo muitas solicitações neste momento. Aguarde alguns segundos e tente novamente. O modo demonstrativo pode ser usado enquanto isso.",
-              "openai_http_429":"O provedor limitou temporariamente a chamada (HTTP 429). Aguarde e tente novamente; se persistir, o administrador deve verificar quota, billing e limites do projeto OpenAI. Use o modo demonstrativo enquanto isso.",
-              "openai_network_or_timeout":"Não consegui alcançar o serviço de IA a tempo. Verifique a conectividade e tente novamente.",
-              "openai_empty_choices":"O serviço de IA respondeu sem conteúdo utilizável. Tente novamente ou use o modo demonstrativo.",
-              "openai_http_400":"A configuração da chamada foi recusada pelo provedor. Confira se o modelo selecionado aceita Responses API e ferramentas.",
-              "openai_http_404":"O modelo configurado não foi encontrado ou não está habilitado para este projeto. Confirme OPENAI_MODEL no Vercel.",
-              "openai_invalid_tool_arguments":"A IA retornou parâmetros inválidos para uma ferramenta. Nenhuma ação externa foi executada; tente reformular a solicitação.",
-              "tool_call_iteration_limit":"A solicitação exigiu etapas demais. Divida-a em perguntas menores."
-            }
-            return self._json(502,{"ok":False,"error":"agent_provider_failure","code":code,"message":messages.get(code,"Não foi possível concluir a chamada ao provedor de IA. O modo demonstrativo permanece disponível."),"fallback":"deterministic-demo","human_review_required":True,"request_id":locals().get('request_id')})
+        except (AgentFailure, RuntimeError) as e:
+            result = public_error_payload(e, request_id)
+            print(f"[agent] failure code={result['code']} request_id={request_id}")
+            return self._json(502, result)
         except (ValueError,TypeError,json.JSONDecodeError): return self._json(400,{"ok":False,"error":"invalid_request"})
         except Exception:
             return self._json(500,{"ok":False,"error":"agent_internal_error","message":"Falha interna ao executar o agente. Consulte os logs do servidor."})

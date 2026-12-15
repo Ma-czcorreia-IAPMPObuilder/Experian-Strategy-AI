@@ -3,10 +3,10 @@
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.request import urlopen, Request
 from pathlib import Path
-import json, os, sys
+import json, os, sys, uuid
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'api'))
-from agent import run_agent
+from agent import run_agent, public_error_payload
 PORT=int(os.getenv('PORT','8000'))
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT),**kwargs)
@@ -28,6 +28,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         route=self.path.split('?',1)[0]
         if route not in ('/api/agent','/api/agent/demo'): return self.send_json({'error':'not_found'},404)
+        request_id=str(uuid.uuid4())
         try:
             size=int(self.headers.get('Content-Length','0'))
             if size<=0 or size>20000: return self.send_json({'error':'invalid_payload_size'},413)
@@ -38,8 +39,11 @@ class Handler(SimpleHTTPRequestHandler):
             if route=='/api/agent/demo':
                 from agent import demo_response
                 result=demo_response(prompt); result['notice']='Fallback demonstrativo solicitado. Nenhuma chamada OpenAI ou ação externa foi executada.'; return self.send_json(result)
-            return self.send_json(run_agent(prompt))
-        except RuntimeError as e: return self.send_json({'ok':False,'error':'agent_provider_failure','code':str(e).split(':',1)[0],'message':'Falha ao chamar o provedor de IA. Consulte configuração e logs do servidor.'},502)
+            return self.send_json(run_agent(prompt, request_id=request_id))
+        except RuntimeError as e:
+            payload=public_error_payload(e, request_id)
+            print(f"[local] agent failure code={payload['code']} request_id={request_id}")
+            return self.send_json(payload,502)
         except Exception: return self.send_json({'ok':False,'error':'agent_internal_error','message':'Falha interna. Consulte os logs do servidor.'},500)
     def log_message(self,fmt,*args): print('[local] '+(fmt%args))
 if __name__=='__main__':

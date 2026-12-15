@@ -57,9 +57,53 @@ class AgentTests(unittest.TestCase):
     def test_quota_error_is_not_retried(self):
         err=__import__('urllib.error',fromlist=['HTTPError']).HTTPError('https://api.openai.com/v1/chat/completions',429,'quota',{},BytesIO(b'{"error":{"code":"insufficient_quota"}}'))
         with patch.dict(os.environ,{'OPENAI_API_KEY':'test-only-not-a-real-key'}), patch.object(agent.urllib.request,'urlopen',side_effect=err) as call, patch.object(agent.time,'sleep') as sleep:
-            with self.assertRaisesRegex(RuntimeError,'openai_quota_exceeded'):
+            with self.assertRaisesRegex(RuntimeError,'openai_insufficient_quota'):
                 agent.run_agent('resuma')
         self.assertEqual(call.call_count,1)
         sleep.assert_not_called()
+
+    def test_default_model_is_gpt_6_luna_and_responses_api(self):
+        self.assertEqual(agent.MODEL, 'gpt-6-luna')
+        self.assertTrue(all(item.get('type') == 'function' for item in agent.RESPONSES_TOOLS))
+        self.assertTrue(all('name' in item and 'parameters' in item for item in agent.RESPONSES_TOOLS))
+
+    def test_project_spend_limit_is_not_retried(self):
+        err=__import__('urllib.error',fromlist=['HTTPError']).HTTPError(
+            'https://api.openai.com/v1/responses',429,'limit',{},
+            BytesIO(b'{"error":{"code":"project_spend_limit_exceeded"}}'))
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'test-only-not-a-real-key'}), \
+             patch.object(agent.urllib.request,'urlopen',side_effect=err) as call, \
+             patch.object(agent.time,'sleep') as sleep:
+            with self.assertRaisesRegex(RuntimeError,'openai_project_spend_limit_exceeded'):
+                agent.run_agent('teste')
+        self.assertEqual(call.call_count,1)
+        sleep.assert_not_called()
+
+    def test_retry_after_longer_than_sync_window_is_not_ignored(self):
+        err=__import__('urllib.error',fromlist=['HTTPError']).HTTPError(
+            'https://api.openai.com/v1/responses',429,'rate limit',{'Retry-After':'30'},
+            BytesIO(b'{"error":{"code":"rate_limit_exceeded"}}'))
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'test-only-not-a-real-key'}), \
+             patch.object(agent.urllib.request,'urlopen',side_effect=err) as call, \
+             patch.object(agent.time,'sleep') as sleep:
+            with self.assertRaisesRegex(RuntimeError,'openai_rate_limit_wait_required'):
+                agent.run_agent('teste')
+        self.assertEqual(call.call_count,1)
+        sleep.assert_not_called()
+
+    def test_public_error_payload_is_friendly_and_traceable(self):
+        exc=agent.AgentFailure('openai_project_spend_limit_exceeded')
+        payload=agent.public_error_payload(exc,'req-test-001')
+        self.assertEqual(payload['code'],'openai_project_spend_limit_exceeded')
+        self.assertEqual(payload['request_id'],'req-test-001')
+        self.assertIn('limite de gastos',payload['message'])
+        self.assertEqual(payload['fallback'],'deterministic-demo')
+        self.assertTrue(payload['human_review_required'])
+
+    def test_public_error_payload_includes_long_retry_after(self):
+        exc=agent.AgentFailure('openai_rate_limit_wait_required',retry_after=30)
+        payload=agent.public_error_payload(exc,'req-test-002')
+        self.assertEqual(payload['retry_after_seconds'],30)
+        self.assertIn('aguarde',payload['message'].lower())
 
 if __name__=='__main__': unittest.main()
