@@ -83,3 +83,16 @@
 - [x] Nenhum grupo de erro de runtime.
 - [ ] Teste E2E visual em browser interativo e homologação em dispositivos móveis.
 - [ ] Merge PR #10 e promoção para produção.
+
+
+## Publicação final — produção 15/12/2026
+- [x] PR #9 mesclado e publicado.
+- [x] PR #10 mesclado e publicado.
+- [x] Produção Vercel READY: dpl_2agfvhcub5bKmCFVL3wQ8qFy8Unm.
+- [x] Domínio oficial: https://experian-strategy-ai.vercel.app/
+- [x] Home e assets do dashboard HTTP 200.
+- [x] /api/health 200; /api/collections 200; /api/agent demo 200.
+- [x] 52/52 testes automatizados, py_compile e node --check.
+- [x] Logs de runtime consultados sem grupos de erro.
+- [x] BCB/SGS indisponível 503 bcb_unavailable; fallback mantido e documentado.
+- [ ] E2E visual em navegador interativo e homologação em dispositivos iOS/Android físicos.

@@ -153,4 +153,20 @@
 - /api/selic: 503 bcb_unavailable durante o teste; UI apresenta status e direciona para Integrações.
 - Runtime errors: nenhum grupo encontrado na janela consultada.
 - E2E visual/interativo em navegador e teste físico mobile ainda não executados.
-- Produção atualizada pela PR #9 (commit main 2833a890); a Tela Inicial ainda aguarda merge/publicação da PR #10.
+- PR #9 e PR #10 mesclados; versão completa em produção no commit main 1f36b084.
+
+
+## Produção concluída — 15/12/2026
+- PR #9: merged; Financeiro, Riscos, contingência BCB/SGS e voz do agente publicados.
+- PR #10: merged; Tela Inicial executiva personalizável publicada.
+- Main: 1f36b084a1e868a84f7f04b04f5b14e0ba4cbfc0.
+- Deployment de produção: dpl_2agfvhcub5bKmCFVL3wQ8qFy8Unm — READY.
+- Domínio oficial: https://experian-strategy-ai.vercel.app/
+- Aliases do deployment incluem o domínio oficial e o alias principal do projeto.
+- Smoke HTTP em produção: home 200; assets home_dashboard.js e home_dashboard.css 200; /api/health 200; POST /api/collections 200; POST /api/agent demo 200.
+- /api/collections continua sem disparo (sent=false) e exige aprovação humana (requires_human_approval=true).
+- /api/agent demo respondeu deterministic-demo com quatro ferramentas locais; sem ações externas.
+- /api/selic retornou 503 bcb_unavailable nas consultas finais; indisponibilidade é exposta e direciona o usuário para Integrações.
+- Logs de produção: requests esperados com HTTP 200/503 conforme endpoint; nenhum grupo de erro de runtime encontrado.
+- Validações automatizadas da release candidata: 52/52 testes; py_compile; node --check do módulo dashboard e do script principal.
+- Não executado: E2E visual interativo em navegador e homologação de voz em dispositivos físicos iOS/Android.

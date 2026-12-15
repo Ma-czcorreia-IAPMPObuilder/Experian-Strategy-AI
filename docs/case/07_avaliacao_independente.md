@@ -63,7 +63,7 @@ A experiência melhora descoberta, visão holística e navegação orientada por
 |---|---:|---:|---|
 | Problema, visão e produto | 25 | 24 | Cockpit conecta caixa, carteira, risco e decisões; validar uso com PMEs. |
 | Solução IA / agentic | 25 | 22 | Copiloto e regras determinísticas, com HITL; sem autonomia externa. |
-| Execução técnica | 20 | 18 | Widgets, persistência local, APIs existentes e testes; Preview final precisa ser verificado. |
+| Execução técnica | 20 | 18 | Widgets, persistência local, APIs existentes e testes; Preview final READY e publicação em produção confirmados; manter os testes E2E/mobile como validação manual. |
 | Segurança e governança | 15 | 14 | Dados sintéticos, preferências locais e zero ações externas; falta tenancy/SSO real. |
 | Comunicação e processo | 15 | 14 | Cockpit melhora abertura e roteiro de demo; validar com usuários reais. |
 | **Total** | **100** | **92/100** | Estimativa indicativa, sem vínculo com nota da banca. |
