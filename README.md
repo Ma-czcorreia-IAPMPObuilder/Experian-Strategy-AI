@@ -79,3 +79,8 @@ O simulador recomenda canal, cadência e custo por título. Score de pagamento, 
 - `POST /api/handoff` usa webhook HTTPS e bearer token configurados apenas no servidor. Sem confirmação HTTP 2xx, o pedido permanece marcado como “salvo localmente — ainda não enviado”.
 - Configure `HUMAN_SUPPORT_WEBHOOK_URL` e `HUMAN_SUPPORT_WEBHOOK_TOKEN` em Vercel Preview e Production somente após aprovar o destino oficial. Nunca grave tokens no Git.
 - Avatar 2D principal da interface: `assets/avatar_x/Avatar_X_2D_Principal.png`. O avatar 3D e os estados específicos da animação são preservados.
+
+
+## Case para avaliação
+
+Materiais organizados para a banca estão em [docs/case](docs/case/README.md): documento de produto, visão de escala, registro de IA, pitch de 8 slides, roteiro de demonstração, Q&A, arquitetura, checklist e scorecard independente indicativo.
