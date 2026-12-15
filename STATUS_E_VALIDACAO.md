@@ -52,3 +52,10 @@
 - Endpoint: `POST /api/handoff`, com consentimento explícito, validação, HTTPS, segredo server-side e idempotência.
 - A integração humana depende de `HUMAN_SUPPORT_WEBHOOK_URL` e `HUMAN_SUPPORT_WEBHOOK_TOKEN` no Vercel. Sem essas variáveis, nenhum pedido é encaminhado; a interface informa que o protocolo está somente local.
 - Testes específicos adicionados; validação de build e Preview será registrada no pipeline desta release.
+
+
+## Release em revisão — cobrança, voz mobile e casepack
+- Branch: `feat/collections-voice-quality-casepack-2026-12-15`.
+- Score/rating/perfil/comportamento e custos de cobrança são sintéticos; não consultam bases privadas Serasa Experian nem equivalem a produtos oficiais.
+- O endpoint prepara recomendações. Nenhuma comunicação, pagamento ou alteração cadastral externa é executada.
+- Testes, compilação e Preview serão registrados após execução; produção permanece bloqueada até aprovação explícita do Product Owner.
