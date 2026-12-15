@@ -9,7 +9,7 @@ class CollectionStrategyTests(unittest.TestCase):
   self.assertTrue(r["requires_human_approval"]);self.assertFalse(r["sent"])
  def test_profile_and_rating_are_simulated(self):
   r=collections_strategy.build_collection_strategy("R-002")
-  self.assertIn("simulad",r["data_notice"].lower());self.assertIn("Serasa Score",r["data_notice"])
+  self.assertIn("sintét",r["data_notice"].lower());self.assertIn("Serasa Score",r["data_notice"])
  def test_only_allowed_channels_are_recommended(self):
   for rid in ("R-001","R-002","R-003","R-004","R-005"):
    r=collections_strategy.build_collection_strategy(rid);allowed={x["channel"] for x in r["channel_options"]}
