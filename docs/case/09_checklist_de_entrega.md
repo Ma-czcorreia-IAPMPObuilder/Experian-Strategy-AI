@@ -37,6 +37,12 @@
 - [x] Documentos do case e jornada atualizados.
 - [ ] Executar suíte no commit da branch.
 - [ ] Executar py_compile e node --check do script inline.
-- [ ] Publicar e verificar Preview; validar endpoints e logs.
+- [x] Preview Vercel publicado e build READY; logs consultados sem registros na janela de 30 min; smoke HTTP dos endpoints ainda pendente.
 - [ ] Verificar navegação mobile e voz em iOS/Android físicos.
 - [ ] Aprovação explícita antes do merge e produção.
+## Evidência atual do Preview
+- PR #9 aberto, aguardando revisão.
+- Deployment READY: https://experian-strategy-nx800ck64-ma-czcorreia-iapmpo-builder.vercel.app
+- Build concluído; aviso de submódulo Git não bloqueante.
+- Runtime logs sem registros e nenhuma ocorrência agregada de erro na janela consultada de 30 min.
+- Testes automatizados, py_compile, node --check, smoke HTTP e teste de voz física continuam pendentes.
