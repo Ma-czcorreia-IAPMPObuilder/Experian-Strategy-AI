@@ -1,0 +1,19 @@
+# Visão de Escala — Segurança, qualidade e operação
+
+## Arquitetura
+Web responsiva → BFF/API Gateway → autenticação OIDC/SSO e tenant context → Agent Harness (orquestração, estado, limites, tracing) → Policy Engine → LLM Gateway → ferramentas allowlisted e serviços de domínio. Cálculos financeiros e custos de canal continuam determinísticos. RAG pode ser usado apenas com ACL, fontes aprovadas, atualização, citação e defesa contra prompt injection. A2A só quando agentes independentes e contratos estáveis justificarem o custo operacional.
+
+## LGPD e segurança
+Minimização; segregação por tenant; finalidade e base legal documentadas; retenção e descarte; criptografia em trânsito/repouso; RBAC; trilha de auditoria; consentimento e opt-out para canais; gestão de segredos no Vercel; sanitização de logs; resposta a incidentes. Não usar dado de crédito real no protótipo. Score, rating e comportamento são simulados e não reproduzem produto oficial.
+
+## HITL e autonomia
+L0 consulta; L1 análise/simulação; L2 prepara mensagem/tarefa e aguarda aprovação humana; L3 eventual execução externa apenas após homologação, autenticação contextual, alçadas, limites, idempotência, janela de cancelamento e auditoria. Nesta versão, L3 está bloqueado: nenhuma comunicação ou cobrança externa é enviada.
+
+## Qualidade e avaliação
+Dataset sintético versionado; testes de regra e contrato; avaliação de grounding, relevância, factualidade, tom consultivo, viés e consistência; red-team contra prompt injection e exfiltração; regressão por modelo; aprovação do domínio e jurídico. Métricas: custo por sessão/ferramenta, latência p50/p95, fallback, erro de ferramenta, intervenção, edição/rejeição, resolução e resultado conciliado.
+
+## Custos e escala
+Budget guardrail por tenant e por sessão; modelos menores para classificação/roteamento; cache de consultas públicas; timeout, retry com backoff e circuit breaker; batch para avaliações; limites de tokens. O custo de canal da demo é hipótese ilustrativa, substituída por contratos e telemetria do fornecedor antes de produção.
+
+## Riscos e mitigação
+Alucinação → tools determinísticas, limites e fontes; recomendação enviesada → revisão humana, análise por segmento e explicabilidade; contato indevido → opt-in, quiet hours, supressão e HITL; vazamento → minimização, isolamento e logs redigidos; custos imprevisíveis → budgets e quotas; baixa adoção → UX mobile, suporte, treinamento e feedback in-product.
