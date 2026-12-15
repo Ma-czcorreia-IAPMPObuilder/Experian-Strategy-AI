@@ -1,7 +1,7 @@
 """Vercel Python Function — POST /api/collections/strategy."""
 from http.server import BaseHTTPRequestHandler
 import json
-from collections_strategy import build_collection_strategy
+from api.collections_strategy import build_collection_strategy
 class handler(BaseHTTPRequestHandler):
  def _send(self,status,payload):
   raw=json.dumps(payload,ensure_ascii=False).encode("utf-8")
