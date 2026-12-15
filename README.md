@@ -93,3 +93,6 @@ Materiais organizados para a banca estão em [docs/case](docs/case/README.md): d
 - Falha BCB/SGS apresenta mensagem amigável e atalho para Integrações.
 - Voz do X ajustada (rate 0,94; pitch 0,92), ainda dependente do mecanismo pt-BR do dispositivo.
 - Dados sintéticos; sem consulta privada ou decisão automática de crédito.
+
+## Tela Inicial — cockpit executivo personalizável
+A página inicial passa a concentrar oito módulos de leitura: saúde do caixa, clientes/recebíveis, risco prioritário, crédito/endividamento, planos de ações, decisões pendentes, integrações e governança. Cada painel oferece orientação e CTA para a página lateral de detalhamento. O usuário pode mostrar/ocultar widgets, reordenar e restaurar o layout padrão. Preferências ficam apenas no navegador (localStorage). Os indicadores usam os dados sintéticos existentes; status de /api/health e /api/selic são consultados sob demanda.

@@ -31,3 +31,6 @@ A grafia é X; a pronúncia é “Équis”. A síntese nativa usa pt-BR prefere
 
 ## Gaps para uso real
 Importar extratos/ERP com autorização, separar realizado de previsto, projetar 13 semanas, reconciliar pagamentos, incorporar CET integral, credenciar conectores, criar tenancy/RBAC/auditoria, validar e monitorar modelos de risco, oferecer contestação e realizar avaliação de impacto e privacidade.
+
+## Tela Inicial e navegação por decisão
+Os indicadores do cockpit derivam dos mesmos dados sintéticos usados pelas páginas de domínio. Cobertura de caixa, exposição por cliente, sinal operacional de risco, ações pendentes e recomendações aguardando revisão são determinísticos; não são calculados por LLM. Cada widget aponta para a página de detalhe. A personalização de oito módulos é local ao navegador. Status das integrações é atualizado sob demanda; falhas são expostas sem inventar valor.

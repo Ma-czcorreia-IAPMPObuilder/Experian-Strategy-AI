@@ -55,3 +55,10 @@
 - BCB/SGS: fallback amigável e CTA para Integrações.
 - Voz: pitch 0,92, rate 0,94 e pausa de 140 ms entre blocos.
 - Documentação do case e jornada atualizadas; nenhum dado privado, contratação, envio ou decisão automatizada.
+
+## 2026-12-15 — Tela Inicial executiva e personalizável
+- Tela Inicial se torna o ponto de entrada do produto com oito widgets integrando caixa, clientes, risco, crédito, planos, decisões, integrações e governança.
+- Painéis mostram contexto, orientação e atalhos para a página lateral correspondente.
+- Personalização de visibilidade e ordenação, restauração do padrão e persistência local.
+- Status de backend e BCB/SGS atualizado sob demanda; indisponibilidade exposta explicitamente.
+- Indicadores calculados a partir dos estados sintéticos já usados nas páginas de domínio; sem ações externas.

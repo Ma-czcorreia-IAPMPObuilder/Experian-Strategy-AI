@@ -59,3 +59,16 @@
 - [ ] E2E de interação em navegador e validação visual mobile em dispositivos reais.
 - [ ] Teste de voz em iOS/Android físicos.
 - [ ] Aprovação explícita do Product Owner; merge e produção continuam bloqueados.
+
+## Tela Inicial — cockpit executivo
+- [x] Tela inicial padrão com oito widgets.
+- [x] Indicadores, orientação e links para as páginas laterais de detalhe.
+- [x] Personalização de visibilidade, ordenação e restauração do padrão.
+- [x] Preferências salvas localmente.
+- [x] Atualização sob demanda de backend e BCB/SGS.
+- [x] README, changelog, jornada, one-pager, pitch, demo, Q&A, avaliação e arquitetura atualizados.
+- [x] Seis testes específicos de regressão do dashboard; suíte total anterior 52/52.
+- [ ] Reexecutar a suíte e sintaxe após separar assets JS/CSS.
+- [ ] Preview deste commit e smoke HTTP.
+- [ ] Merge e promoção para produção; confirmar domínio, endpoints e logs.
+- [ ] E2E visual em navegador interativo e validação em dispositivos reais.

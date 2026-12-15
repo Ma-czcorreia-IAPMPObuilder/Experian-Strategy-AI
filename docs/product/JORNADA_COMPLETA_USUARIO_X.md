@@ -33,3 +33,6 @@ Pergunta sobre caixa → consulta carteira sintética → priorização → simu
 - Negativa: selecionar hipótese educativa, organizar evidências e pedir ao credor o motivo real.
 - Risco: examinar atraso/exposição/concentração, escolher mitigação e acompanhar impactos qualitativos.
 - Integração pública: em falha BCB/SGS, explicar indisponibilidade e encaminhar para Integrações.
+
+## Entrada pelo cockpit executivo
+A jornada começa na Tela Inicial. O cockpit mostra oito módulos: saúde financeira, clientes/recebíveis, risco prioritário, crédito/endividamento, planos, decisões pendentes, integrações e governança. Cada widget oferece CTA para a página lateral correspondente. O usuário personaliza visibilidade e ordem, salva a configuração no navegador ou restaura o padrão. A atualização sob demanda verifica /api/health e /api/selic e explicita indisponibilidade.

@@ -21,3 +21,10 @@
 4. Selecionar hipótese de negativa e mostrar evidências/plano.
 5. Abrir Análises de Riscos e explicar fatores e cenários favorável/adverso.
 6. Testar BCB/SGS; se indisponível, mostrar fallback e atalho para Integrações.
+
+## Abertura — Tela Inicial executiva (1–2 minutos)
+1. Apresentar o alerta de caixa e a cobertura de compromissos.
+2. Mostrar maior exposição de cliente e risco prioritário.
+3. Personalizar painéis: ocultar/reexibir, reordenar e salvar.
+4. Usar o CTA para abrir Financeiro, Análises de Riscos ou Planos de Ações.
+5. Atualizar a situação do backend/BCB e mostrar contingência SGS quando indisponível.

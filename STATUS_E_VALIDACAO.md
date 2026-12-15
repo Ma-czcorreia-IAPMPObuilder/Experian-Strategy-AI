@@ -125,3 +125,14 @@
 - Erros de runtime: nenhum grupo retornado na janela de 30 min consultada.
 - Não executado: teste E2E com navegador interativo, teste de fala em aparelho iOS/Android físico e validação do timbre em diferentes sistemas.
 - Produção não alterada: main permanece no commit \`c9dff94\`; PR #9 continua aberto e sem merge.
+
+## Release Tela Inicial executiva — validação da candidata
+- Tela Inicial passa a ser a página de entrada.
+- Oito painéis com orientação, dados do produto e CTA para páginas laterais.
+- Personalização por visibilidade e ordenação; preferências em localStorage.
+- Atualização sob demanda de /api/health e /api/selic; contingência BCB explícita.
+- Dados sintéticos; nenhuma ação externa; HITL preservado.
+- Testes automatizados: 52/52 PASSOU (46 existentes + 6 novos testes do dashboard).
+- py_compile: PASSOU. node --check do script inline da versão base: PASSOU. A nova release precisa ser validada novamente após o módulo JS separado ser carregado.
+- E2E interativo em navegador e homologação física de voz mobile: pendentes.
+- Merge e promoção de produção autorizados pelo Product Owner após validação do Preview desta revisão.

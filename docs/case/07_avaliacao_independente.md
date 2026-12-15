@@ -55,3 +55,21 @@ Demo real no Preview; execução da suíte de testes; inspeção mobile; evidên
 3. Histórico de risco, evidências, contestação e auditoria.
 4. Testes E2E mobile e telemetria BCB/SGS.
 5. Piloto controlado com PMEs.
+
+## Reavaliação indicativa após a Tela Inicial executiva
+A experiência melhora descoberta, visão holística e navegação orientada por decisão. Potencial simulado: **92/100**, sujeito à banca real e à validação do Preview; não é nota oficial nem garantia.
+
+| Critério | Peso | Estimativa | Evidência / ressalva |
+|---|---:|---:|---|
+| Problema, visão e produto | 25 | 24 | Cockpit conecta caixa, carteira, risco e decisões; validar uso com PMEs. |
+| Solução IA / agentic | 25 | 22 | Copiloto e regras determinísticas, com HITL; sem autonomia externa. |
+| Execução técnica | 20 | 18 | Widgets, persistência local, APIs existentes e testes; Preview final precisa ser verificado. |
+| Segurança e governança | 15 | 14 | Dados sintéticos, preferências locais e zero ações externas; falta tenancy/SSO real. |
+| Comunicação e processo | 15 | 14 | Cockpit melhora abertura e roteiro de demo; validar com usuários reais. |
+| **Total** | **100** | **92/100** | Estimativa indicativa, sem vínculo com nota da banca. |
+
+### Críticas específicas ao cockpit
+- Em produção, cada indicador precisa exibir origem, atualização e qualidade do dado real.
+- Preferências locais não acompanham a pessoa em outros dispositivos; sincronização exige perfil autenticado e segregação por empresa.
+- A priorização e os CTAs precisam de teste de usabilidade e telemetria para confirmar a relevância e a taxa de ação.
+- Evitar excesso de módulos e validar a ordem padrão com PMEs.
