@@ -17,3 +17,16 @@
 - `429 insufficient_quota` exige correção de billing/quota fora do código.
 - Persistência dos planos permanece local ao navegador; produção requer backend autenticado, tenant, RBAC e auditoria.
 - Voz usa Web Speech API, cuja voz e qualidade dependem das vozes instaladas no navegador/OS.
+
+
+## 2026-12-15 — identidade vetorial, GTM e maturidade de produto
+- Logo vetorial interpretativo e avatar X 2D SVG adicionados; assets raster 2D/3D preservados.
+- Chat usa avatar vetorial 2D; painel de voz usa modelo 3D, com estados de animação durante fala.
+- Aba Insights IA com três recomendações, edição, aprovação para plano, rejeição justificada e contraproposta.
+- Menu Métricas PM com North Star, funil, KRs, ROI e guardrails; números sintéticos.
+- Materiais GTM, jornada, one-pager, métricas e FAQ de sete cenários adicionados.
+- Aprovação é demonstrativa; sem envio externo ou pagamento.
+
+- Ajuste visual final: o ícone Serasa foi redesenhado como símbolo vetorial quadrado, com assinatura tipográfica separada no cabeçalho e no one-pager para evitar distorção do asset de referência.
+- Correção de integração Preview: fallback determinístico usa POST /api/agent com demo:true, compatível com o roteamento serverless da Vercel.
+- Proteção BCB: observação futura em relação à data de São Paulo é marcada indisponível (bcb_future_date), nunca apresentada como taxa vigente.

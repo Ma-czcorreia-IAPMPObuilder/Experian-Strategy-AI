@@ -257,8 +257,9 @@ class handler(BaseHTTPRequestHandler):
             body=json.loads(self.rfile.read(length).decode()); prompt=str(body.get("message","")).strip()
             if not prompt: return self._json(400,{"error":"message_required"})
             if len(prompt)>3000: return self._json(400,{"error":"message_too_long"})
-            result=demo_response(prompt) if route=="/api/agent/demo" else run_agent(prompt, request_id=request_id)
-            if route=="/api/agent/demo": result["notice"]="Fallback demonstrativo solicitado. Nenhuma chamada OpenAI ou ação externa foi executada."
+            force_demo = route=="/api/agent/demo" or body.get("demo") is True or body.get("mode")=="deterministic-demo"
+            result=demo_response(prompt) if force_demo else run_agent(prompt, request_id=request_id)
+            if force_demo: result["notice"]="Fallback demonstrativo solicitado. Nenhuma chamada OpenAI ou ação externa foi executada."
             return self._json(200,result)
         except (AgentFailure, RuntimeError) as e:
             result = public_error_payload(e, request_id)

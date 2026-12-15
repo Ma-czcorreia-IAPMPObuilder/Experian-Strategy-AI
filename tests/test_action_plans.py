@@ -21,7 +21,7 @@ class ActionPlansUiTests(unittest.TestCase):
         self.assertIn("alternativeProposal", HTML)
         self.assertIn("submitCounterproposal", HTML)
         self.assertIn("fetch('/api/agent'", HTML)
-        self.assertIn("fetch('/api/agent/demo'", HTML)
+        self.assertIn("demo:true", HTML)
         self.assertIn("Nova sugestão disponível", HTML)
 
     def test_local_persistence_and_export_exist(self):

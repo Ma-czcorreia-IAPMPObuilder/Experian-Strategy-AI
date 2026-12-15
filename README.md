@@ -56,3 +56,11 @@ Os testes de Tool Calling usam mock; eles não comprovam conectividade real com 
 ## Deploy Vercel
 
 Root Directory: `simulador_local`. Configure as variáveis em Settings → Environment Variables para Preview primeiro. Faça deploy Preview, valide endpoints e logs e só promova para Production após aprovação humana. Nunca versione `.env` ou chaves.
+
+
+## Identidade vetorial, insights e métricas PM
+- Símbolo vetorial interpretativo baseado no ícone quadrado anexado: assets/branding/Serasa_Experian_Logo_Horizontal.svg; no cabeçalho, o nome Serasa Experian é renderizado como texto separado para preservar proporção.
+- Avatar X 2D vetorial no chat/menus; modelo 3D na experiência de voz.
+- Aba Insights IA com três recomendações editáveis, aprovação no plano, rejeição e contraproposta.
+- Menu Métricas PM com North Star, funil, KRs, ROI e guardrails sintéticos.
+- Materiais adicionais em docs/gtm, docs/product e docs/support.

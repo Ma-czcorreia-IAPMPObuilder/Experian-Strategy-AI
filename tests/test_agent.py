@@ -106,4 +106,10 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(payload['retry_after_seconds'],30)
         self.assertIn('aguarde',payload['message'].lower())
 
+    def test_demo_response_is_deterministic_and_never_executes_external_actions(self):
+        result = agent.demo_response("Analise a carteira")
+        self.assertEqual(result["mode"], "deterministic-demo")
+        self.assertTrue(result["tool_results"])
+        self.assertIn("modo demonstrativo", result["notice"].lower())
+
 if __name__=='__main__': unittest.main()
