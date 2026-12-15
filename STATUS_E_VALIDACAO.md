@@ -29,3 +29,18 @@
 - Smoke remoto (Preview e46bd47): /api/health 200; BrasilAPI 200; /api/agent com demo:true 200 e 4 ferramentas locais; /api/agent sem flag 200 em deterministic-demo porque OPENAI_API_KEY não está configurada no Preview.
 - BCB SGS 432 retornou observação 27/01/2027, futura em relação à data da sessão; o guardrail agora responde 503 com code=bcb_future_date para não apresentar valor incorreto.
 - A rota /api/agent/demo retornava 404 porque Vercel mapeia api/agent.py para /api/agent; frontend e handler foram corrigidos para demo:true no endpoint existente.
+
+
+## Validação final — 15/12/2026
+- Branch: `feat/x-vector-brand-gtm-product-metrics-2026-12-15`; PR #3 (rascunho) aberto para revisão.
+- Commit avaliado: `c3fb8f25ad5621671ad9d482e22fc3c0c2a8a6ab`.
+- Preview Vercel READY: https://experian-strategy-qe3uiw9bh-ma-czcorreia-iapmpo-builder.vercel.app
+- Build Vercel concluído; aviso de submódulo Git não acessível; build terminou READY.
+- Testes unitários: 27/27 passaram no sandbox Vercel.
+- `py_compile server.py api/*.py tests/*.py`: passou.
+- `node --check` do script inline de index.html: passou.
+- Smoke Preview: página `/` HTTP 200; `/api/health` HTTP 200; BrasilAPI HTTP 200; `POST /api/agent` com `demo:true` HTTP 200 e 4 ferramentas determinísticas.
+- Health Preview: model=`gpt-6-luna`; `openai_configured=false`; mode=`deterministic-demo`. Portanto, chamada real OpenAI/Tool Calling LLM não foi realizada.
+- BCB SGS 432: serviço respondeu com data futura `27/01/2027`; endpoint agora recusa a observação com HTTP 503 / `bcb_future_date`, sem apresentá-la como vigente.
+- Browser E2E não executado: Chromium/Playwright/Puppeteer não instalados no sandbox; revisão visual no navegador permanece pendente.
+- Produção não foi alterada; PR permanece draft para revisão e correções finais.
