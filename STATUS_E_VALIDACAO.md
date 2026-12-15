@@ -125,3 +125,32 @@
 - Erros de runtime: nenhum grupo retornado na janela de 30 min consultada.
 - Não executado: teste E2E com navegador interativo, teste de fala em aparelho iOS/Android físico e validação do timbre em diferentes sistemas.
 - Produção não alterada: main permanece no commit \`c9dff94\`; PR #9 continua aberto e sem merge.
+
+## Release Tela Inicial executiva — validação da candidata
+- Tela Inicial passa a ser a página de entrada.
+- Oito painéis com orientação, dados do produto e CTA para páginas laterais.
+- Personalização por visibilidade e ordenação; preferências em localStorage.
+- Atualização sob demanda de /api/health e /api/selic; contingência BCB explícita.
+- Dados sintéticos; nenhuma ação externa; HITL preservado.
+- Testes automatizados: 52/52 PASSOU (46 existentes + 6 novos testes do dashboard).
+- py_compile: PASSOU; node --check: PASSOU para assets/home_dashboard.js e para o script inline principal.
+- E2E interativo em navegador e homologação física de voz mobile: pendentes.
+- Merge e promoção de produção autorizados pelo Product Owner após validação do Preview desta revisão.
+
+
+## Preview validado — PR #10 Tela Inicial executiva
+- PR #10 aberto para revisão; branch feat/home-dashboard-executive-2026-12-15.
+- Commit candidato: b118bfc5cecbb8d9075b74404872135df39566c7.
+- Preview Vercel READY: https://experian-strategy-fte4k5dbz-ma-czcorreia-iapmpo-builder.vercel.app
+- Deployment: dpl_4vEdi4jE35hqqYC9LMfVizotsu6S.
+- Build Vercel concluído; aviso de submódulos Git não encontrados permanece não bloqueante.
+- Testes automatizados: 52/52 PASSOU.
+- Python py_compile: PASSOU.
+- JavaScript: node --check passou para assets/home_dashboard.js e para o script inline.
+- Smoke HTTP: home 200; assets JS/CSS 200; /api/health 200; POST /api/collections 200; POST /api/agent com demo:true 200.
+- /api/collections: sent=false e requires_human_approval=true.
+- /api/agent: deterministic-demo, quatro ferramentas determinísticas.
+- /api/selic: 503 bcb_unavailable durante o teste; UI apresenta status e direciona para Integrações.
+- Runtime errors: nenhum grupo encontrado na janela consultada.
+- E2E visual/interativo em navegador e teste físico mobile ainda não executados.
+- Produção atualizada pela PR #9 (commit main 2833a890); a Tela Inicial ainda aguarda merge/publicação da PR #10.

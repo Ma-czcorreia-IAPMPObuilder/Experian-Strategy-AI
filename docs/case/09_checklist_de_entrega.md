@@ -59,3 +59,27 @@
 - [ ] E2E de interação em navegador e validação visual mobile em dispositivos reais.
 - [ ] Teste de voz em iOS/Android físicos.
 - [ ] Aprovação explícita do Product Owner; merge e produção continuam bloqueados.
+
+## Tela Inicial — cockpit executivo
+- [x] Tela inicial padrão com oito widgets.
+- [x] Indicadores, orientação e links para as páginas laterais de detalhe.
+- [x] Personalização de visibilidade, ordenação e restauração do padrão.
+- [x] Preferências salvas localmente.
+- [x] Atualização sob demanda de backend e BCB/SGS.
+- [x] README, changelog, jornada, one-pager, pitch, demo, Q&A, avaliação e arquitetura atualizados.
+- [x] Seis testes específicos de regressão do dashboard; suíte total anterior 52/52.
+- [ ] Reexecutar a suíte e sintaxe após separar assets JS/CSS.
+- [ ] Preview deste commit e smoke HTTP.
+- [ ] Merge e promoção para produção; confirmar domínio, endpoints e logs.
+- [ ] E2E visual em navegador interativo e validação em dispositivos reais.
+
+
+## Evidências do Preview PR #10
+- [x] Preview READY: https://experian-strategy-fte4k5dbz-ma-czcorreia-iapmpo-builder.vercel.app
+- [x] Assets JS/CSS do cockpit retornaram HTTP 200.
+- [x] Home HTTP 200; health 200; POST collections 200; POST agent demo 200.
+- [x] 52/52 testes automatizados, py_compile e Node --check dos dois scripts.
+- [x] Estratégia de cobrança sem envio e com aprovação humana obrigatória.
+- [x] Nenhum grupo de erro de runtime.
+- [ ] Teste E2E visual em browser interativo e homologação em dispositivos móveis.
+- [ ] Merge PR #10 e promoção para produção.

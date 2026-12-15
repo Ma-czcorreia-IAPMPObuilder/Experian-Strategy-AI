@@ -41,3 +41,12 @@ Não. Apresenta hipóteses educativas; o motivo real e os dados usados devem ser
 
 **14. O que ocorre quando a API BCB falha?**  
 A tela explica a indisponibilidade e oferece atalho para Integrações. Nunca inventa taxa.
+
+**15. De onde vêm os indicadores da Tela Inicial?**  
+São derivados da amostra sintética já utilizada em Financeiro, Cobrança e Recebíveis, Riscos e Planos. Status de backend/BCB são consultados nos endpoints existentes.
+
+**16. O usuário pode personalizar?**  
+Sim. Pode mostrar/ocultar e reordenar oito painéis. A preferência fica no navegador e não é enviada ao backend.
+
+**17. A recomendação executa a ação?**  
+Não. O painel orienta e navega para a área de detalhe. Aprovação continua no fluxo HITL; ações externas seguem bloqueadas.

@@ -25,3 +25,6 @@ A aplicação e as funções serverless estão na raiz do repositório. Siga o [
 
 ## Atualização 15/12/2026 — orientação financeira e risco
 Esta release amplia Financeiro e Análises de Riscos. Consulte docs/product/FINANCEIRO_E_RISCO_EXPLICAVEIS.md para fórmulas, premissas, limites e exemplos. Taxas, fluxos, clientes e sinais de risco são sintéticos. O Preview deve ser validado antes de qualquer promoção.
+
+## Atualização — cockpit executivo
+A demonstração começa na Tela Inicial. O cockpit consolida caixa, clientes/recebíveis, risco prioritário, crédito, planos, decisões pendentes, integrações e governança. Cada painel leva à página lateral de detalhe. Visibilidade e ordem são personalizáveis; preferências salvas localmente. Indicadores do protótipo continuam sintéticos e não executam ações externas.
