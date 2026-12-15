@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 from http.server import BaseHTTPRequestHandler
 
 MAX_BODY=8000
-EMAIL_RE=re.compile(r"^[^\s@]{1,64}@[^\\s@]{1,189}\\.[^\\s@]{2,63}$")
+EMAIL_RE=re.compile(r"^[^\s@]{1,64}@[^\s@]{1,189}\.[^\s@]{2,63}$")
 
 def validate_submission(data):
     if not isinstance(data,dict): raise ValueError("invalid_payload")
