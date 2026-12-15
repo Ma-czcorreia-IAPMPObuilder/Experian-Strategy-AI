@@ -30,7 +30,7 @@ O backend usa Responses API com ferramentas allowlisted. `OPENAI_MODEL` é lido 
 
 ## Endpoints
 
-- `POST /api/collections/strategy`: calcula estratégia de cobrança, criticidade, perfil sintético, canal elegível, régua e custo ilustrativo; não envia contatos.
+- `POST /api/collections`: calcula estratégia de cobrança, criticidade, perfil sintético, canal elegível, régua e custo ilustrativo; não envia contatos.
 
 - `GET /api/health`: status do runtime, modelo configurado e presença de chave (não revela segredo).
 - `POST /api/agent`: conversa com OpenAI quando configurado; caso contrário usa demonstração determinística.
