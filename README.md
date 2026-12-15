@@ -5,7 +5,7 @@ Aplicação demonstrativa em português brasileiro, com frontend web, funções 
 ## Execução local
 
 ```bash
-cd simulador_local
+cd .
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\\Scripts\\Activate.ps1
 cp .env.example .env
@@ -30,6 +30,8 @@ O backend usa Responses API com ferramentas allowlisted. `OPENAI_MODEL` é lido 
 
 ## Endpoints
 
+- `POST /api/collections/strategy`: calcula estratégia de cobrança, criticidade, perfil sintético, canal elegível, régua e custo ilustrativo; não envia contatos.
+
 - `GET /api/health`: status do runtime, modelo configurado e presença de chave (não revela segredo).
 - `POST /api/agent`: conversa com OpenAI quando configurado; caso contrário usa demonstração determinística.
 - `POST /api/agent/demo`: força demonstração determinística local.
@@ -42,7 +44,7 @@ As ferramentas `rank_receivables`, `simulate_cash_impact`, `draft_collection_act
 
 ## Voz do agente
 
-A grafia visual permanece `X`. A fala substitui apenas o nome próprio isolado por `Équis`; não altera outras palavras que contenham a letra X. A voz usa parâmetros de pitch e velocidade mais amigáveis, sujeitos às vozes disponíveis no navegador, e anima o avatar durante a fala.
+A grafia visual permanece `X`. A fala substitui apenas o nome próprio isolado por `Équis`; não altera outras palavras que contenham a letra X. A voz segmenta respostas em blocos curtos para reduzir cortes no mobile, seleciona preferencialmente voz pt-BR, mantém fila serializada, permite interromper a fala e usa perfil expressivo (velocidade 0,91; pitch 1,22). O timbre final depende das vozes instaladas no dispositivo.
 
 ## Testes
 
@@ -55,16 +57,20 @@ Os testes de Tool Calling usam mock; eles não comprovam conectividade real com 
 
 ## Deploy Vercel
 
-Root Directory: `simulador_local`. Configure as variáveis em Settings → Environment Variables para Preview primeiro. Faça deploy Preview, valide endpoints e logs e só promova para Production após aprovação humana. Nunca versione `.env` ou chaves.
+Root Directory: `.` (raiz do repositório; o caminho `simulador_local` não existe na branch `main` atual). Não há `package.json`: o deploy é Python serverless + HTML/CSS/JS estático.. Configure as variáveis em Settings → Environment Variables para Preview primeiro. Faça deploy Preview, valide endpoints e logs e só promova para Production após aprovação humana. Nunca versione `.env` ou chaves.
 
 
 ## Identidade vetorial, insights e métricas PM
 - Símbolo vetorial interpretativo baseado no ícone quadrado anexado: assets/branding/Serasa_Experian_Logo_Horizontal.svg; no cabeçalho, o nome Serasa Experian é renderizado como texto separado para preservar proporção.
-- Avatar X 2D vetorial no chat/menus; modelo 3D na experiência de voz.
+- Avatar X 2D principal no chat/menus; modelo 3D na experiência de voz.
 - Aba Insights IA com três recomendações editáveis, aprovação no plano, rejeição e contraproposta.
 - Menu Métricas PM com North Star, funil, KRs, ROI e guardrails sintéticos.
 - Materiais adicionais em docs/gtm, docs/product e docs/support.
 
+
+## Estratégia de cobrança
+
+O simulador recomenda canal, cadência e custo por título. Score de pagamento, rating e comportamento são sintéticos; não equivalem ao Serasa Score ou Rating Experian e não consultam bases privadas Serasa Experian. Não há endereço de e-mail/telefone real disponível; a interface mostra somente canal recomendado e rascunho. Nenhuma mensagem é enviada.
 
 ## Central de Ajuda e atendimento humano (HITL)
 - A navegação lateral inclui Ajuda e Atendimento com FAQ pesquisável, dez respostas e filtros por assunto.
