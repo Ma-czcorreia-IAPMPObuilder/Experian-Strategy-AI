@@ -72,3 +72,14 @@
 - [ ] Preview deste commit e smoke HTTP.
 - [ ] Merge e promoção para produção; confirmar domínio, endpoints e logs.
 - [ ] E2E visual em navegador interativo e validação em dispositivos reais.
+
+
+## Evidências do Preview PR #10
+- [x] Preview READY: https://experian-strategy-fte4k5dbz-ma-czcorreia-iapmpo-builder.vercel.app
+- [x] Assets JS/CSS do cockpit retornaram HTTP 200.
+- [x] Home HTTP 200; health 200; POST collections 200; POST agent demo 200.
+- [x] 52/52 testes automatizados, py_compile e Node --check dos dois scripts.
+- [x] Estratégia de cobrança sem envio e com aprovação humana obrigatória.
+- [x] Nenhum grupo de erro de runtime.
+- [ ] Teste E2E visual em browser interativo e homologação em dispositivos móveis.
+- [ ] Merge PR #10 e promoção para produção.
