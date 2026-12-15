@@ -27,3 +27,16 @@
 ## Aprovação
 - PR para revisão: a ser criado; produção não promovida.
 - Produção: BLOQUEADA ATÉ APROVAÇÃO EXPLÍCITA DO PRODUCT OWNER.
+## Itens desta release candidata
+- [x] Financeiro com saúde financeira, projeção de caixa e concentração.
+- [x] Comparador de crédito Price com taxas fictícias e exclusões de CET/IOF/tarifas.
+- [x] Guia educativo de hipóteses de negativa e plano de melhoria.
+- [x] Análises de Riscos por cliente com fatores, mitigação e cenários qualitativos.
+- [x] Fallback BCB/SGS com CTA para Integrações.
+- [x] Voz do X com pitch 0,92 e rate 0,94.
+- [x] Documentos do case e jornada atualizados.
+- [ ] Executar suíte no commit da branch.
+- [ ] Executar py_compile e node --check do script inline.
+- [ ] Publicar e verificar Preview; validar endpoints e logs.
+- [ ] Verificar navegação mobile e voz em iOS/Android físicos.
+- [ ] Aprovação explícita antes do merge e produção.

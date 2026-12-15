@@ -23,3 +23,25 @@ flowchart TD
 - O LLM não pode acionar ferramentas fora da allowlist.
 - Aprovação no MVP é local/demonstrativa; execução real está bloqueada.
 - API keys e tokens ficam exclusivamente em variáveis protegidas do Vercel.
+
+## Domínios financeiros e de risco — nova release
+```mermaid
+flowchart TD
+  U[PME / Gestor financeiro] --> UI[Financeiro e Análises de Risco]
+  UI --> F[Motor de fluxo de caixa]
+  UI --> L[Simulador Price de crédito]
+  UI --> R[Índice operacional por cliente]
+  F --> S[Cenários sintéticos]
+  L --> C[Comparação nominal; CET indisponível]
+  R --> M[Fatores e mitigação]
+  S --> HITL[Revisão humana]
+  C --> HITL
+  M --> HITL
+  HITL --> NO[Sem contratação ou decisão automatizada]
+  UI --> BCB[API BCB/SGS]
+  BCB --> FB[Fallback amigável + Integrações]
+```
+- O índice operacional não é score de crédito/PD nem base única para decisão adversa.
+- Taxa simulada não é oferta bancária nem taxa BCB atual.
+- Falha BCB deve informar indisponibilidade e oferecer Integrações.
+- Dados reais exigem origem autorizada, autenticação, minimização, segregação e auditoria.

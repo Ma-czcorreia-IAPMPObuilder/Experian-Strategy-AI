@@ -33,3 +33,7 @@ Indicadores: ativação; tempo até primeira estratégia; taxa de edição/rejei
 
 ## Critérios de sucesso do piloto
 Tempo de preparação reduzido versus baseline; ganho de cobertura da régua; custo por contato efetivo reduzido; qualidade da recomendação (aceitação/edição/rejeição); taxa de regularização conciliada; reclamações e opt-out sem piora. Medir por grupo de controle e cortes de análise definidos no desenho analítico.
+
+## Evolução do produto — saúde financeira, crédito e risco
+A jornada conecta fluxo de caixa, recebíveis e estrutura de dívida. O painel apresenta cobertura de caixa de curto prazo, atraso relativo, concentração por cliente e cenários de recebimentos/saídas. O simulador compara custos nominais fictícios e oferece trilha educativa para organizar evidências após negativa.
+A área de Riscos explica sinais por cliente (dias em atraso, exposição e concentração), mitigação e consequências operacionais possíveis. O índice é heurística demonstrativa, não score de bureau, PD, perda esperada ou decisão automatizada.

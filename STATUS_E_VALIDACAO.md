@@ -83,3 +83,14 @@
 - `GET /api/handoff`: HTTP 405, método não permitido conforme contrato POST-only.
 - Avatar PNG: HTTP 200.
 - Nenhuma comunicação externa foi enviada; nenhum dado proprietário foi consultado.
+
+## Release candidata — orientação financeira e risco explicável (15/12/2026)
+- Branch: feat/finance-risk-advisory-bcb-voice-2026-12-15.
+- Financeiro: cenários de caixa em 30 dias, liquidez, atraso, concentração, comparação de crédito fictício e plano educativo para hipóteses de negativa.
+- Risco: índice operacional sintético com fórmula, mitigação por caso e cenários qualitativos.
+- BCB/SGS: falha oferece mensagem amigável e navegação para Integrações.
+- Voz: rate 0,94 e pitch 0,92.
+- Raiz correta de deploy: . ; simulador_local não existe.
+- Testes desta release ainda precisam ser executados sobre o commit e Preview. Testes anteriores não validam esta alteração.
+- Validação iOS/Android físicos pendente; timbre depende do sistema/navegador.
+- Produção permanece sem alteração até aprovação explícita do Product Owner.

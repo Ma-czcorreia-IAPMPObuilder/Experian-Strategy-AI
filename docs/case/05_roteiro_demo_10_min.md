@@ -13,3 +13,11 @@
 **8:00–9:00 | HITL e limites:** editar, aprovar/rejeitar; reforçar que a aprovação é local na demonstração e não dispara ação externa.
 
 **9:00–10:00 | Arquitetura e escala:** ferramentas determinísticas, guardrails, LGPD, custo e caminho de piloto.
+
+## Bloco adicional — Financeiro e Riscos (3 minutos)
+1. Abrir Financeiro e explicar cobertura de caixa e percentual vencido.
+2. Comparar cenários de 30 dias e suas premissas.
+3. Simular valor/prazo de crédito e explicar que taxa nominal não equivale ao CET.
+4. Selecionar hipótese de negativa e mostrar evidências/plano.
+5. Abrir Análises de Riscos e explicar fatores e cenários favorável/adverso.
+6. Testar BCB/SGS; se indisponível, mostrar fallback e atalho para Integrações.
