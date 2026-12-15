@@ -16,3 +16,12 @@
 - Modelo `gpt-6-luna`: a documentação oficial confirma suporte a Responses API e Function Calling; acesso efetivo da chave/projeto, quota e faturamento não foram validados por chamada real.
 - Preview remoto e inspeção de logs: ferramenta de Vercel não foi disponibilizada pelo conector nesta sessão.
 - E2E em navegador real não foi executado.
+
+
+## Release 15/12/2026 — identidade vetorial, jornada e métricas PM
+- Branch: feat/x-vector-brand-gtm-product-metrics-2026-12-15
+- Frontend: logo SVG; avatar 2D vetorial em chat/menus; avatar 3D na voz; animação por estado.
+- Converse com X: Insights IA com 3 recomendações editáveis, aprovação no plano, rejeição e contraproposta.
+- Menu lateral: Métricas PM com North Star, funil, KRs, ROI ilustrativo e guardrails.
+- Materiais: GTM, jornada end-to-end, one-pager executivo, métricas e FAQ de sete cenários.
+- Dashboards e ROI são sintéticos. Preview e E2E pendentes.
