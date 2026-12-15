@@ -13,9 +13,9 @@
 - Testes unitários: PASSOU — 40/40.
 - Compilação Python: PASSOU — `python -m py_compile server.py api/*.py tests/*.py`.
 - Sintaxe JavaScript: PASSOU — `node --check /tmp/index-inline.js`.
-- Vercel Preview: READY — aguardando novo deployment após o último commit de alinhamento de rota.
+- Vercel Preview: READY — commit 5cf7c9b, URL registrada no PR.
 - Smoke test da página, health check e endpoint de estratégia: PENDENTE.
-- Logs de runtime: checados após o primeiro Preview; erro de importação corrigido, logs do Preview final aguardando.
+- Logs de runtime: checagem final após smoke tests; erro inicial de importação resolvido na release. 
 - Teste de fala em iOS/Android reais: NÃO EXECUTADO.
 
 ## Segurança
@@ -25,5 +25,5 @@
 - Sem tokens no Git.
 
 ## Aprovação
-- PR para revisão: aguardando criação após Preview final.
+- PR para revisão: a ser criado; produção não promovida.
 - Produção: BLOQUEADA ATÉ APROVAÇÃO EXPLÍCITA DO PRODUCT OWNER.
