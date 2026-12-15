@@ -8,7 +8,7 @@ Planos com decisão humana registrada e resultado conciliado.
 ## Funil de exemplo
 | Métrica | Definição | Exemplo |
 |---|---|---:|
-| Contas na coorte | PMEs cadastradas em 30 dias | 120 |
+| Contas na corte de análise | PMEs cadastradas em 30 dias | 120 |
 | Ativação | Primeira análise e plano visualizado | 82/120 = 68% |
 | Planos recomendados | Planos gerados | 96 |
 | Planos aprovados/revisados | Decisões positivas | 64 |

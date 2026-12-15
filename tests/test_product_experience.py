@@ -10,7 +10,7 @@ class ProductExperienceTests(unittest.TestCase):
         self.assertIn("function renderProductMetrics()", HTML)
         self.assertIn("North Star", HTML)
         self.assertIn("ROI demonstrativo", HTML)
-        self.assertIn("coorte e resultados inteiramente sintéticos", HTML)
+        self.assertIn("corte de análise e resultados inteiramente sintéticos", HTML)
 
     def test_insights_tab_has_three_human_review_recommendations(self):
         self.assertIn('data-tab="insights"', HTML)
@@ -41,6 +41,8 @@ class ProductExperienceTests(unittest.TestCase):
         self.assertTrue((ROOT / "docs/support/FAQ_FALLBACK_HITL_X.md").exists())
         self.assertTrue((ROOT / "docs/support/CENTRAL_AJUDA_HITL_X.md").exists())
         self.assertTrue((ROOT / "api/handoff.py").exists())
+        self.assertTrue((ROOT / "api/collections.py").exists())
+        self.assertTrue((ROOT / "tests/test_collections.py").exists())
         self.assertTrue((ROOT / "tests/test_handoff.py").exists())
 
 if __name__ == "__main__":

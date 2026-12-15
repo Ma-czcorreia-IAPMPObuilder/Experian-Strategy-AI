@@ -52,3 +52,34 @@
 - Endpoint: `POST /api/handoff`, com consentimento explícito, validação, HTTPS, segredo server-side e idempotência.
 - A integração humana depende de `HUMAN_SUPPORT_WEBHOOK_URL` e `HUMAN_SUPPORT_WEBHOOK_TOKEN` no Vercel. Sem essas variáveis, nenhum pedido é encaminhado; a interface informa que o protocolo está somente local.
 - Testes específicos adicionados; validação de build e Preview será registrada no pipeline desta release.
+
+
+## Release em revisão — cobrança, voz mobile e casepack
+- Branch: `feat/collections-voice-quality-casepack-2026-12-15`.
+- Score/rating/perfil/comportamento e custos de cobrança são sintéticos; não consultam bases privadas Serasa Experian nem equivalem a produtos oficiais.
+- O endpoint prepara recomendações. Nenhuma comunicação, pagamento ou alteração cadastral externa é executada.
+- Testes, compilação e Preview serão registrados após execução; produção permanece bloqueada até aprovação explícita do Product Owner.
+
+
+## Evidências técnicas da release (15/12/2026)
+- Suíte automatizada: 40 testes, todos passaram.
+- Python: `python -m py_compile server.py api/*.py tests/*.py` passou.
+- JavaScript: `node --check /tmp/index-inline.js` passou.
+- Import do handler serverless `api.collections` passou após ajuste de pacote Python.
+- Smoke local: `GET /api/health` e `POST /api/collections` passaram; ID inválido retorna HTTP 400.
+- O primeiro Preview revelou `ModuleNotFoundError` por import relativo entre funções; corrigido com pacote `api` explícito e import absoluto.
+- O frontend, servidor local e função serverless foram alinhados para `POST /api/collections`.
+- Voz em aparelhos iOS/Android físicos: não testada; engine nativo e timbre dependem do sistema.
+- Produção não foi modificada; aguardando aprovação de PR.
+
+
+## Smoke tests remotos do Preview final
+- Preview (commit de aplicação antes desta atualização documental): `https://experian-strategy-ld3ib50wj-ma-czcorreia-iapmpo-builder.vercel.app`.
+- Página inicial: HTTP 200; HTML contém menu Cobrança e Recebíveis, Ajuda, chunks de fala e chamada para `POST /api/collections`.
+- `GET /api/health`: HTTP 200, Responses Tool Calling configurado; sem segredo exposto.
+- `POST /api/collections` R-001: HTTP 200, criticidade Crítica, canal WhatsApp Business (com opt-in), custo estimado R$ 6,24; `sent=false`, HITL obrigatório.
+- `POST /api/collections` R-003: HTTP 200, contestação priorizada para resolução e conciliação.
+- ID inválido: HTTP 400 `receivable_not_found`.
+- `GET /api/handoff`: HTTP 405, método não permitido conforme contrato POST-only.
+- Avatar PNG: HTTP 200.
+- Nenhuma comunicação externa foi enviada; nenhum dado proprietário foi consultado.

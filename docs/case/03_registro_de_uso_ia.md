@@ -1,0 +1,24 @@
+# Registro de Uso de IA — Experian Strategy AI
+
+## Uso no desenvolvimento
+- Assistente de IA foi utilizado para gerar e revisar estrutura de frontend, documentação, testes e código de integração.
+- Foram preparados prompts para revisão de UX mobile, padronização de linguagem, arquitetura do agente, regras determinísticas e segurança.
+- As respostas foram tratadas como sugestões: contratos de API, cálculos, rotas, textos e testes foram revisados e executados no repositório.
+- Não foram enviados dados reais de clientes ou segredos ao prompt.
+
+## Uso de IA na aplicação
+- OpenAI Responses API com tool calling, quando a chave e o modelo estão configurados no ambiente.
+- Ferramentas determinísticas: priorização, simulação de impacto, rascunho, plano de acompanhamento e estratégia sintética de cobrança.
+- A API de estratégia de cobrança é determinística e usa perfis sintéticos; não utiliza o modelo para calcular score, rating ou custo.
+
+## Decisões humanas e correções
+- Score, rating, comportamento, canais e custos foram marcados como sintéticos; não são apresentados como dados Serasa Experian reais.
+- Cálculo de exposição e custos fica fora do LLM.
+- Mensagens são rascunhos; nenhuma mensagem é disparada.
+- Correções de voz e grafia foram acompanhadas por testes estáticos e validação em Preview. A voz efetiva depende do mecanismo e das vozes instaladas no navegador/dispositivo.
+
+## Verificações e limites
+- Testes unitários e smoke tests ficam registrados no checklist da release.
+- Testes mock de tool calling não provam conectividade real com OpenAI.
+- Validação sintética não prova qualidade preditiva de crédito, score ou comportamento.
+- Qualidade acústica e permissões de microfone precisam ser verificadas nos aparelhos móveis-alvo.
