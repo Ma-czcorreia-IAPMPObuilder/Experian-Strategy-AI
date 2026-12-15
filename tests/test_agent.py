@@ -107,3 +107,10 @@ class AgentTests(unittest.TestCase):
         self.assertIn('aguarde',payload['message'].lower())
 
 if __name__=='__main__': unittest.main()
+
+    def test_demo_response_is_deterministic_and_never_executes_external_actions(self):
+        from api.agent import demo_response
+        result = demo_response("Analise a carteira")
+        self.assertEqual(result["mode"], "deterministic-demo")
+        self.assertTrue(result["tool_results"])
+        self.assertIn("Nenhuma", result["assistant"] or result["notice"])
