@@ -185,7 +185,7 @@ let voiceRunId=0;
 let activeRecognition=null;
 function speechText(text){
  return String(text)
-  .replace(/\b(agente|assistente|sou|me chamo|chamo-me|converse com|fale com|falar com|o nome é|nome do agente é|com o|do|ao|para o)\s+X\b/gi,'$1 Équis')
+  .replace(/\b(agente|assistente|sou|me chamo|chamo-me|converse com|fale com|falar com|o nome é|nome do agente é|nome|pelo nome|com o|do|ao|para o)\s+X\b/gi,'$1 Équis')
   .replace(/(^|[.!?]\s*)X(?=\s+(?:está|sou|pode|vai|analisou|preparou|recomenda|identificou|sugere|encontrou)\b)/gi,'$1Équis');
 }
 function splitSpeechChunks(text,maxLength=170){
