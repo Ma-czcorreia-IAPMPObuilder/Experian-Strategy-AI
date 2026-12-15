@@ -25,3 +25,7 @@
 - Menu lateral: Métricas PM com North Star, funil, KRs, ROI ilustrativo e guardrails.
 - Materiais: GTM, jornada end-to-end, one-pager executivo, métricas e FAQ de sete cenários.
 - Dashboards e ROI são sintéticos. Preview e E2E pendentes.
+
+- Smoke remoto (Preview e46bd47): /api/health 200; BrasilAPI 200; /api/agent com demo:true 200 e 4 ferramentas locais; /api/agent sem flag 200 em deterministic-demo porque OPENAI_API_KEY não está configurada no Preview.
+- BCB SGS 432 retornou observação 27/01/2027, futura em relação à data da sessão; o guardrail agora responde 503 com code=bcb_future_date para não apresentar valor incorreto.
+- A rota /api/agent/demo retornava 404 porque Vercel mapeia api/agent.py para /api/agent; frontend e handler foram corrigidos para demo:true no endpoint existente.
