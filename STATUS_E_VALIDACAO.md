@@ -83,3 +83,45 @@
 - `GET /api/handoff`: HTTP 405, método não permitido conforme contrato POST-only.
 - Avatar PNG: HTTP 200.
 - Nenhuma comunicação externa foi enviada; nenhum dado proprietário foi consultado.
+
+## Release candidata — orientação financeira e risco explicável (15/12/2026)
+- Branch: feat/finance-risk-advisory-bcb-voice-2026-12-15.
+- Financeiro: cenários de caixa em 30 dias, liquidez, atraso, concentração, comparação de crédito fictício e plano educativo para hipóteses de negativa.
+- Risco: índice operacional sintético com fórmula, mitigação por caso e cenários qualitativos.
+- BCB/SGS: falha oferece mensagem amigável e navegação para Integrações.
+- Voz: rate 0,94 e pitch 0,92.
+- Raiz correta de deploy: . ; simulador_local não existe.
+- Testes desta release ainda precisam ser executados sobre o commit e Preview. Testes anteriores não validam esta alteração.
+- Validação iOS/Android físicos pendente; timbre depende do sistema/navegador.
+- Produção permanece sem alteração até aprovação explícita do Product Owner.
+
+## Verificação do Preview — 15/12/2026
+- PR: #9 (aberto para revisão; não mesclado).
+- Commit inspecionado: 0035711d67abbd67f24bf0d2dd94f9d7de00732a.
+- Preview Vercel: https://experian-strategy-nx800ck64-ma-czcorreia-iapmpo-builder.vercel.app
+- Deployment: dpl_8xuqGutpKBmEowMfjYmbgjuBJCn8 — READY.
+- Build: concluído em 5s; aviso não bloqueante de submódulo Git não encontrado.
+- Logs de runtime: nenhuma linha retornada para o deployment na janela consultada de 30 min.
+- Erros de runtime: nenhum grupo retornado na janela consultada de 30 min.
+- Verificação estática: 20 assertions de presença de componentes/cópias foram confirmadas por leitura do conteúdo da branch. Isto não equivale à execução dos testes automatizados.
+- PENDENTE: executar python -m unittest discover -s tests -v, py_compile e node --check; smoke HTTP dos endpoints e interação real no navegador; teste de voz em aparelhos iOS/Android.
+- Produção: permanece no commit c9dff94; nenhum merge ou promoção foi realizado nesta release.
+
+
+## Validação final do Preview — release financeira e risco (15/12/2026)
+- PR #9; branch \`feat/finance-risk-advisory-bcb-voice-2026-12-15\`; commit de código validado: \`e6fc0e7b26de9d7f83103454ac144b47a5c21099\`.
+- Preview: https://experian-strategy-7ngu8mrou-ma-czcorreia-iapmpo-builder.vercel.app
+- Deployment Vercel: \`dpl_EJj6hn9AqxYe6jU1tpCbnaU1QqWz\` — READY.
+- Build Vercel: concluído; aviso não bloqueante de submódulo Git não encontrado.
+- Testes automatizados: 46/46 PASSOU — \`python -m unittest discover -s tests -v\`.
+- Compilação Python: PASSOU — \`python -m py_compile server.py api/*.py tests/*.py\`.
+- Sintaxe JavaScript: PASSOU — extração do script inline + \`node --check\`.
+- Smoke HTTP: home 200; /api/health 200; POST /api/collections (R-001) 200; POST /api/agent com demo:true 200.
+- /api/health: status ok; modo OpenAI Responses Tool Calling configurado; nenhuma ação externa habilitada.
+- /api/collections: estratégia sintética R-001 retornou criticidade crítica e canal sugerido; \`sent=false\`, \`requires_human_approval=true\`.
+- /api/agent demo: \`deterministic-demo\`, 4 ferramentas locais, sem efeitos externos.
+- BCB/SGS: GET /api/selic respondeu 503 \`bcb_future_date\` porque a série pública retornou 27/01/2027, data futura em relação à sessão de 15/12/2026. O backend bloqueou corretamente a taxa. Fallback UI e CTA para Integrações foram verificados estaticamente; a interação presencial no navegador não foi automatizada.
+- Logs de runtime: nenhuma linha de log retornada na janela de 30 min consultada.
+- Erros de runtime: nenhum grupo retornado na janela de 30 min consultada.
+- Não executado: teste E2E com navegador interativo, teste de fala em aparelho iOS/Android físico e validação do timbre em diferentes sistemas.
+- Produção não alterada: main permanece no commit \`c9dff94\`; PR #9 continua aberto e sem merge.

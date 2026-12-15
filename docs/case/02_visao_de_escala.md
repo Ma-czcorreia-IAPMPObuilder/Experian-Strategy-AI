@@ -17,3 +17,7 @@ Budget guardrail por tenant e por sessão; modelos menores para classificação/
 
 ## Riscos e mitigação
 Alucinação → tools determinísticas, limites e fontes; recomendação enviesada → revisão humana, análise por segmento e explicabilidade; contato indevido → opt-in, quiet hours, supressão e HITL; vazamento → minimização, isolamento e logs redigidos; custos imprevisíveis → budgets e quotas; baixa adoção → UX mobile, suporte, treinamento e feedback in-product.
+
+## Domínio financeiro e risco explicável nesta release
+Os cálculos de fluxo, prestação e índice operacional são determinísticos no frontend, com premissas visíveis e dados sintéticos. O LLM não calcula juros, score, probabilidade de default ou risco. Evolução real deve mover regras para serviço testado no backend, usar conectores autorizados, versionar premissas e auditar alterações.
+Crédito real requer CET/tarifas completas, política da instituição, explicação formal de negativa e revisão especializada. Risco exige validação estatística, calibração, drift, viés, explicabilidade, contestação e governança.

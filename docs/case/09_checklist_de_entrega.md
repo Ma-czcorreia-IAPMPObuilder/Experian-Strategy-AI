@@ -27,3 +27,35 @@
 ## Aprovação
 - PR para revisão: a ser criado; produção não promovida.
 - Produção: BLOQUEADA ATÉ APROVAÇÃO EXPLÍCITA DO PRODUCT OWNER.
+## Itens desta release candidata
+- [x] Financeiro com saúde financeira, projeção de caixa e concentração.
+- [x] Comparador de crédito Price com taxas fictícias e exclusões de CET/IOF/tarifas.
+- [x] Guia educativo de hipóteses de negativa e plano de melhoria.
+- [x] Análises de Riscos por cliente com fatores, mitigação e cenários qualitativos.
+- [x] Fallback BCB/SGS com CTA para Integrações.
+- [x] Voz do X com pitch 0,92 e rate 0,94.
+- [x] Documentos do case e jornada atualizados.
+- [ ] Executar suíte no commit da branch.
+- [ ] Executar py_compile e node --check do script inline.
+- [x] Preview Vercel publicado e build READY; logs consultados sem registros na janela de 30 min; smoke HTTP dos endpoints ainda pendente.
+- [ ] Verificar navegação mobile e voz em iOS/Android físicos.
+- [ ] Aprovação explícita antes do merge e produção.
+## Evidência atual do Preview
+- PR #9 aberto, aguardando revisão.
+- Deployment READY: https://experian-strategy-nx800ck64-ma-czcorreia-iapmpo-builder.vercel.app
+- Build concluído; aviso de submódulo Git não bloqueante.
+- Runtime logs sem registros e nenhuma ocorrência agregada de erro na janela consultada de 30 min.
+- Testes automatizados, py_compile, node --check, smoke HTTP e teste de voz física continuam pendentes.
+
+
+## Evidências finais — Preview 15/12/2026
+- [x] Vercel Preview READY: https://experian-strategy-7ngu8mrou-ma-czcorreia-iapmpo-builder.vercel.app
+- [x] 46/46 testes automatizados passaram.
+- [x] Python py_compile passou.
+- [x] Node --check do JavaScript inline passou.
+- [x] Smoke HTTP: home 200; health 200; POST collections 200; POST agent demo 200.
+- [x] BCB/SGS falhou com bcb_future_date e bloqueou observação futura; fallback UI/CTA para Integrações verificados estaticamente.
+- [x] Runtime sem registros nem grupos de erro na janela consultada.
+- [ ] E2E de interação em navegador e validação visual mobile em dispositivos reais.
+- [ ] Teste de voz em iOS/Android físicos.
+- [ ] Aprovação explícita do Product Owner; merge e produção continuam bloqueados.

@@ -33,3 +33,6 @@ LGPD, consentimento/opt-out, tenant isolation, RBAC, trilha de auditoria, qualid
 5. Aprovar autonomia por alçada.
 
 Produção depende de aprovação explícita do Product Owner e gates de segurança.
+
+## Atualização do pitch — visão financeira integrada
+Destacar que X conecta caixa, carteira de clientes e custo de dívida: cobertura das obrigações, cenários conservador/base/favorável, concentração e comparação de prestações. Demonstrar risco por cliente, fatores e mitigação. Reforçar que números são sintéticos e que X apoia, mas não substitui, decisão humana.

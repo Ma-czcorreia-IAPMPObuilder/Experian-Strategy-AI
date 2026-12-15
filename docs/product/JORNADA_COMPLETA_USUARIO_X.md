@@ -25,3 +25,11 @@ Encaminhar quando modelo/quota indisponível; integração falhar; dados inconsi
 
 ## Jornada de demonstração
 Pergunta sobre caixa → consulta carteira sintética → priorização → simulação → 3 recomendações → edição → rejeição e contraproposta → reavaliação → aprovação demonstrativa → histórico. Nenhuma mensagem é enviada.
+
+## Jornada financeira ampliada
+- Financeiro: entender caixa, obrigações, recebíveis vencidos/a vencer e concentração por cliente.
+- Cenários: comparar saldo projetado conservador, base e favorável e suas premissas.
+- Crédito: simular prestação e juros nominais; solicitar propostas formais para comparar CET e custos completos.
+- Negativa: selecionar hipótese educativa, organizar evidências e pedir ao credor o motivo real.
+- Risco: examinar atraso/exposição/concentração, escolher mitigação e acompanhar impactos qualitativos.
+- Integração pública: em falha BCB/SGS, explicar indisponibilidade e encaminhar para Integrações.

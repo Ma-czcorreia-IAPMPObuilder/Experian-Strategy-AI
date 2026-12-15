@@ -44,7 +44,7 @@ As ferramentas `rank_receivables`, `simulate_cash_impact`, `draft_collection_act
 
 ## Voz do agente
 
-A grafia visual permanece `X`. A fala substitui apenas o nome próprio isolado por `Équis`; não altera outras palavras que contenham a letra X. A voz segmenta respostas em blocos curtos para reduzir cortes no mobile, seleciona preferencialmente voz pt-BR, mantém fila serializada, permite interromper a fala e usa perfil expressivo (velocidade 0,91; pitch 1,22). O timbre final depende das vozes instaladas no dispositivo.
+A grafia visual permanece `X`. A fala substitui apenas o nome próprio isolado por `Équis`; não altera outras palavras que contenham a letra X. A voz segmenta respostas em blocos curtos para reduzir cortes no mobile, seleciona preferencialmente voz pt-BR, mantém fila serializada, permite interromper a fala e usa perfil expressivo (velocidade 0,94; pitch 0,92). O timbre final depende das vozes instaladas no dispositivo.
 
 ## Testes
 
@@ -84,3 +84,12 @@ O simulador recomenda canal, cadência e custo por título. Score de pagamento, 
 ## Case para avaliação
 
 Materiais organizados para a banca estão em [docs/case](docs/case/README.md): documento de produto, visão de escala, registro de IA, pitch de 8 slides, roteiro de demonstração, Q&A, arquitetura, checklist e scorecard independente indicativo.
+
+## Release 2026-12-15 — orientação financeira, risco explicável e contingência BCB
+- Financeiro ampliado com saúde financeira demonstrativa, projeção de caixa em cenários de 30 dias, recebíveis por cliente, cobertura de obrigações e prioridades.
+- Comparador de crédito com prestação Price e taxas fictícias; não inclui CET, IOF ou tarifas.
+- Guia educativo para hipóteses de negativa e evidências a organizar; o motivo real deve ser obtido com o credor.
+- Análises de Riscos por cliente com índice operacional explicável, mitigação e cenários favorável/adverso.
+- Falha BCB/SGS apresenta mensagem amigável e atalho para Integrações.
+- Voz do X ajustada (rate 0,94; pitch 0,92), ainda dependente do mecanismo pt-BR do dispositivo.
+- Dados sintéticos; sem consulta privada ou decisão automática de crédito.

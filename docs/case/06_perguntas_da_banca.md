@@ -29,3 +29,15 @@ No MVP, o feedback é registrado no fluxo demonstrativo. Produção requer polí
 
 **10. Qual é a maior lacuna para produção?**  
 Dados autorizados e governados, integração real com CRM/ERP e canais, autenticação/tenancy, validação de custos e desempenho, teste mobile em dispositivos reais e aprovação do modelo operacional.
+
+**11. O simulador indica a melhor instituição?**  
+Não. Ofertas e taxas são fictícias; o ranking considera taxa mensal nominal e fórmula Price. CET, IOF, tarifas, seguros, garantias, carência e condições contratuais não estão incluídos.
+
+**12. O índice de risco é score de crédito?**  
+Não. É índice operacional demonstrativo de atraso, exposição e concentração. Não equivale ao Serasa Score ou Rating Experian e não é PD ou perda esperada.
+
+**13. O produto explica a razão real de uma negativa?**  
+Não. Apresenta hipóteses educativas; o motivo real e os dados usados devem ser solicitados à instituição credora.
+
+**14. O que ocorre quando a API BCB falha?**  
+A tela explica a indisponibilidade e oferece atalho para Integrações. Nunca inventa taxa.

@@ -22,3 +22,6 @@
 - Testes mock de tool calling não provam conectividade real com OpenAI.
 - Validação sintética não prova qualidade preditiva de crédito, score ou comportamento.
 - Qualidade acústica e permissões de microfone precisam ser verificadas nos aparelhos móveis-alvo.
+
+## Uso de IA e cálculos determinísticos — evolução financeira
+Cenário de caixa, prestação Price e índice operacional são determinísticos, mostram premissas e usam dados artificiais. A IA pode explicar cenários e estruturar perguntas/ações, sem decidir concessão, recusa, limite, cobrança ou contratação. A explicação de negativa é educativa e depende de hipótese escolhida pelo usuário; somente o credor confirma o motivo efetivo.

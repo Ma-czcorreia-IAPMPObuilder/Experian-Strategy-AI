@@ -46,3 +46,12 @@
 - Voz do X segmentada em blocos curtos e serializados, com preferência por voz pt-BR, opção de parar e parâmetros expressivos.
 - Corrigido o vocabulário das métricas para “corte de análise” e instrução de execução para a raiz real do repositório.
 - Adicionado pacote organizado do case, pitch em 8 slides, roteiro de demo, Q&A, arquitetura, scale e avaliação independente indicativa.
+
+## 2026-12-15 — orientação financeira, risco por cliente e voz natural
+- Financeiro: saúde financeira, cobertura de caixa, projeção conservadora/base/favorável e concentração de clientes.
+- Crédito: ofertas fictícias comparadas por prestação Price e custo nominal, sem CET/IOF/tarifas.
+- Orientação educativa para possíveis razões de negativa, sem inferir o motivo real da instituição.
+- Risco: índice operacional sintético, fórmula visível, mitigação e impactos qualitativos.
+- BCB/SGS: fallback amigável e CTA para Integrações.
+- Voz: pitch 0,92, rate 0,94 e pausa de 140 ms entre blocos.
+- Documentação do case e jornada atualizadas; nenhum dado privado, contratação, envio ou decisão automatizada.

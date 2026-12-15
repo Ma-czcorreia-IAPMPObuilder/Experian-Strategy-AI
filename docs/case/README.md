@@ -22,3 +22,6 @@ Este diretório reúne os materiais organizados para avaliação do desafio téc
 
 ## Como executar
 A aplicação e as funções serverless estão na raiz do repositório. Siga o [README principal](../../README.md). O caminho `simulador_local` não existe na branch `main` atual.
+
+## Atualização 15/12/2026 — orientação financeira e risco
+Esta release amplia Financeiro e Análises de Riscos. Consulte docs/product/FINANCEIRO_E_RISCO_EXPLICAVEIS.md para fórmulas, premissas, limites e exemplos. Taxas, fluxos, clientes e sinais de risco são sintéticos. O Preview deve ser validado antes de qualquer promoção.
