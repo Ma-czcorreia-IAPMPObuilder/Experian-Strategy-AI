@@ -59,7 +59,7 @@ Root Directory: `simulador_local`. Configure as variáveis em Settings → Envir
 
 
 ## Identidade vetorial, insights e métricas PM
-- Logo vetorial interpretativo: assets/branding/Serasa_Experian_Logo_Horizontal.svg.
+- Símbolo vetorial interpretativo baseado no ícone quadrado anexado: assets/branding/Serasa_Experian_Logo_Horizontal.svg; no cabeçalho, o nome Serasa Experian é renderizado como texto separado para preservar proporção.
 - Avatar X 2D vetorial no chat/menus; modelo 3D na experiência de voz.
 - Aba Insights IA com três recomendações editáveis, aprovação no plano, rejeição e contraproposta.
 - Menu Métricas PM com North Star, funil, KRs, ROI e guardrails sintéticos.
