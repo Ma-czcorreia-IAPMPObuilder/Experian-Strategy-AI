@@ -21,7 +21,7 @@ class FinanceRiskAdvisoryTests(unittest.TestCase):
 
     def test_credit_denial_is_educational_not_authoritative(self):
         self.assertIn("function explainCreditDenial()", HTML)
-        self.assertIn("O motivo real deve ser solicitado à instituição", HTML)
+        self.assertIn("Não identifica a razão real", HTML)
         self.assertIn("nem garante aprovação", HTML)
 
     def test_risk_explanation_and_mitigation_are_visible(self):
