@@ -44,6 +44,11 @@ class ActionPlansUiTests(unittest.TestCase):
         self.assertIn("Avatar_X_Anexo_Gemeos.webp", HTML)
         self.assertIn("experian_x_auto_speak", HTML)
         self.assertIn("voice-orb.speaking", HTML)
+        self.assertIn("splitSpeechChunks", HTML)
+        self.assertIn("function stopSpeechPlayback", HTML)
+        self.assertIn("rate=0.91", HTML)
+        self.assertIn("pitch=1.22", HTML)
+        self.assertIn("Équis", HTML)
 
 if __name__ == "__main__":
     unittest.main()
