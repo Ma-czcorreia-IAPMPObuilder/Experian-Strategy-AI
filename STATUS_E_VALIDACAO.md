@@ -71,3 +71,15 @@
 - O frontend, servidor local e função serverless foram alinhados para `POST /api/collections`.
 - Voz em aparelhos iOS/Android físicos: não testada; engine nativo e timbre dependem do sistema.
 - Produção não foi modificada; aguardando aprovação de PR.
+
+
+## Smoke tests remotos do Preview final
+- Preview (commit de aplicação antes desta atualização documental): `https://experian-strategy-ld3ib50wj-ma-czcorreia-iapmpo-builder.vercel.app`.
+- Página inicial: HTTP 200; HTML contém menu Cobrança e Recebíveis, Ajuda, chunks de fala e chamada para `POST /api/collections`.
+- `GET /api/health`: HTTP 200, Responses Tool Calling configurado; sem segredo exposto.
+- `POST /api/collections` R-001: HTTP 200, criticidade Crítica, canal WhatsApp Business (com opt-in), custo estimado R$ 6,24; `sent=false`, HITL obrigatório.
+- `POST /api/collections` R-003: HTTP 200, contestação priorizada para resolução e conciliação.
+- ID inválido: HTTP 400 `receivable_not_found`.
+- `GET /api/handoff`: HTTP 405, método não permitido conforme contrato POST-only.
+- Avatar PNG: HTTP 200.
+- Nenhuma comunicação externa foi enviada; nenhum dado proprietário foi consultado.
