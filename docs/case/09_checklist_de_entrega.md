@@ -46,3 +46,16 @@
 - Build concluído; aviso de submódulo Git não bloqueante.
 - Runtime logs sem registros e nenhuma ocorrência agregada de erro na janela consultada de 30 min.
 - Testes automatizados, py_compile, node --check, smoke HTTP e teste de voz física continuam pendentes.
+
+
+## Evidências finais — Preview 15/12/2026
+- [x] Vercel Preview READY: https://experian-strategy-7ngu8mrou-ma-czcorreia-iapmpo-builder.vercel.app
+- [x] 46/46 testes automatizados passaram.
+- [x] Python py_compile passou.
+- [x] Node --check do JavaScript inline passou.
+- [x] Smoke HTTP: home 200; health 200; POST collections 200; POST agent demo 200.
+- [x] BCB/SGS falhou com bcb_future_date e bloqueou observação futura; fallback UI/CTA para Integrações verificados estaticamente.
+- [x] Runtime sem registros nem grupos de erro na janela consultada.
+- [ ] E2E de interação em navegador e validação visual mobile em dispositivos reais.
+- [ ] Teste de voz em iOS/Android físicos.
+- [ ] Aprovação explícita do Product Owner; merge e produção continuam bloqueados.
