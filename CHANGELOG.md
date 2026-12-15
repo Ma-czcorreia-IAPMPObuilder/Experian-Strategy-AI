@@ -30,3 +30,11 @@
 - Ajuste visual final: o ícone Serasa foi redesenhado como símbolo vetorial quadrado, com assinatura tipográfica separada no cabeçalho e no one-pager para evitar distorção do asset de referência.
 - Correção de integração Preview: fallback determinístico usa POST /api/agent com demo:true, compatível com o roteamento serverless da Vercel.
 - Proteção BCB: observação futura em relação à data de São Paulo é marcada indisponível (bcb_future_date), nunca apresentada como taxa vigente.
+
+
+## 2026-12-15 — Avatar X 2D principal e Central de Ajuda HITL
+- Atualizadas todas as referências 2D do avatar principal no frontend para `Avatar_X_2D_Principal.png`; estados animados e versão 3D de voz preservados.
+- Adicionada Central de Ajuda com dez FAQs, busca, filtros e acessibilidade básica com status de pesquisa anunciado.
+- Adicionado feedback de resolução após respostas do agente e transição para suporte humano com a pergunta original pré-preenchida.
+- Adicionado endpoint `POST /api/handoff` com validação, consentimento, webhook HTTPS, token server-side e Idempotency-Key.
+- Protocolo local e status explícito impedem afirmar que o atendimento foi encaminhado sem confirmação do canal.
