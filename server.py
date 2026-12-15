@@ -28,7 +28,7 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
     def do_POST(self):
         route=self.path.split('?',1)[0]
-        if route=='/api/collections/strategy':
+        if route=='/api/collections':
             try:
                 size=int(self.headers.get('Content-Length','0'))
                 if size<=0 or size>4000: return self.send_json({'ok':False,'code':'payload_too_large'},413)
