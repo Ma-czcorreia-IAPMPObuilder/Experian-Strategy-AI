@@ -23,7 +23,7 @@ class ProductExperienceTests(unittest.TestCase):
 
     def test_vector_brand_assets_are_referenced(self):
         self.assertIn("/assets/branding/Serasa_Experian_Logo_Horizontal.svg", HTML)
-        self.assertIn("/assets/avatar_x/Avatar_X_Vector.svg", HTML)
+        self.assertIn("/assets/avatar_x/Avatar_X_2D_Principal.png", HTML)
         self.assertIn("/assets/avatar_x/Avatar_X_3D_Principal.png", HTML)
 
     def test_help_center_and_human_handoff_are_available(self):
