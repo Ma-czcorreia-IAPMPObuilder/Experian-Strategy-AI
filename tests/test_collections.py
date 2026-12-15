@@ -1,6 +1,7 @@
 import os,sys,unittest
 sys.path.insert(0,os.path.join(os.path.dirname(__file__),'..','api'))
 import collections_strategy
+import api.collections as vercel_collections_endpoint
 class CollectionStrategyTests(unittest.TestCase):
  def test_known_receivable_returns_explainable_strategy(self):
   r=collections_strategy.build_collection_strategy("R-001")
@@ -17,6 +18,9 @@ class CollectionStrategyTests(unittest.TestCase):
  def test_dispute_prioritizes_resolution_over_pressure(self):
   r=collections_strategy.build_collection_strategy("R-003")
   self.assertIn("contest",r["next_best_action"].lower());self.assertIn("contest",r["collection_rule"][0]["action"].lower())
+ def test_vercel_entrypoint_imports_package_module(self):
+  self.assertTrue(callable(vercel_collections_endpoint.handler))
+  self.assertTrue(callable(vercel_collections_endpoint.build_collection_strategy))
  def test_invalid_receivable_is_rejected(self):
   with self.assertRaisesRegex(ValueError,"receivable_not_found"):collections_strategy.build_collection_strategy("R-999")
  def test_message_is_consultative_and_not_sent(self):
