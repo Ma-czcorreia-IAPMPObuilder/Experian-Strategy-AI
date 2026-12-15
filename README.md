@@ -64,3 +64,12 @@ Root Directory: `simulador_local`. Configure as variáveis em Settings → Envir
 - Aba Insights IA com três recomendações editáveis, aprovação no plano, rejeição e contraproposta.
 - Menu Métricas PM com North Star, funil, KRs, ROI e guardrails sintéticos.
 - Materiais adicionais em docs/gtm, docs/product e docs/support.
+
+
+## Central de Ajuda e atendimento humano (HITL)
+- A navegação lateral inclui Ajuda e Atendimento com FAQ pesquisável, dez respostas e filtros por assunto.
+- Após a resposta do X, o usuário pode informar se resolveu; em caso negativo, a dúvida é levada ao formulário de suporte humano.
+- O formulário exige e-mail, descrição e consentimento explícito; guarda protocolo e histórico apenas no navegador.
+- `POST /api/handoff` usa webhook HTTPS e bearer token configurados apenas no servidor. Sem confirmação HTTP 2xx, o pedido permanece marcado como “salvo localmente — ainda não enviado”.
+- Configure `HUMAN_SUPPORT_WEBHOOK_URL` e `HUMAN_SUPPORT_WEBHOOK_TOKEN` em Vercel Preview e Production somente após aprovar o destino oficial. Nunca grave tokens no Git.
+- Avatar 2D principal da interface: `assets/avatar_x/Avatar_X_2D_Principal.png`. O avatar 3D e os estados específicos da animação são preservados.

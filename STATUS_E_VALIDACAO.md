@@ -44,3 +44,11 @@
 - BCB SGS 432: serviço respondeu com data futura `27/01/2027`; endpoint agora recusa a observação com HTTP 503 / `bcb_future_date`, sem apresentá-la como vigente.
 - Browser E2E não executado: Chromium/Playwright/Puppeteer não instalados no sandbox; revisão visual no navegador permanece pendente.
 - Produção não foi alterada; PR permanece draft para revisão e correções finais.
+
+
+## Release — Central de Ajuda e Avatar X 2D (15/12/2026)
+- O avatar 2D principal foi atualizado nas referências da aplicação para o asset `assets/avatar_x/Avatar_X_2D_Principal.png`; os estados de animação e o avatar 3D de voz permanecem.
+- Central de Ajuda: dez FAQs, pesquisa, filtros, feedback de resolução e formulário HITL.
+- Endpoint: `POST /api/handoff`, com consentimento explícito, validação, HTTPS, segredo server-side e idempotência.
+- A integração humana depende de `HUMAN_SUPPORT_WEBHOOK_URL` e `HUMAN_SUPPORT_WEBHOOK_TOKEN` no Vercel. Sem essas variáveis, nenhum pedido é encaminhado; a interface informa que o protocolo está somente local.
+- Testes específicos adicionados; validação de build e Preview será registrada no pipeline desta release.

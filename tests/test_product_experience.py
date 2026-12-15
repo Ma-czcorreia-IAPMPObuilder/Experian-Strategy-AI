@@ -23,14 +23,25 @@ class ProductExperienceTests(unittest.TestCase):
 
     def test_vector_brand_assets_are_referenced(self):
         self.assertIn("/assets/branding/Serasa_Experian_Logo_Horizontal.svg", HTML)
-        self.assertIn("/assets/avatar_x/Avatar_X_Vector.svg", HTML)
+        self.assertIn("/assets/avatar_x/Avatar_X_2D_Principal.png", HTML)
         self.assertIn("/assets/avatar_x/Avatar_X_3D_Principal.png", HTML)
+
+    def test_help_center_and_human_handoff_are_available(self):
+        self.assertIn('data-page="help"', HTML)
+        self.assertIn("function renderHelpBody()", HTML)
+        self.assertIn("HELP_FAQS", HTML)
+        self.assertIn("/api/handoff", HTML)
+        self.assertIn("supportConsent", HTML)
+        self.assertIn("addResolutionCheck(message)", HTML)
 
     def test_marketing_and_support_documents_exist(self):
         self.assertTrue((ROOT / "docs/gtm/GO_TO_MARKET_EXPERIAN_STRATEGY_AI.md").exists())
         self.assertTrue((ROOT / "docs/product/JORNADA_COMPLETA_USUARIO_X.md").exists())
         self.assertTrue((ROOT / "docs/product/ONE_PAGE_EXECUTIVO.html").exists())
         self.assertTrue((ROOT / "docs/support/FAQ_FALLBACK_HITL_X.md").exists())
+        self.assertTrue((ROOT / "docs/support/CENTRAL_AJUDA_HITL_X.md").exists())
+        self.assertTrue((ROOT / "api/handoff.py").exists())
+        self.assertTrue((ROOT / "tests/test_handoff.py").exists())
 
 if __name__ == "__main__":
     unittest.main()

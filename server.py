@@ -7,6 +7,7 @@ import json, os, sys, uuid
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'api'))
 from agent import run_agent, public_error_payload
+from handoff import validate_submission as validate_handoff, forward_to_human
 PORT=int(os.getenv('PORT','8000'))
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT),**kwargs)
@@ -27,6 +28,15 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
     def do_POST(self):
         route=self.path.split('?',1)[0]
+        if route=='/api/handoff':
+            try:
+                size=int(self.headers.get('Content-Length','0'))
+                if size<=0 or size>8000: return self.send_json({'ok':False,'code':'payload_too_large'},413)
+                payload=validate_handoff(json.loads(self.rfile.read(size).decode('utf-8')))
+                status,result=forward_to_human(payload); result['request_id']=payload['request_id']
+                return self.send_json(result,status)
+            except (UnicodeDecodeError,json.JSONDecodeError): return self.send_json({'ok':False,'code':'invalid_json'},400)
+            except ValueError as e: return self.send_json({'ok':False,'code':str(e)},400)
         if route not in ('/api/agent','/api/agent/demo'): return self.send_json({'error':'not_found'},404)
         request_id=str(uuid.uuid4())
         try:
