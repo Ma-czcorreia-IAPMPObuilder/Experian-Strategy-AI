@@ -28,10 +28,38 @@ class AgentTests(unittest.TestCase):
             def __enter__(self): return self
             def __exit__(self,*args): return False
             def read(self): return self.payload
-        first={'choices':[{'message':{'role':'assistant','content':None,'tool_calls':[{'id':'call_1','type':'function','function':{'name':'simulate_cash_impact','arguments':'{\"horizon_days\":15,\"scenario_pp\":5}'}}]}}]}
-        second={'choices':[{'message':{'role':'assistant','content':'Sou X. O cenário foi calculado com sucesso.'}}]}
-        with patch.dict(os.environ,{'OPENAI_API_KEY':'test-only-not-a-real-key'}), patch.object(agent.urllib.request,'urlopen',side_effect=[FakeResponse(first),FakeResponse(second)]):
+        first={'output':[{'type':'function_call','call_id':'call_1','name':'simulate_cash_impact','arguments':'{\"horizon_days\":15,\"scenario_pp\":5}'}]}
+        second={'output_text':'Sou X. O cenário foi calculado com sucesso.','output':[{'type':'message','content':[{'type':'output_text','text':'Sou X. O cenário foi calculado com sucesso.'}]}]}
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'test-only-not-a-real-key'}), patch.object(agent.urllib.request,'urlopen',side_effect=[FakeResponse(first),FakeResponse(second)]) as mocked:
             x=agent.run_agent('simule o caixa')
-        self.assertEqual(x['mode'],'openai-tool-calling')
+        self.assertEqual(x['mode'],'openai-responses-tool-calling')
         self.assertEqual(x['tool_results']['simulate_cash_impact']['illustrative_incremental_regularization_brl'],3215)
+        self.assertEqual(mocked.call_count,2)
+        first_req=mocked.call_args_list[0].args[0]
+        second_req=mocked.call_args_list[1].args[0]
+        self.assertTrue(first_req.full_url.endswith('/responses'))
+        second_payload=json.loads(second_req.data.decode())
+        self.assertTrue(any(item.get('type')=='function_call_output' and item.get('call_id')=='call_1' for item in second_payload['input']))
+
+    def test_rate_limit_retries_then_succeeds(self):
+        class FakeResponse:
+            def __init__(self,payload): self.payload=json.dumps(payload).encode()
+            def __enter__(self): return self
+            def __exit__(self,*args): return False
+            def read(self): return self.payload
+        first={'output_text':'Resposta após retry.','output':[{'type':'message','content':[{'type':'output_text','text':'Resposta após retry.'}]}]}
+        err=__import__('urllib.error',fromlist=['HTTPError']).HTTPError('https://api.openai.com/v1/chat/completions',429,'rate limit',{'Retry-After':'0'},BytesIO(b'{"error":{"code":"rate_limit_exceeded"}}'))
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'test-only-not-a-real-key'}), patch.object(agent.urllib.request,'urlopen',side_effect=[err,FakeResponse(first)]), patch.object(agent.time,'sleep') as sleep:
+            result=agent.run_agent('resuma')
+        self.assertEqual(result['mode'],'openai-responses-tool-calling')
+        sleep.assert_called_once()
+
+    def test_quota_error_is_not_retried(self):
+        err=__import__('urllib.error',fromlist=['HTTPError']).HTTPError('https://api.openai.com/v1/chat/completions',429,'quota',{},BytesIO(b'{"error":{"code":"insufficient_quota"}}'))
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'test-only-not-a-real-key'}), patch.object(agent.urllib.request,'urlopen',side_effect=err) as call, patch.object(agent.time,'sleep') as sleep:
+            with self.assertRaisesRegex(RuntimeError,'openai_quota_exceeded'):
+                agent.run_agent('resuma')
+        self.assertEqual(call.call_count,1)
+        sleep.assert_not_called()
+
 if __name__=='__main__': unittest.main()
