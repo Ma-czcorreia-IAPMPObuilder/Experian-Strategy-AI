@@ -94,3 +94,15 @@
 - Testes desta release ainda precisam ser executados sobre o commit e Preview. Testes anteriores não validam esta alteração.
 - Validação iOS/Android físicos pendente; timbre depende do sistema/navegador.
 - Produção permanece sem alteração até aprovação explícita do Product Owner.
+
+## Verificação do Preview — 15/12/2026
+- PR: #9 (aberto para revisão; não mesclado).
+- Commit inspecionado: 0035711d67abbd67f24bf0d2dd94f9d7de00732a.
+- Preview Vercel: https://experian-strategy-nx800ck64-ma-czcorreia-iapmpo-builder.vercel.app
+- Deployment: dpl_8xuqGutpKBmEowMfjYmbgjuBJCn8 — READY.
+- Build: concluído em 5s; aviso não bloqueante de submódulo Git não encontrado.
+- Logs de runtime: nenhuma linha retornada para o deployment na janela consultada de 30 min.
+- Erros de runtime: nenhum grupo retornado na janela consultada de 30 min.
+- Verificação estática: 20 assertions de presença de componentes/cópias foram confirmadas por leitura do conteúdo da branch. Isto não equivale à execução dos testes automatizados.
+- PENDENTE: executar python -m unittest discover -s tests -v, py_compile e node --check; smoke HTTP dos endpoints e interação real no navegador; teste de voz em aparelhos iOS/Android.
+- Produção: permanece no commit c9dff94; nenhum merge ou promoção foi realizado nesta release.
