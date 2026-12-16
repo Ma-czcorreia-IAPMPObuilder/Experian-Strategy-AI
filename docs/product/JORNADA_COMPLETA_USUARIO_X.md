@@ -36,3 +36,7 @@ Pergunta sobre caixa → consulta carteira sintética → priorização → simu
 
 ## Entrada pelo cockpit executivo
 A jornada começa na Tela Inicial. O cockpit mostra oito módulos: saúde financeira, clientes/recebíveis, risco prioritário, crédito/endividamento, planos, decisões pendentes, integrações e governança. Cada widget oferece CTA para a página lateral correspondente. O usuário personaliza visibilidade e ordem, salva a configuração no navegador ou restaura o padrão. A atualização sob demanda verifica /api/health e /api/selic e explicita indisponibilidade.
+
+
+## Jornada ampliada — leitura e preparação de dados
+Depois de atuar em caixa, carteira, risco e planos, o usuário pode consultar Relatórios para consolidar indicadores e ir a Configurações para carregar uma amostra CSV com revisão de duplicidades. O usuário mantém controle da gravação e pode exportar ou limpar a base local. A etapa de integração real permanece futura e requer conexão autorizada.

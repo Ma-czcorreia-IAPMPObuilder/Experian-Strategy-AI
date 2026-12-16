@@ -96,3 +96,13 @@ Materiais organizados para a banca estão em [docs/case](docs/case/README.md): d
 
 ## Tela Inicial — cockpit executivo personalizável
 A página inicial passa a concentrar oito módulos de leitura: saúde do caixa, clientes/recebíveis, risco prioritário, crédito/endividamento, planos de ações, decisões pendentes, integrações e governança. Cada painel oferece orientação e CTA para a página lateral de detalhamento. O usuário pode mostrar/ocultar widgets, reordenar e restaurar o layout padrão. Preferências ficam apenas no navegador (localStorage). Os indicadores usam os dados sintéticos existentes; status de /api/health e /api/selic são consultados sob demanda.
+
+
+## Release — Relatórios consolidados e Configurações de dados PME
+
+- A página Relatórios consolida indicadores de Financeiro, Cobrança e Recebíveis, Análises de Riscos, Planos e base local de clientes. Inclui detalhamento de envelhecimento, exposição por cliente, cenários, governança, exportação CSV e impressão/PDF.
+- Configurações inclui importação CSV local com prévia e confirmação explícita, validação, deduplicação por documento / ID externo+origem / e-mail+nome, revisão de conflitos, exportação e limpeza da base.
+- ERP PME Demo simula sincronização idempotente com dados sintéticos. Não conecta a ERP, CRM ou banco de dados real.
+- Os dados importados ficam no localStorage do navegador. Não usar dados pessoais reais ou informações financeiras confidenciais nesta demonstração.
+- Documentação consolidada: docs/product/CONSOLIDATED_PROJECT_HISTORY.md e docs/product/REPORTS_AND_CLIENT_DATA_CONFIGURATION.md.
+- Pacote de entregáveis: gerado pelo script scripts/build_case_deliverables.py e publicado como artifact do GitHub Actions a cada atualização de main, quando o workflow concluir com sucesso.

@@ -62,3 +62,11 @@
 - Personalização de visibilidade e ordenação, restauração do padrão e persistência local.
 - Status de backend e BCB/SGS atualizado sob demanda; indisponibilidade exposta explicitamente.
 - Indicadores calculados a partir dos estados sintéticos já usados nas páginas de domínio; sem ações externas.
+
+
+## 2026-12-15 — Relatórios consolidados e Central de dados PME (branch de revisão)
+- Relatórios passa a reunir saúde financeira, fluxo de caixa em cenários, aging de recebíveis, exposição por cliente, risco operacional, planos de ação, qualidade de dados e integrações.
+- Exportação CSV detalhada e impressão / salvar como PDF.
+- Configurações passa a aceitar CSV UTF-8 com prévia e confirmação, validação de registros, deduplicação e revisão de conflitos.
+- ERP PME Demo usa identificadores externos estáveis para simular sincronização idempotente; não acessa sistemas externos.
+- Documentação do histórico, especificação, roteiro de demo, Q&A, pitch e scorecard atualizados. Publicação em produção não realizada nesta branch.

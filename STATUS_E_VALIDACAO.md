@@ -43,7 +43,7 @@
 - Health Preview: model=`gpt-6-luna`; `openai_configured=false`; mode=`deterministic-demo`. Portanto, chamada real OpenAI/Tool Calling LLM não foi realizada.
 - BCB SGS 432: serviço respondeu com data futura `27/01/2027`; endpoint agora recusa a observação com HTTP 503 / `bcb_future_date`, sem apresentá-la como vigente.
 - Browser E2E não executado: Chromium/Playwright/Puppeteer não instalados no sandbox; revisão visual no navegador permanece pendente.
-- Produção não foi alterada; PR permanece draft para revisão e correções finais.
+- Produção não foi alterada; PR #11 está aberto e pronto para revisão.
 
 
 ## Release — Central de Ajuda e Avatar X 2D (15/12/2026)
@@ -170,3 +170,28 @@
 - Logs de produção: requests esperados com HTTP 200/503 conforme endpoint; nenhum grupo de erro de runtime encontrado.
 - Validações automatizadas da release candidata: 52/52 testes; py_compile; node --check do módulo dashboard e do script principal.
 - Não executado: E2E visual interativo em navegador e homologação de voz em dispositivos físicos iOS/Android.
+
+
+## Release em revisão — Relatórios e Configurações (15/12/2026)
+- Branch: feat/reporting-settings-data-hub-20261215.
+- Relatórios: consolidação de fontes compartilhadas de Financeiro, carteira, planos, integrações e base de clientes; aging; exposição; cenários e exportação.
+- Configurações: importação CSV local com prévia + confirmação; deduplicação por documento, ID externo por origem e e-mail + nome; conflitos encaminhados para revisão.
+- ERP PME Demo: sincronização sintética/idempotente no navegador; nenhuma conexão real a ERP/CRM/SQL.
+- Persistência da base importada: localStorage; sem envio do arquivo ao backend.
+- Testes, build, Preview e smoke HTTP desta branch: a executar e registrar antes de qualquer aprovação de merge.
+- Produção permanece no commit 7b1dfe38b90af6742c8e99670fdc6692875ce315 até aprovação explícita do Product Owner.
+
+
+## Validação final da branch — PR #11 (16/12/2026)
+- Branch: feat/reporting-settings-data-hub-20261215.
+- Commit validado: d4be18f3ff7f985b31140ca1f7ff2cb2335e541a.
+- PR #11: pronto para revisão, sem merge: https://github.com/Ma-czcorreia-IAPMPObuilder/Experian-Strategy-AI/pull/11.
+- Preview Vercel READY: https://experian-strategy-4hf7hu8fp-ma-czcorreia-iapmpo-builder.vercel.app/.
+- Deployment: dpl_6wQjcDjFLYB8yDYgiHFLiMRb9kAM; inspector: https://vercel.com/ma-czcorreia-iapmpo-builder/experian-strategy-ai/6wQjcDjFLYB8yDYgiHFLiMRb9kAM.
+- CI GitHub Actions run #49692470487: SUCESSO; 58/58 testes; python -m py_compile server.py api/*.py tests/*.py scripts/*.py passou; node --check assets/home_dashboard.js passou; script inline do index.html passou em node --check.
+- Geração do pacote passou e artifact foi publicado: Experian-Strategy-AI-Entregaveis-d4be18f3ff7f985b31140ca1f7ff2cb2335e541a (artifact ID 16951466129; digest sha256:c399b5f135d4f1fa9883baf4b675ba937d648c48014e59de05eb74b27e8b12dc; expira em 16/03/2027).
+- Runtime logs: nenhum log encontrado nos últimos 30 minutos do deployment consultado; erros de runtime: nenhum grupo encontrado na última hora.
+- Smoke HTTP direto e navegação browser do Preview: NÃO CONFIRMADOS nesta sessão; a URL não foi acessível pela ferramenta de navegação. Não equivaler a ausência de erros.
+- E2E interativo para chat, relatórios, importação, reimportação/deduplicação e conflitos: NÃO EXECUTADO.
+- Voz em dispositivos físicos iOS/Android: NÃO EXECUTADA.
+- Produção permanece inalterada no main 7b1dfe38b90af6742c8e99670fdc6692875ce315 até aprovação explícita do Product Owner.

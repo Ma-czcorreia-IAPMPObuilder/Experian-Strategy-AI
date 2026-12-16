@@ -1,52 +1,62 @@
-# Perguntas da Banca — Respostas preparadas
+# Perguntas da Banca — respostas preparadas
 
-**1. O score exibido é Serasa Score?**  
-Não. É um indicador comportamental sintético criado para demonstrar a experiência. Não consulta bases privadas nem equivale ao Serasa Score ou Rating Experian. Uma integração real depende de produto, contrato, finalidade, base legal e homologação.
+## Produto e mercado
 
-**2. Como a estratégia escolhe o canal?**  
-Compara apenas canais elegíveis no perfil fictício, usando aderência sintética, preferência e custo unitário hipotético. O ranking é explicável. Não há telefone/e-mail real nem disparo.
+**1. Qual dor foi escolhida e por quê?**  
+A PME convive com recebíveis atrasados e toma decisões de cobrança de forma fragmentada. O problema afeta o caixa, consome tempo e pode prejudicar o relacionamento. O recorte conecta cobrança à saúde financeira.
 
-**3. Como determina a régua?**  
-Regras determinísticas ponderam dias em atraso, exposição, criticidade e contestação. Casos contestados priorizam resolução antes de insistir na cobrança.
+**2. O que diferencia a solução de um dashboard?**  
+O dashboard informa; X interpreta a intenção, escolhe ferramentas permitidas, organiza simulações e prepara um plano com próximos passos. O usuário continua no controle.
 
-**4. O LLM calcula score ou custo?**  
-Não. Esses cálculos permanecem determinísticos e reproduzíveis. O LLM interpreta intenção, orquestra ferramentas permitidas e explica o resultado.
+**3. Qual é a evidência de valor?**  
+A entrega prova fluxo e implementação, não impacto comercial causal. A hipótese precisa de entrevistas, baseline e piloto acompanhado. O exemplo de R$ 3.215 é um cálculo hipotético, não recuperação observada.
 
-**5. O que impede envio indevido?**  
-A release apenas prepara rascunhos. Não implementa ferramenta de envio. Uma evolução exigiria opt-in verificável, supressão, horário permitido, autenticação, idempotência, alçada e confirmação humana.
+## IA e arquitetura
 
-**6. Como mede valor?**  
-Tempo de preparação, custo por contato efetivo, regularização conciliada, qualidade da recomendação, reclamações e opt-out, comparados com baseline/grupo de controle.
+**4. Onde a IA decide e onde o código decide?**  
+O modelo interpreta linguagem, seleciona ferramentas allowlisted e explica resultados. As regras determinísticas calculam priorização, valores e cenários financeiros. O modelo não deve inventar valores financeiros nem executar ações externas.
 
-**7. Como escala para múltiplas PMEs?**  
-Tenant isolation, RBAC, limites por tenant, conectores via API/MCP, auditoria, budgets, observabilidade, RAG com ACL se necessário e aprovação de Segurança, Privacidade, Crédito e Jurídico.
+**5. O Tool Calling foi testado com modelo real?**  
+Os testes automatizados usam mocks. O endpoint demonstra modo determinístico quando a chave/quota não está habilitada. Não se deve confundir teste de contrato, demo determinística e chamada real ao modelo.
 
-**8. A voz do X é igual em todo celular?**  
-Não é possível garantir timbre idêntico: o sintetizador e as vozes pt-BR são fornecidos pelo sistema operacional/navegador. O produto segmenta respostas, serializa a fila, aplica parâmetros expressivos e permite interromper/repetir. Validar em aparelhos-alvo antes de declarar compatibilidade universal.
+**6. O que acontece quando a IA ou uma API falha?**  
+Erros têm código rastreável, fallback explícito e orientação para revisão humana. A indisponibilidade do BCB/SGS é exibida, sem inventar taxa vigente.
 
-**9. Como o agente aprende com rejeições?**  
-No MVP, o feedback é registrado no fluxo demonstrativo. Produção requer política de retenção, rotulagem, avaliação offline e governança antes de alterar políticas/modelos.
+## Segurança e governança
 
-**10. Qual é a maior lacuna para produção?**  
-Dados autorizados e governados, integração real com CRM/ERP e canais, autenticação/tenancy, validação de custos e desempenho, teste mobile em dispositivos reais e aprovação do modelo operacional.
+**7. Os dados são dados reais da Serasa Experian?**  
+Não. A carteira, scores, ratings, perfis e custos são sintéticos. Não há consulta a bases privadas. A aplicação é protótipo independente, não produto oficial ou homologado da Serasa Experian.
 
-**11. O simulador indica a melhor instituição?**  
-Não. Ofertas e taxas são fictícias; o ranking considera taxa mensal nominal e fórmula Price. CET, IOF, tarifas, seguros, garantias, carência e condições contratuais não estão incluídos.
+**8. O que acontece após clicar em aprovar?**  
+Nesta versão, a aprovação é registro local demonstrativo. Nenhuma mensagem, pagamento, contratação ou alteração cadastral é executada. Uma futura execução requer alçada, autenticação contextual, consentimento, idempotência, logs e auditoria.
 
-**12. O índice de risco é score de crédito?**  
-Não. É índice operacional demonstrativo de atraso, exposição e concentração. Não equivale ao Serasa Score ou Rating Experian e não é PD ou perda esperada.
+**9. O índice de risco é um score de crédito?**  
+Não. É uma heurística operacional explicável para demonstração. Não é score de bureau, PD calibrada, perda esperada nem base única para decisão adversa.
 
-**13. O produto explica a razão real de uma negativa?**  
-Não. Apresenta hipóteses educativas; o motivo real e os dados usados devem ser solicitados à instituição credora.
+**10. Como é preservada a LGPD?**  
+O protótipo usa dados sintéticos. O uso real precisa finalidade e base legal, minimização, retenção, tenant isolation, controle de acesso, auditoria, criptografia e fluxo de atendimento aos direitos do titular.
 
-**14. O que ocorre quando a API BCB falha?**  
-A tela explica a indisponibilidade e oferece atalho para Integrações. Nunca inventa taxa.
+## Relatórios, dados e integração
 
-**15. De onde vêm os indicadores da Tela Inicial?**  
-São derivados da amostra sintética já utilizada em Financeiro, Cobrança e Recebíveis, Riscos e Planos. Status de backend/BCB são consultados nos endpoints existentes.
+**11. Como os relatórios garantem consistência entre abas?**  
+Eles reutilizam o portfolio, financeSnapshot() e actionPlans usados pelas páginas de domínio. Assim, a leitura não cria uma segunda fonte de métricas nem recalcula valores com premissas diferentes.
 
-**16. O usuário pode personalizar?**  
-Sim. Pode mostrar/ocultar e reordenar oito painéis. A preferência fica no navegador e não é enviada ao backend.
+**12. Como a importação evita clientes duplicados?**  
+Normaliza documento, combina ID externo com origem, e usa e-mail + nome como chave adicional. Conflitos de nome ou identidade vão para revisão; a mesclagem só preenche campos vazios e não sobrescreve valores conflitantes automaticamente.
 
-**17. A recomendação executa a ação?**  
-Não. O painel orienta e navega para a área de detalhe. Aprovação continua no fluxo HITL; ações externas seguem bloqueadas.
+**13. O ERP já está conectado?**  
+Não. ERP PME Demo simula sincronização com IDs externos estáveis e dados sintéticos no navegador. Conectar ERP ou banco real requer API/OAuth, backend, segredo protegido, tenant e auditoria.
+
+**14. Onde os clientes importados ficam armazenados?**  
+Nesta release demonstrativa, ficam no localStorage do navegador. Isso não é banco corporativo, não sincroniza entre dispositivos e não deve receber dados pessoais reais/confidenciais.
+
+## Execução e evolução
+
+**15. O que foi comprovado tecnicamente?**  
+A release anterior teve 52 testes automatizados aprovados, compilação Python e validação de sintaxe JavaScript; smoke tests HTTP em produção. E2E visual em navegador e homologação física da voz permanecem pendentes. Os resultados desta nova branch precisam ser registrados após CI e Preview.
+
+**16. O que falta antes de produção real?**  
+E2E e usabilidade, conexão autenticada e multi-tenant, armazenamento seguro, auditoria, homologação dos conectores e piloto com baseline. A promoção da nova branch depende de aprovação explícita do Product Owner.
+
+**17. A nota 92/100 é oficial?**  
+Não. É autoavaliação independente indicativa, baseada em critérios do desafio. A banca atribui a nota oficial.

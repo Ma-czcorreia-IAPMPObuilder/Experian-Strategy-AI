@@ -1,30 +1,34 @@
 # Case — Experian Strategy AI
 
-Este diretório reúne os materiais organizados para avaliação do desafio técnico. O produto é um protótipo independente e demonstrativo, não uma funcionalidade oficial ou homologada da Serasa Experian.
+Este diretório reúne os materiais para avaliação do desafio PM Tech Specialist IA. O produto é um protótipo independente e demonstrativo; não é uma funcionalidade oficial ou homologada da Serasa Experian.
 
 ## Entregáveis principais
-1. [Documento de Produto](01_documento_produto.md) — dor, persona, sizing, impacto, hipótese, métricas e escopo.
-2. [Visão de Escala](02_visao_de_escala.md) — arquitetura, LGPD, segurança, qualidade, custo e observabilidade.
-3. [Registro de Uso de IA](03_registro_de_uso_ia.md) — onde a IA foi usada, decisões humanas, validações e limitações.
-4. [Pitch em 8 slides](04_pitch_8_slides.md) — roteiro completo na ordem do desafio.
-5. [Roteiro de Demonstração](05_roteiro_demo_10_min.md) — sequência de 10 minutos para a banca.
-6. [Perguntas e Respostas](06_perguntas_da_banca.md) — preparação técnica e de produto.
-7. [Avaliação Independente Indicativa](07_avaliacao_independente.md) — scorecard, evidências, lacunas e plano para superar 90 pontos.
-8. [Arquitetura e Guardrails](08_arquitetura_e_guardrails.md) — desenho do MVP e evolução segura.
-9. [Checklist de Entrega](09_checklist_de_entrega.md) — validações e estado da publicação.
+1. Documento de Produto — dor, persona, sizing, hipótese, impacto, métricas e escopo.
+2. Visão de Escala — arquitetura, LGPD, segurança, qualidade, custo e observabilidade.
+3. Registro do Uso de IA — ferramentas, decisões humanas, validações e limitações.
+4. Pitch em 8 slides — roteiro de apresentação na ordem obrigatória do desafio.
+5. Roteiro de demonstração — sequência de dez minutos, incluindo cockpit, relatórios e importação.
+6. Perguntas e respostas — preparação de Produto, Engenharia, IA, segurança e dados.
+7. Avaliação independente indicativa — scorecard, ressalvas e gaps; não é nota oficial.
+8. Arquitetura e guardrails — desenho, autonomia em fases e side effects bloqueados.
+9. Checklist de entrega — estado e evidências da release.
+
+## Documentação consolidada do produto
+- Histórico consolidado dos projetos: docs/product/CONSOLIDATED_PROJECT_HISTORY.md
+- Especificação de Relatórios e Configurações: docs/product/REPORTS_AND_CLIENT_DATA_CONFIGURATION.md
+- Registro desta release: docs/product/PROJECT_RELEASE_REPORTS_SETTINGS.md
+- Finanças e riscos explicáveis: docs/product/FINANCEIRO_E_RISCO_EXPLICAVEIS.md
+- Jornada completa do usuário com X: docs/product/JORNADA_COMPLETA_USUARIO_X.md
+- Métricas PM: docs/product/METRICAS_PM_NORTH_STAR_KR_ROI.md
+- One-page executivo em HTML: docs/product/ONE_PAGE_EXECUTIVO.html
 
 ## Dados e integridade
 - Carteira, score, rating, perfil, comportamento e custos de cobrança são sintéticos.
-- Score de pagamento e rating sintéticos não equivalem ao Serasa Score nem ao Rating Experian.
-- Nenhuma consulta a bases privadas Serasa Experian é feita por este case.
-- O agente prepara análise, simulação, mensagem e plano; não envia WhatsApp/e-mail/SMS, realiza pagamentos ou altera cadastros.
+- Score/rating sintéticos não equivalem ao Serasa Score nem ao Rating Experian.
+- Nenhuma consulta a bases privadas Serasa Experian é feita pelo case.
+- X prepara análise, simulação, mensagem e plano; não envia WhatsApp/e-mail/SMS, não faz pagamentos nem altera cadastros.
+- Importação CSV e ERP PME Demo são locais e demonstrativos; não são conectores corporativos reais.
 - Qualquer ação externa futura exige integração autorizada, base legal, consentimento aplicável e aprovação humana (HITL).
 
 ## Como executar
-A aplicação e as funções serverless estão na raiz do repositório. Siga o [README principal](../../README.md). O caminho `simulador_local` não existe na branch `main` atual.
-
-## Atualização 15/12/2026 — orientação financeira e risco
-Esta release amplia Financeiro e Análises de Riscos. Consulte docs/product/FINANCEIRO_E_RISCO_EXPLICAVEIS.md para fórmulas, premissas, limites e exemplos. Taxas, fluxos, clientes e sinais de risco são sintéticos. O Preview deve ser validado antes de qualquer promoção.
-
-## Atualização — cockpit executivo
-A demonstração começa na Tela Inicial. O cockpit consolida caixa, clientes/recebíveis, risco prioritário, crédito, planos, decisões pendentes, integrações e governança. Cada painel leva à página lateral de detalhe. Visibilidade e ordem são personalizáveis; preferências salvas localmente. Indicadores do protótipo continuam sintéticos e não executam ações externas.
+A aplicação e as funções serverless estão na raiz do repositório. Siga o README principal. O diretório raiz de deploy Vercel é o próprio repositório.

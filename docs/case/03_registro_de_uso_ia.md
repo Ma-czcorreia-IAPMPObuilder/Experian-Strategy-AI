@@ -28,3 +28,7 @@ Cenário de caixa, prestação Price e índice operacional são determinísticos
 
 ## Uso de IA na Tela Inicial
 Os resumos, cobertura de liquidez, ordenação de recebíveis, índice operacional de risco, contagem de ações/recomendações e orientações dos widgets são determinísticos. Não são fatos inventados pelo LLM. O status do backend/BCB é consultado nos endpoints existentes. A IA não aprova ações, contrata crédito ou altera limites; CTAs direcionam o usuário para análise e decisão humana.
+
+
+## Uso de IA na release de Relatórios/Configurações
+IA foi usada como apoio à especificação, geração/revisão de código, documentação, pitch e materiais. A deduplicação é regra determinística no frontend, não uma inferência de LLM. A pessoa usuária confirma a importação; conflitos são sinalizados e não mesclados silenciosamente. ERP Demo não acessa sistemas reais.
