@@ -52,3 +52,20 @@
 - [x] Pitch em oito slides e roteiro de demo.
 - [x] Q&A e avaliação indicativa.
 - [x] One-page executivo e pacote com documentação, dados e fonte.
+
+
+## Evidências finais da versão (16/12/2026)
+- [x] 24 PMEs sintéticas com perfis e recebíveis; totais reconciliados.
+- [x] Frontend e APIs alinhados ao dataset canônico.
+- [x] Benchmark competitivo e entregáveis atualizados.
+- [x] CI na HEAD 8b296a1: 71/71 testes, py_compile e Node checks aprovados.
+- [x] Artifact do GitHub Actions criado (ID 16955155927) e ZIP baixado/testado sem erro.
+- [ ] Preview da HEAD final: bloqueado por quota Vercel (HTTP 402 api-deployments-free-per-day); último Preview READY é de commit anterior.
+- [ ] Smoke HTTP direto e E2E/browser na HEAD final.
+- [ ] Voz em dispositivos físicos iOS/Android.
+
+## Promoção
+- [x] PR #12 aberto para revisão e integra cumulativamente as alterações de PR #11.
+- [ ] Resolver disponibilidade de deployment Preview da HEAD final.
+- [ ] Revisão funcional humana e aprovação explícita do Product Owner.
+- [ ] Merge e promoção para produção somente após aprovação.
