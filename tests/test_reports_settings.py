@@ -19,6 +19,8 @@ class TestReportsAndClientSettings(unittest.TestCase):
             "Exposição por cliente e prioridade de cobrança",
             "exportFullReportCsv",
             "printFullReport",
+            "riskSignal(r)",
+            "Risco operacional por cliente",
         ]:
             self.assertIn(marker, INDEX)
 
