@@ -50,7 +50,7 @@
 
 ## Aprovação e produção
 - [x] Branch dedicada criada: feat/reporting-settings-data-hub-20261215.
-- [x] PR #11 aberto em draft para revisão.
+- [x] PR #11 pronto para revisão para revisão.
 - [x] Preview READY e validação automatizada/artefato concluídos.
 - [ ] Revisão funcional humana do Preview e E2E.
 - [ ] Aprovação explícita do Product Owner.
