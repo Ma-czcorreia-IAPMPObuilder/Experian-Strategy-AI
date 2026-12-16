@@ -356,7 +356,7 @@ function headerAliases(header){
   document:['cnpj','cpfcnpj','documento','document','taxid','documentonacional'],
   email:['email','e_mail','correioeletronico'],
   phone:['telefone','celular','phone','mobile','fone'],
-  externalId:['idcliente','codigoexterno','codigocliente','externalid','customerid','clientid','idexterno'],
+  externalId:['idcliente','codigoexterno','codigocliente','externalid','externalcustomerid','customerid','clientid','idexterno'],
   segment:['segmento','ramo','atividade','segment','industry'],
   status:['status','situacao','estado']
  };
@@ -422,7 +422,7 @@ function mergeRegistryRows(inputRows,source,persist){
   if(matches.sameName.length||matches.sameEmail.length){
    stats.review++;return;
   }
-  customer.id=(customer.document||((source+'|'+customer.externalId).toLowerCase())||(customer.email+'|'+normalizeRegistryText(customer.name)));
+  customer.id=(customer.document||(customer.externalId?(source+'|'+customer.externalId).toLowerCase():(customer.email+'|'+normalizeRegistryText(customer.name))));
   base.push(customer);stats.added++;
  });
  stats.total=base.length;
