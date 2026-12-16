@@ -36,9 +36,11 @@ class FinanceRiskAdvisoryTests(unittest.TestCase):
         self.assertIn("action.onclick=()=>setPage('integrations')", HTML)
         self.assertIn("temporariamente indisponível", HTML)
 
-    def test_x_voice_uses_lower_pitch_and_humanized_rate(self):
-        self.assertIn("utterance.rate=0.94", HTML)
-        self.assertIn("utterance.pitch=0.92", HTML)
+    def test_x_voice_uses_deeper_pitch_and_faster_natural_rate(self):
+        self.assertIn("utterance.rate=tone==='grave-neutral'?1.04:1.02", HTML)
+        self.assertIn("utterance.pitch=tone==='grave-neutral'?0.78:0.92", HTML)
+        self.assertIn("setTimeout(next,70)", HTML)
+        self.assertIn("grave-neutral", HTML)
 
 if __name__ == "__main__":
     unittest.main()
