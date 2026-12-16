@@ -10,6 +10,13 @@ class ActionPlansUiTests(unittest.TestCase):
         self.assertIn("PME · Varejo", HTML)
         self.assertIn("PME · Serviços", HTML)
 
+    def test_seed_plans_are_derived_from_shared_portfolio(self):
+        self.assertIn("function buildSeedPlansFromPortfolio()", HTML)
+        self.assertIn("portfolio.filter(r=>r.dispute)", HTML)
+        self.assertIn("portfolio.filter(r=>r.days===0)", HTML)
+        self.assertIn("receivableId:r.id", HTML)
+        self.assertIn("experian_strategy_ai_action_plans_v2", HTML)
+
     def test_editable_action_fields_exist(self):
         for field in ("title", "owner", "due", "amount", "channel", "status"):
             self.assertIn(f'data-action-field="{field}"', HTML)
@@ -25,7 +32,7 @@ class ActionPlansUiTests(unittest.TestCase):
         self.assertIn("Nova sugestão disponível", HTML)
 
     def test_local_persistence_and_export_exist(self):
-        self.assertIn("experian_strategy_ai_action_plans_v1", HTML)
+        self.assertIn("experian_strategy_ai_action_plans_v2", HTML)
         self.assertIn("persistPlans", HTML)
         self.assertIn("exportPlans", HTML)
 
