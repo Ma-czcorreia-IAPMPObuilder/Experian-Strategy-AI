@@ -1,41 +1,52 @@
-# Pitch — 8 slides (ordem do desafio)
+# Pitch final — 8 slides para banca PM Tech Specialist IA
 
-## Slide 1 — Experian Strategy AI
-**Subtítulo:** Copiloto financeiro para priorizar recebíveis e apoiar decisões de cobrança com IA e controle humano.
+**História central:** da carteira à decisão, com X. A PME não precisa de mais um painel; precisa saber o que fazer primeiro. X prioriza recebíveis, simula cenários e prepara ações; a pessoa responsável revisa, ajusta ou rejeita.
 
-**Mensagem:** menos tempo preparando a régua; mais clareza para decidir sem perder o relacionamento.
+## 1. Capa e resumo
+**Experian Strategy AI**  
+Copiloto financeiro e de cobrança para PMEs. Transforma uma carteira fragmentada em prioridades, cenários e planos de ação revisáveis.  
+Mensagem-chave: menos tempo para preparar a régua; mais clareza para decidir com segurança.  
+Status: aplicação publicada; dados sintéticos; HITL; sem ações externas.
 
-## Slide 2 — A dor
-PMEs conciliam faturamento, cobrança e caixa com planilhas, ERP e contatos dispersos. A priorização manual não pondera exposição, atraso, perfil, canal permitido e custo por contato. O resultado é trabalho repetitivo e risco de comunicação inadequada.
+## 2. A dor
+Persona ilustrativa: proprietário, controller ou analista financeiro de PME com equipe enxuta. Recebíveis atrasados e controles dispersos entre ERP, planilhas e mensageria. A decisão manual combina valor, atraso e efeito no caixa com pouca rastreabilidade.  
+Alternativas: ERP sem orientação contextual, planilhas, régua fixa e contato individual.  
+Evidência: o briefing do desafio identifica cobrança como dor recorrente; a carteira apresentada é sintética. Entrevistas com PMEs ainda são necessárias.
 
-## Slide 3 — Tamanho e impacto
-Hipótese bottom-up: 100 mil PMEs elegíveis × 20% com uso recorrente × 30 minutos poupados por semana = 520 mil horas/ano de capacidade potencial. Premissas precisam ser validadas com pesquisa e piloto; não é mercado endereçável comprovado.
+## 3. Tamanho e impacto
+Contexto de mercado e sizing devem aparecer separados de resultado medido. A referência de 24,1 milhões de pequenos negócios e a hipótese de alcance 5–10% são premissas citadas no material-base, a validar em fonte e discovery antes de uso comercial.  
+Exemplo da demo: R$ 64,3 mil em recebíveis vencidos; hipótese matemática de +5 p.p. equivale a R$ 3.215 em 15 dias. É apenas cálculo ilustrativo, não previsão nem recuperação observada.  
+Valor a validar: reduzir tempo até ação qualificada e melhorar regularização sem aumentar reclamações, contatos indevidos ou opt-out.
 
-## Slide 4 — A solução
-Demonstração: carteira sintética → criticidade e perfil simulado → canal elegível → régua e custo → mensagem consultiva → revisão humana.  
-Produto: https://experian-strategy-ai.vercel.app/  
-Score/rating não são Serasa Score nem Rating Experian; não há consulta a bases privadas.
+## 4. A solução
+Demonstração ponta a ponta: pedido em texto/voz → X interpreta → escolhe ferramenta allowlisted → prioriza e simula → prepara recomendação e plano → pessoa responsável edita/aprova/rejeita.  
+O cockpit inicial organiza oito módulos: caixa, clientes/recebíveis, risco, crédito, planos, decisões, integrações e governança.  
+Financeiro, Riscos e Cobrança usam as mesmas estruturas demonstrativas. Relatórios consolida as fontes; Configurações importa CSV e oferece sincronização ERP simulada.  
+Aplicação: https://experian-strategy-ai.vercel.app/
 
-## Slide 5 — Arquitetura e IA
-Frontend web responsivo; Python serverless; API de agente via Responses Tool Calling; endpoint determinístico de estratégia de cobrança; dados sintéticos; logs e guardrails. IA interpreta e explica; ferramentas calculam. As chaves ficam somente no backend.
+## 5. Como foi construído
+Frontend web responsivo; Python serverless na Vercel; Responses API / Function Calling no caminho configurado; ferramentas locais allowlisted; cálculos determinísticos para ranking e finanças; APIs públicas BCB/SGS 432 e BrasilAPI.  
+Quatro ferramentas: priorizar recebíveis; simular impacto no caixa; preparar rascunho de ação; criar follow-up local.  
+O LLM interpreta intenção, orquestra ferramentas e explica; o código determina valores, prestações e custos.  
+A chave fica no backend. O modo demo é determinístico e declarado. Testes mock não comprovam chamada real ao modelo.
 
-## Slide 6 — Hipótese, métricas e aprendizado
-North Star: planos revisados por humano com resultado conciliado. Medir ativação, tempo até primeira estratégia, custo por contato efetivo, edição/rejeição, regularização conciliada, opt-out e reclamação. Aprendizados esperados: canal, cadência e custo variam por perfil; calibrar com dados autorizados e teste controlado.
+## 6. Hipótese, métricas e aprendizados
+North Star: percentual de carteiras elegíveis com ao menos uma ação aprovada e resultado conciliado na janela.  
+Indicadores: tempo até plano; taxa de edição/aprovação/rejeição; custo por sessão; conclusão de ferramentas; regularização conciliada; reclamações e opt-out.  
+Evidência técnica da release anterior: 52/52 testes automatizados, py_compile e Node check aprovados; smoke HTTP em produção; nenhum grupo de erro de runtime identificado no período consultado.  
+Pendências: E2E interativo em navegador, homologação de voz em aparelhos e piloto com baseline real. BCB/SGS retornou 503 bcb_unavailable na última verificação conhecida.
 
-## Slide 7 — Escala e riscos
-LGPD, consentimento/opt-out, tenant isolation, RBAC, trilha de auditoria, qualidade, orçamento, observabilidade e avaliação de modelos. Bloquear envio real até homologação e HITL. Riscos: perfil sintético confundido com score oficial, contato indevido, alucinação, viés e custo de canal/modelo.
+## 7. Escala e riscos
+Dados sintéticos; nenhuma consulta privada Serasa; nenhum envio, pagamento ou contratação. HITL e allowlist são obrigatórios.  
+Para produção real: OIDC/OAuth, tenant isolation, RBAC, auditoria, retenção, cofre de segredos, qualidade de dados, evals, red team, monitoramento de custo/latência, contrato de conectores e governança LGPD.  
+Importação desta branch: CSV no navegador e ERP Demo são locais e simulados; não são integração real. Dado real exige backend multi-tenant e homologação.
 
-## Slide 8 — Próximos passos
-1. Piloto com PMEs e dados autorizados.
-2. Validar baseline, canais e custos contratados.
-3. Integrar CRM/ERP e autenticação.
-4. Calibrar indicadores com Governança, Risco e Jurídico.
-5. Aprovar autonomia por alçada.
+## 8. Próximos passos
+1. Homologar Preview desta branch e executar E2E de Relatórios e Configurações.
+2. Validar regras de deduplicação com arquivos de teste e conflitos controlados.
+3. Entrevistar 5–10 PMEs, medir baseline e ajustar a North Star.
+4. Integrar ERP/CRM reais por API/OAuth autorizada, com tenant e trilha de auditoria.
+5. Fazer piloto controlado com dados autorizados, medir resultado conciliado e só então decidir autonomia por alçada.
 
-Produção depende de aprovação explícita do Product Owner e gates de segurança.
-
-## Atualização do pitch — visão financeira integrada
-Destacar que X conecta caixa, carteira de clientes e custo de dívida: cobertura das obrigações, cenários conservador/base/favorável, concentração e comparação de prestações. Demonstrar risco por cliente, fatores e mitigação. Reforçar que números são sintéticos e que X apoia, mas não substitui, decisão humana.
-
-## Abertura revisada — Tela Inicial
-Começar pelo cockpit executivo: explicar alerta de capital de giro e cobertura de obrigações, mostrar principais recebíveis e risco prioritário, depois conectar crédito, planos e decisões pendentes. Personalizar o painel ao vivo, ocultando/reexibindo um módulo e alterando sua ordem. Demonstrar o CTA que abre Financeiro, Análises de Riscos ou Planos. Reforçar que dados são sintéticos e a preferência fica no navegador.
+**Recomendação:** evoluir para piloto controlado; não escalar autonomia antes de validar valor, dados e governança.  
+**Nota:** qualquer scorecard independente é estimativa de autoavaliação; não representa nota oficial da Serasa Experian.
