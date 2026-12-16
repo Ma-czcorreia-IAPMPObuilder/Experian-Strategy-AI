@@ -54,7 +54,7 @@ class TestReportsAndClientSettings(unittest.TestCase):
     def test_external_connectors_are_explicitly_not_real(self):
         self.assertIn("não é armazenamento corporativo", INDEX)
         self.assertIn("Planejado", INDEX)
-        self.assertIn("Nenhum ERP, SQL Server", INDEX)
+        self.assertIn("Nenhum sistema externo foi acessado", INDEX)
         self.assertIn("localStorage", INDEX)
 
 
