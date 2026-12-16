@@ -10,6 +10,7 @@ A tela consome as mesmas fontes de estado já usadas pelas páginas de domínio:
 - portfolio: recebíveis sintéticos, cliente, valor e dias de atraso.
 - financeSnapshot(): carteira total, vencidos, vincendos, caixa, compromissos e saídas operacionais.
 - actionPlans: planos, status, ações e decisões locais.
+- riskSignal(receivable): o mesmo índice operacional e os mesmos fatores explicáveis da aba Análises de Riscos.
 - selic: quando consultada nesta sessão, exibe somente o estado disponível; indisponibilidade permanece explícita.
 - experian_strategy_ai_client_registry_v1: cadastro de clientes importado localmente.
 
@@ -18,8 +19,9 @@ A tela consome as mesmas fontes de estado já usadas pelas páginas de domínio:
 2. Saúde financeira: caixa, obrigações, recebíveis a vencer/vencidos e cenários em 30 dias.
 3. Envelhecimento da carteira: faixas 1–15, 16–30 e 31+ dias.
 4. Exposição por cliente: valor vencido, atraso, participação e prioridade operacional.
-5. Planos e governança: quantidade de planos, decisões aguardando revisão, aprovadas e rejeitadas localmente.
-6. Qualidade e integrações: quantidade de clientes importados e status do serviço público consultado.
+5. Risco operacional por cliente: sinal, índice sintético e fatores de atraso, exposição e concentração reutilizando riskSignal().
+6. Planos e governança: quantidade de planos, decisões aguardando revisão, aprovadas e rejeitadas localmente.
+7. Qualidade e integrações: quantidade de clientes importados e status do serviço público consultado.
 
 ### Regras de consistência
 - Não recalcular métricas com premissas diferentes das páginas Financeiro e Cobrança.
