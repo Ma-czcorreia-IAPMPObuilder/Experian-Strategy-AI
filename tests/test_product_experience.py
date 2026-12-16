@@ -22,7 +22,7 @@ class ProductExperienceTests(unittest.TestCase):
         self.assertIn("data-insight-reproposal", HTML)
 
     def test_insights_and_product_metrics_reuse_canonical_portfolio(self):
-        self.assertIn("financeSnapshot().overdue", HTML)
+        self.assertIn("const snap=financeSnapshot()", HTML)
         self.assertIn("function buildInitialInsights()", HTML)
         self.assertIn("portfolio.length", HTML)
         self.assertIn("North Star · Plano aprovado e resultado conciliado", HTML)
