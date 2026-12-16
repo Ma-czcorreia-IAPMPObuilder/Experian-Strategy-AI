@@ -8,10 +8,22 @@ class AgentTests(unittest.TestCase):
         rows=agent.rank_receivables(5)
         self.assertEqual(len(rows),5)
         self.assertEqual(rows,sorted(rows,key=lambda x:(-x['priority_score'],-x['amount'])))
+    def test_rank_can_return_complete_24_customer_portfolio(self):
+        rows=agent.rank_receivables(24)
+        self.assertEqual(len(rows),24)
+        self.assertEqual(len({x["id"] for x in rows}),24)
+        self.assertTrue(all("sector" in x and "persona" in x and "context" in x for x in rows))
+
+    def test_demo_summary_uses_current_portfolio_totals(self):
+        result=agent.demo_response("analise a carteira")
+        self.assertIn("24 PMEs sintéticas",result["assistant"])
+        self.assertIn("R$ 291.900,00",result["assistant"])
+        self.assertIn("R$ 14.595,00",result["assistant"])
+
     def test_simulation_is_deterministic(self):
         x=agent.simulate_cash_impact(15,5)
-        self.assertEqual(x['overdue_exposure_brl'],64300)
-        self.assertEqual(x['illustrative_incremental_regularization_brl'],3215)
+        self.assertEqual(x['overdue_exposure_brl'],291900)
+        self.assertEqual(x['illustrative_incremental_regularization_brl'],14595)
     def test_draft_never_sends(self):
         x=agent.draft_collection_action()
         self.assertFalse(x['sent']); self.assertTrue(x['requires_human_approval'])
@@ -33,7 +45,7 @@ class AgentTests(unittest.TestCase):
         with patch.dict(os.environ,{'OPENAI_API_KEY':'test-only-not-a-real-key'}), patch.object(agent.urllib.request,'urlopen',side_effect=[FakeResponse(first),FakeResponse(second)]) as mocked:
             x=agent.run_agent('simule o caixa')
         self.assertEqual(x['mode'],'openai-responses-tool-calling')
-        self.assertEqual(x['tool_results']['simulate_cash_impact']['illustrative_incremental_regularization_brl'],3215)
+        self.assertEqual(x['tool_results']['simulate_cash_impact']['illustrative_incremental_regularization_brl'],14595)
         self.assertEqual(mocked.call_count,2)
         first_req=mocked.call_args_list[0].args[0]
         second_req=mocked.call_args_list[1].args[0]
