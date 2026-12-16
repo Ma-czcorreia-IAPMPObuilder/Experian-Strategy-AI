@@ -106,3 +106,37 @@ A página inicial passa a concentrar oito módulos de leitura: saúde do caixa, 
 - Os dados importados ficam no localStorage do navegador. Não usar dados pessoais reais ou informações financeiras confidenciais nesta demonstração.
 - Documentação consolidada: docs/product/CONSOLIDATED_PROJECT_HISTORY.md e docs/product/REPORTS_AND_CLIENT_DATA_CONFIGURATION.md.
 - Pacote de entregáveis: gerado pelo script scripts/build_case_deliverables.py e publicado como artifact do GitHub Actions a cada atualização de main, quando o workflow concluir com sucesso.
+
+
+## Release — carteira sintética unificada e benchmark competitivo (15/12/2026)
+
+### Fonte única de dados
+- Dataset canônico: `data/demo_portfolio.json`, versão 2026.12.15.1.
+- Contém 24 PMEs fictícias, sem CNPJ/CPF, e-mail, telefone ou endereço; cada registro tem setor, porte, persona, região, contexto, comportamento de pagamento, perfil/rating sintético, preferências/consentimentos de canal e um recebível.
+- Totais da amostra: 18 títulos vencidos (R$ 291.900), 6 a vencer (R$ 60.500), total R$ 352.400.
+- A base é carregada e validada antes da renderização. Dashboard, Financeiro, Cobrança, Riscos, Insights, Planos e Relatórios derivam suas informações da mesma estrutura. API de agente e estratégia de cobrança lê o mesmo JSON.
+- Contexto agregado de caixa é separado dos clientes da carteira: caixa inicial R$ 82.000; obrigações de curto prazo R$ 98.000; saídas operacionais de 30 dias R$ 145.000. São premissas fictícias da PME agregada, não saldos individuais de cada comprador.
+- CSV importado em Configurações permanece como cadastro local separado; não altera automaticamente saldos ou perfis da carteira canônica.
+
+### Cenários e guardrails
+Amostra inclui distribuidora, varejo, materiais de construção, serviços, atacado, tecnologia, clínica, energia solar, alimentação, automotivo, educação, agronegócio, moda, logística, indústria, pet, construção, gráfica, e-commerce e transporte. Os cenários distinguem atraso recorrente/pontual, contestação, título a vencer, sazonalidade, repasse, glosa, aceite, concentração e baixo tíquete.
+Os canais da estratégia são filtrados por autorização e consentimento presentes no dataset. A mensagem é rascunho: não há envio, negativação, pagamento, contratação ou alteração cadastral.
+
+### Heurística operacional
+O sinal por cliente é demonstrativo: atraso (até 40 pontos) + exposição (até 20) + concentração (até 30) + sinal adicional de contestação (até 10). Não é Serasa Score, Rating Experian, probabilidade de default, perda esperada ou decisão de crédito. Score/rating da amostra são sintéticos e não consultam bases privadas.
+
+### Benchmark de mercado
+Documento completo: `docs/benchmark/BENCHMARK_MERCADO_PME_2026-12.md`. Principais categorias: bureaus (Serasa Experian, SPC Brasil, Equifax BoaVista, Quod), ERPs financeiros (Conta Azul, Omie, Nibo) e cobrança/pagamentos (Asaas). O benchmark identifica o agente de IA do Serasa Recupera, anunciado em 03/12/2026, como comparável direto para recomendação de estratégia de cobrança. Diferenciação proposta do X: camada operacional que conecta contexto, caixa, recebíveis, contestação, risco e planos com HITL; hipótese ainda sem validação prática ou resultados comerciais.
+
+### Estrutura técnica da nova versão
+- `data/demo_portfolio.json`: dataset único versionado.
+- `api/agent.py` e `api/collections_strategy.py`: consomem o mesmo dataset.
+- `index.html` e `assets/home_dashboard.js`: carregam/derivam a experiência da carteira canônica.
+- `tests/test_demo_portfolio.py`: integridade, totais, privacidade e coerência entre páginas.
+- A aplicação falha explicitamente se o JSON não existir ou não passar na validação; não substitui a fonte por valores fixos.
+
+### Execução e Vercel
+A estrutura verificada do repositório tem `index.html`, `api/`, `assets/` e `data/` na raiz. O README registra Root Directory `.`; a pasta `simulador_local` indicada em uma configuração anterior não aparece na branch principal consultada. Não alterar Root Directory sem confirmar a configuração efetiva do projeto Vercel. Manter Preview primeiro e produção apenas após aprovação explícita.
+
+### Pacote de entregáveis
+O workflow `.github/workflows/case-deliverables.yml` executa testes, validação de sintaxe e geração de pacote em todo push (qualquer branch), PR para main e acionamento manual. O ZIP agora inclui apresentação, documentos, benchmark, dataset e código-fonte seguro; não inclui arquivos de segredo, .env real ou credenciais.
