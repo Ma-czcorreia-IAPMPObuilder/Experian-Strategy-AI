@@ -52,3 +52,7 @@ flowchart TD
 - CTAs usam navegação interna para Financeiro, Cobrança e Recebíveis, Riscos, Planos, Converse com X, Integrações e Métricas PM.
 - Atualização sob demanda usa apenas /api/health e /api/selic; HTTP 503 e payload indisponível são apresentados como indisponibilidade.
 - Não armazenar PII, credenciais ou dados financeiros sensíveis em localStorage. Dados reais exigem autenticação, autorização, isolamento e auditoria.
+
+
+## Configurações e dados
+O frontend lê CSV localmente, apresenta prévia e, após confirmação, grava no localStorage. Identidade é normalizada e deduplicada por documento, ID externo+origem ou e-mail+nome; conflitos vão para revisão. ERP PME Demo usa cinco identificadores externos sintéticos estáveis. Nenhum segredo é solicitado; nenhum sistema externo é acessado. Integração real requer API/OAuth, backend, tenant, autorização, auditoria e retenção.
