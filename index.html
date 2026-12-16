@@ -641,11 +641,11 @@ function renderReports(){
  '<div class="report-footer"><span>Experian Strategy AI · Relatório consolidado demonstrativo</span><span>Origem: data/demo_portfolio.json · financeSnapshot() · riskSignal() · actionPlans · cadastro CSV separado · sem consultas privadas Serasa Experian</span></div>';
 }
 function exportFullReportCsv(){
- const snap=financeSnapshot();const overdue=portfolio.reduce(function(s,r){return s+r.amount;},0);const total=snap.totalReceivables;
+ const snap=financeSnapshot();const overdue=portfolio.filter(r=>r.days>0).reduce(function(s,r){return s+r.amount;},0);const total=snap.totalReceivables;
  const rows=[['Secao','ID','Cliente','Setor','Persona','Indicador','Valor','Unidade'],['Financeiro','','','', '', 'Recebiveis totais',total,'BRL'],['Financeiro','','','', '', 'Recebiveis vencidos',overdue,'BRL'],['Financeiro','','','', '', 'Recebiveis a vencer',snap.currentReceivables,'BRL'],['Financeiro','','','', '', 'Caixa inicial',snap.openingCash,'BRL'],['Financeiro','','','', '', 'Obrigacoes curto prazo',snap.shortTermPayables,'BRL'],['Financeiro','','','', '', 'Cobertura caixa',snap.openingCash/snap.shortTermPayables,'x']];
  portfolio.forEach(function(r){rows.push(['Carteira',r.id,r.client,r.sector,r.persona,'Valor do recebivel',r.amount,'BRL']);rows.push(['Carteira',r.id,r.client,r.sector,r.persona,'Dias em atraso',r.days,'dias']);rows.push(['Carteira',r.id,r.client,r.sector,r.persona,'Status',r.receivableStatus,'status']);rows.push(['Carteira',r.id,r.client,r.sector,r.persona,'Score pagamento sintetico',r.syntheticPaymentScore,'escala demonstrativa']);});
- (actionPlans||[]).forEach(function(p){rows.push(['Planos',p.title,p.status,'status']);});
- loadClientRegistry().forEach(function(c){rows.push(['Clientes',c.name,c.source,'origem']);});
+ (actionPlans||[]).forEach(function(p){rows.push(['Planos','','','','',p.title,p.status,'status']);});
+ loadClientRegistry().forEach(function(c){rows.push(['Clientes','','','','',c.name,c.source,'origem']);});
  const csv='\uFEFF'+rows.map(function(r){return r.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(';');}).join('\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
  const a=document.createElement('a');a.href=url;a.download='relatorio_consolidado_experian_strategy_ai.csv';a.click();URL.revokeObjectURL(url);
