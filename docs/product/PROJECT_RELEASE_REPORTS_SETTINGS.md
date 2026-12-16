@@ -27,3 +27,14 @@
 
 ## Validação e publicação
 Registrar apenas resultados do CI e Preview deste branch/commit. Smoke HTTP, E2E/browser e voz em dispositivos físicos precisam ser executados e comprovados antes do merge. Produção permanece inalterada até aprovação explícita do Product Owner.
+
+
+## Validação da versão com 24 PMEs — 16/12/2026
+- HEAD `8b296a1af2abc09ac48d74e0c1213a4b73aa5f13`; CI #49699336396 SUCESSO.
+- 71/71 testes Python; compilação Python; Node check dashboard e script inline; geração do pacote e upload completos.
+- Artifact ID 16955155927, tamanho 35.098.526 bytes, SHA256 `eecd271061910d377211fb412ff08524cd01c02d813bfbb427889bf9f568f7c0`.
+- ZIP local verificado sem erro de integridade.
+- Preview para HEAD final não criado: Vercel retornou 402 `api-deployments-free-per-day` por limite diário. Não foi realizado deploy alternativo.
+- O Preview READY anterior da branch é do commit `f7045bb6...` e não inclui a última correção da conversa X; não considerar homologado.
+- Smoke HTTP/E2E browser da HEAD não realizados; nenhum grupo de erro runtime foi encontrado na janela consultada.
+- Produção, aliases, variáveis e Root Directory não foram alterados.
