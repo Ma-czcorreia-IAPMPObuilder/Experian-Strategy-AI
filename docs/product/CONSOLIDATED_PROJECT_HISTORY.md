@@ -124,7 +124,7 @@ Prioridades de evolução: relatórios coerentes com os dados de domínio; quali
 
 
 ## 9. Estado final da branch de Relatórios/Configurações (16/12/2026)
-- PR #11 permanece aberto em draft no branch feat/reporting-settings-data-hub-20261215; commit d4be18f3ff7f985b31140ca1f7ff2cb2335e541a.
+- PR #11 está pronto para revisão no branch feat/reporting-settings-data-hub-20261215; commit e680c75aaf42303f047798491fac1b9a897560c8.
 - Preview Vercel READY: dpl_6wQjcDjFLYB8yDYgiHFLiMRb9kAM.
 - CI #49692470487: 58/58 testes; py_compile; Node check do dashboard e script inline; gerador de pacote e upload de artifact passaram.
 - Relatórios inclui o sinal por cliente por meio da mesma função riskSignal() da aba Análises de Riscos.
