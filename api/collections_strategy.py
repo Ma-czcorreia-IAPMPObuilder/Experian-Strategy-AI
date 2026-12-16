@@ -127,7 +127,7 @@ def build_collection_strategy(receivable_id: str | None) -> dict[str, Any]:
             {"day": max(1, profile["days_to_due"]), "action": "Confirmar calendário de vencimento e dados do título", "channel": best, "cost": 0.0},
             {"day": max(1, profile["days_to_due"]) + 2, "action": "Enviar lembrete preventivo somente se necessário", "channel": best, "cost": float(CHANNELS[best]["unit_cost_brl"])},
         ]
-        next_action = "Acompanhar o vencimento e evitar cobrança antecipada ou contato desnecessário."
+        next_action = "Acompanhamento preventivo: monitorar o vencimento e evitar cobrança antecipada ou contato desnecessário."
         message = f"Olá, equipe {profile['client']}. Estamos confirmando o calendário do próximo vencimento e permanecemos à disposição caso precisem de apoio."
     elif criticality == "critica":
         steps = [
