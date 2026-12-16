@@ -1,36 +1,59 @@
 # Orientação Financeira e Risco Explicáveis — Experian Strategy AI
 
 ## Objetivo
-Ajudar a PME a entender liquidez, recebíveis, concentração de clientes, custo potencial de dívida e sinais operacionais de risco. Simulador educativo com premissas fictícias; não substitui contador, consultor financeiro, instituição credora ou política formal de crédito.
+Ajudar a PME a entender liquidez, recebíveis, concentração, contexto operacional e consequências de decisões. O simulador é educativo, com premissas fictícias; não substitui contador, consultor financeiro, instituição credora ou política formal de crédito.
+
+## Fonte canônica dos dados
+A carteira única está em data/demo_portfolio.json (versão 2026.12.15.1). Contém 24 PMEs sintéticas com setor, porte, persona, região, contexto, comportamento de pagamento, perfil fictício e um recebível. Não contém CNPJ/CPF, e-mail, telefone ou endereço. Não consulta bases privadas Serasa Experian, SPC, Equifax ou Quod.
+
+Totais da amostra:
+- 18 títulos vencidos: R$ 291.900.
+- 6 títulos a vencer: R$ 60.500.
+- Total da carteira modelada: R$ 352.400.
+- Dois registros com contestação explicitamente sinalizada.
+
+A soma é reconciliável a partir das linhas do JSON. O caixa agregado não pertence a cada comprador: é uma premissa sintética separada da PME agregada de referência:
+- Caixa inicial: R$ 82.000.
+- Obrigações de curto prazo: R$ 98.000.
+- Saídas operacionais estimadas em 30 dias: R$ 145.000.
 
 ## Financeiro: saúde e fluxo de caixa
-Premissas: caixa inicial R$ 38.000; recebíveis a vencer R$ 118.100; recebíveis vencidos R$ 64.300; carteira total R$ 182.400; compromissos de 15 dias R$ 50.000; saídas operacionais mensais R$ 112.000.
-- Cobertura imediata = caixa inicial / compromissos dos próximos 15 dias. Abaixo de 1,0x indica que o caixa disponível isoladamente não cobre as obrigações consideradas.
+financeSnapshot() deriva vencidos e vincendos do mesmo portfolio consumido nas demais áreas.
+- Cobertura imediata = caixa inicial / obrigações de curto prazo.
 - Percentual vencido = recebíveis vencidos / carteira total.
-- Saldo final de 30 dias = caixa inicial + recebíveis a vencer × percentual de liquidação assumido + recebíveis vencidos × recuperação assumida − saídas operacionais × fator de custo.
-- Cenários: conservador (72% dos vincendos, 15% do vencido e 108% das saídas), base (90%, 35%, 100%) e favorável (97%, 55%, 96%). São premissas de estresse, não probabilidades nem previsões.
+- Saldo de cenário = caixa inicial + recebíveis a vencer × taxa hipotética de liquidação + vencidos × taxa hipotética de recuperação − saídas operacionais × fator de custo.
+- Cenários conservador, base e favorável são hipóteses determinísticas para comparar sensibilidade; não são probabilidades nem previsões.
+- Incremento de +5 p.p. sobre o vencido equivale matematicamente a R$ 14.595; não é recuperação observada.
 
-## Clientes e concentração
-A carteira vencida contém cinco registros artificiais. Participação de cada cliente = saldo do título / total vencido. Concentração alta reduz diversificação de entradas e deve orientar monitoramento e contingência, não restrição automática.
+## Clientes, segmento e concentração
+A exposição por cliente/segmento é derivada dos 24 títulos. Participação individual é calculada somente sobre o saldo vencido quando o título está vencido. Títulos a vencer são apresentados como preventivos, sem contabilização em aging ou exposição vencida. Concentração orienta monitoramento e contingência, não restrição automática.
 
 ## Comparação de crédito
-A prestação usa Price: PMT = PV × i / (1 − (1+i)^−n), em que PV é principal, i é taxa nominal mensal e n é número de parcelas. Ofertas demonstrativas de 1,89%, 2,29% e 2,75% ao mês são fictícias. A ordenação compara apenas custo nominal e exclui CET, IOF, tarifas, seguros, garantias, carência, indexação e condições contratuais. Solicite propostas completas e valide capacidade de pagamento no cenário conservador.
+A prestação usa Price: PMT = PV × i / (1 − (1+i)^−n), em que PV é o principal, i a taxa nominal mensal e n o número de parcelas. Ofertas demonstrativas são fictícias. A comparação não inclui CET, IOF, tarifas, seguros, garantias, carência, indexação ou condições contratuais. Não constitui oferta de crédito.
 
 ## Possíveis motivos de negativa
-O usuário escolhe hipótese (caixa irregular, endividamento, atraso, concentração, documentos ou receita/histórico insuficiente). A tela oferece medidas e documentos. Não conhece a razão real nem consulta bureau; a confirmação deve ser solicitada ao credor. Trate divergências por canais oficiais.
+O usuário pode explorar hipóteses educativas (caixa irregular, endividamento, atraso, concentração, documentação ou receita/histórico insuficiente). A tela oferece medidas e documentos para organizar. Não conhece a razão real, não consulta bureau e não garante aprovação; a confirmação deve ser solicitada ao credor.
 
 ## Análises de risco por cliente
-Índice operacional demonstrativo = min(100, atraso (dias) × 1,4 limitado a 40 + exposição (R$) / 2.000 limitado a 20 + participação no saldo vencido × 30). Faixas: alto ≥55, moderado ≥35 e baixo abaixo de 35. Não é probabilidade, score Serasa, rating, PD, LGD ou perda esperada.
-A recomendação mostra mitigação e cenários qualitativos favorável/adverso. Não automatiza limite, concessão, recusa, negativação, interrupção de fornecimento ou cobrança.
+A heurística operacional explicável usa:
+- Atraso: dias × 1,4, limitado a 40.
+- Exposição: valor em aberto / R$ 2.000, limitado a 20.
+- Concentração: participação do cliente no vencido × 30, limitado a 30.
+- Contestação: sinal adicional de até 10 pontos.
+
+O resultado não é Serasa Score, Rating Experian, score SPC/Equifax/Quod, probabilidade de default (PD), perda esperada ou decisão de crédito. Não deve ser usado isoladamente para negar crédito, limitar compras, negativar, interromper fornecimento ou definir preço. A versão atual expõe contexto, fatores e mitigação qualitativa para revisão humana.
+
+## Contexto setorial e persona
+A base contém exemplos de ciclo de safra, medição de obra, repasse de convênio, glosa, aceite técnico, sazonalidade de varejo, liquidação bancária, recebimento por marco, concentração de embarcadores e baixo tíquete recorrente. O contexto altera a próxima ação: conciliar evidência, esperar vencimento, confirmar repasse, revisar concentração ou preparar contato consultivo.
+
+## Benchmark competitivo e posicionamento
+O benchmark em docs/benchmark/BENCHMARK_MERCADO_PME_2026-12.md cobre Serasa Experian, SPC Brasil, Equifax BoaVista, Quod, Conta Azul, Omie, Nibo e Asaas. Em 03/12/2026 a Serasa Experian anunciou um agente de IA no Serasa Recupera que recomenda cobrança amigável ou negativação com base no Score e nos dados da dívida. Por isso, “IA para recomendar cobrança” não é diferencial suficiente. A hipótese do X é uma camada operacional transversal: relaciona contexto/segmento, caixa, recebíveis, contestação, risco e planos com HITL. Não há teste prático dos concorrentes nem prova de superioridade ou ROI.
 
 ## BCB/SGS e contingência
-A taxa BCB/SGS 432 é contexto macroeconômico. Em falha de rede, HTTP não-2xx ou payload indisponível, a UI informa indisponibilidade, não inventa valor e oferece navegação para Integrações.
+BCB/SGS 432 é contexto macroeconômico, não dado de perfil do cliente. Em falha de rede, HTTP não-2xx ou payload indisponível, a UI informa indisponibilidade e não inventa taxa. Estado de integração não altera o dataset.
 
 ## Voz do X
 A grafia é X; a pronúncia é “Équis”. A síntese nativa usa pt-BR preferencialmente, rate 0,94 e pitch 0,92. O timbre depende do motor e das vozes instaladas; validar nos dispositivos homologados.
 
 ## Gaps para uso real
-Importar extratos/ERP com autorização, separar realizado de previsto, projetar 13 semanas, reconciliar pagamentos, incorporar CET integral, credenciar conectores, criar tenancy/RBAC/auditoria, validar e monitorar modelos de risco, oferecer contestação e realizar avaliação de impacto e privacidade.
-
-## Tela Inicial e navegação por decisão
-Os indicadores do cockpit derivam dos mesmos dados sintéticos usados pelas páginas de domínio. Cobertura de caixa, exposição por cliente, sinal operacional de risco, ações pendentes e recomendações aguardando revisão são determinísticos; não são calculados por LLM. Cada widget aponta para a página de detalhe. A personalização de oito módulos é local ao navegador. Status das integrações é atualizado sob demanda; falhas são expostas sem inventar valor.
+Integrar extratos/ERP com autorização, separar realizado de previsto, reconciliar pagamentos, incorporar CET completo, credenciar conectores, criar tenancy/RBAC/auditoria, validar e monitorar modelos de risco, oferecer contestação e realizar avaliação de impacto e privacidade. Os 24 perfis são adequados para demonstração, não treinamento ou validação estatística de um modelo de risco.
