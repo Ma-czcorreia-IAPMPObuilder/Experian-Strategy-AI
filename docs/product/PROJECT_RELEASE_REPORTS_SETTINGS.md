@@ -48,3 +48,15 @@ Registrar apenas resultados do CI e Preview deste branch/commit. Smoke HTTP, E2E
 - Painel com preferência de timbre grave/masculino ou unissex, perfil neutro alternativo e seleção manual de voz pt-BR instalada. A API de voz do navegador não padroniza metadados de gênero; o resultado auditivo depende do dispositivo.
 - Guardrails preservados: nenhuma ação externa, envio, pagamento ou alteração de dados.
 - Testes automatizados de normalização textual adicionados. A validação auditiva em diferentes navegadores/dispositivos permanece complementar e não pode ser certificada apenas pelo CI.
+
+
+## 16/12/2026 — Guardrails HITL e redução de duplicação na página de Riscos
+- Análises de Riscos: a renderização genérica deixa de acrescentar um segundo cabeçalho com avatar; permanece apenas o hero específico “Risco por cliente: sinais, impacto e mitigação”.
+- A navegação Métricas PM foi substituída por Guardrails HITL.
+- A tela contém seis controles-base obrigatórios (privacidade/consentimento, comunicação externa, pagamentos/contratação, crédito/medidas restritivas, contestação e rastreabilidade). A linha de base é imutável na interface e no módulo de domínio.
+- Regras complementares podem ser criadas, editadas, ativadas ou pausadas, com três modos: bloquear, exigir ação humana e monitorar.
+- Matriz de responsabilidades por área contém papel principal e substituto; a identificação é por papel, sem exigir nomes pessoais.
+- Casos possuem status pendente, bloqueado, monitoramento, resolvido com ação humana ou resolvido sem ação humana. A resolução exige justificativa e referência de evidência. Casos sinalizados com humanRequired=true não podem ser resolvidos sem intervenção humana.
+- Casos e eventos de exemplo são sintéticos. Os dados são persistidos no localStorage do navegador e exportáveis em JSON; não representam telemetria real, RBAC ou auditoria corporativa imutável.
+- Nenhuma ação externa, mensagem, pagamento, contratação, alteração cadastral ou decisão de crédito é executada pelo console.
+- Testes automatizados verificam a máquina de estados, a proteção de guardrails-base, a regra de resolução sem ação humana e a renderização de cabeçalho único em Riscos.
