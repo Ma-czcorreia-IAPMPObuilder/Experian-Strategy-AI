@@ -377,16 +377,18 @@ function mapCsvCustomers(text){
  return rows;
 }
 function findRegistryMatches(customer,base,source){
- const strong=[],sameName=[];
+ const strong=[],sameName=[],sameEmail=[];
  const nameKey=normalizeRegistryText(customer.name);
  for(let i=0;i<base.length;i++){
   const existing=base[i];
   if(customer.document&&existing.document&&customer.document===existing.document)strong.push(i);
-  else if(customer.externalId&&existing.externalId&&customer.externalId===existing.externalId&&normalizeRegistryText(existing.source)===normalizeRegistryText(source))strong.push(i);
-  else if(customer.email&&existing.email&&normalizeRegistryText(customer.email)===normalizeRegistryText(existing.email)&&nameKey===normalizeRegistryText(existing.name))strong.push(i);
-  else if(nameKey&&nameKey===normalizeRegistryText(existing.name))sameName.push(i);
+  if(customer.externalId&&existing.externalId&&customer.externalId===existing.externalId&&normalizeRegistryText(existing.source)===normalizeRegistryText(source))strong.push(i);
+  if(customer.email&&existing.email&&normalizeRegistryText(customer.email)===normalizeRegistryText(existing.email)){
+   if(nameKey===normalizeRegistryText(existing.name))strong.push(i);else sameEmail.push(i);
+  }
+  if(nameKey&&nameKey===normalizeRegistryText(existing.name))sameName.push(i);
  }
- return {strong:Array.from(new Set(strong)),sameName:Array.from(new Set(sameName))};
+ return {strong:Array.from(new Set(strong)),sameName:Array.from(new Set(sameName)),sameEmail:Array.from(new Set(sameEmail))};
 }
 function mergeRegistryRows(inputRows,source,persist){
  const base=loadClientRegistry().map(function(x){return Object.assign({},x);});
@@ -417,7 +419,7 @@ function mergeRegistryRows(inputRows,source,persist){
    if(!item.status)item.status=customer.status;
    item.updatedAt=now;item.lastSource=source;stats.merged++;return;
   }
-  if(matches.sameName.length){
+  if(matches.sameName.length||matches.sameEmail.length){
    stats.review++;return;
   }
   customer.id=(customer.document||((source+'|'+customer.externalId).toLowerCase())||(customer.email+'|'+normalizeRegistryText(customer.name)));
