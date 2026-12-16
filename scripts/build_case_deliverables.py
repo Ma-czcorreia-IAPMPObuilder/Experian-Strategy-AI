@@ -84,7 +84,7 @@ def make_onepage(out,assets):
     p.save(out)
 
 def extract_slides(md):
-    matches=list(re.finditer(r"(?m)^##\\s+(\\d+)\\.\\s+(.+)$",md))
+    matches=list(re.finditer(r"(?m)^##\s+(\d+)\.\s+(.+)$",md))
     out=[]
     for i,m in enumerate(matches):
         end=matches[i+1].start() if i+1<len(matches) else len(md)
@@ -100,7 +100,7 @@ def make_pitch(out,assets):
         s=p.slides.add_slide(p.slide_layouts[6]); set_bg(s); brand(s,assets.get("logo"))
         add_text(s,f"{n:02d} · CASE PM TECH SPECIALIST IA",.55,.88,8,.22,9,MAGENTA,True)
         add_text(s,title,.55,1.2,12,.6,25,WHITE,True)
-        paragraphs=[re.sub(r"[*#]","",x.strip()) for x in re.split(r"\\n\\s*\\n",body) if x.strip()]
+        paragraphs=[re.sub(r"[*#]","",x.strip()) for x in re.split(r"\n\s*\n",body) if x.strip()]
         if n==1:
             if assets.get("avatar2d"): s.shapes.add_picture(str(assets["avatar2d"]),Inches(8.3),Inches(1.85),height=Inches(2.1))
             if assets.get("avatar3d"): s.shapes.add_picture(str(assets["avatar3d"]),Inches(10.4),Inches(1.85),height=Inches(2.1))
@@ -109,7 +109,7 @@ def make_pitch(out,assets):
         else:
             pos=[(.65,2.08,5.85,1.55),(6.78,2.08,5.85,1.55),(.65,3.95,5.85,1.55),(6.78,3.95,5.85,1.55)]
             for i,txt in enumerate(paragraphs[:4]):
-                txt=re.sub(r"\\[([^\\]]+)\\]\\(([^)]+)\\)",r"\\1",txt).replace("  "," ")
+                txt=re.sub(r"\[([^\]]+)\]\(([^)]+)\)",r"\1",txt).replace("  "," ")
                 if len(txt)>430: txt=txt[:427].rsplit(" ",1)[0]+"…"
                 x,y,w,h=pos[i]; card(s,x,y,w,h,f"PONTO {i+1}",txt,[CYAN,MAGENTA,GREEN,PURPLE][i],10.5)
         add_text(s,"Dados sintéticos · HITL obrigatório · sem side effects externos",.62,6.48,11,.2,8,MUTED)
@@ -139,7 +139,7 @@ def main():
     for rel,name in [("assets/avatar_x/Avatar_X_2D_Principal.png","Avatar_X_2D_Principal.png"),("assets/avatar_x/Avatar_X_3D_Principal.png","Avatar_X_3D_Principal.png"),("assets/Jornada_Avatar_X_5_Estados.png","Jornada_Avatar_X_5_Estados.png")]:
         src=ROOT/rel
         if src.exists(): shutil.copy2(src,package/"referencias_visuais"/name)
-    (package/"README_DO_PACOTE.md").write_text("# Pacote de Entregáveis — Experian Strategy AI\\n\\nInclui one-page executivo, pitch de oito slides, documentos do case/produto e referências visuais.\\n\\nAplicação publicada anteriormente: https://experian-strategy-ai.vercel.app/\\n\\nDados sintéticos. Importação CSV e ERP PME Demo são locais/simulados. Esta branch exige CI, Preview e E2E antes de qualquer promoção. Autoavaliação 92/100 não é nota oficial nem garantia.\\n",encoding="utf-8")
+    (package/"README_DO_PACOTE.md").write_text("# Pacote de Entregáveis — Experian Strategy AI\n\nInclui one-page executivo, pitch de oito slides, documentos do case/produto e referências visuais.\n\nAplicação publicada anteriormente: https://experian-strategy-ai.vercel.app/\n\nDados sintéticos. Importação CSV e ERP PME Demo são locais/simulados. Esta branch exige CI, Preview e E2E antes de qualquer promoção. Autoavaliação 92/100 não é nota oficial nem garantia.\n",encoding="utf-8")
     try:
         subprocess.run(["libreoffice","--headless","--convert-to","pdf","--outdir",str(package/"apresentacao"),str(one),str(pitch)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     except Exception as exc:
