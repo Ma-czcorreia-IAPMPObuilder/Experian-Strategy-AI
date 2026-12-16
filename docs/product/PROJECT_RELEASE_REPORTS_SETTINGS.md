@@ -38,3 +38,13 @@ Registrar apenas resultados do CI e Preview deste branch/commit. Smoke HTTP, E2E
 - O Preview READY anterior da branch é do commit `f7045bb6...` e não inclui a última correção da conversa X; não considerar homologado.
 - Smoke HTTP/E2E browser da HEAD não realizados; nenhum grupo de erro runtime foi encontrado na janela consultada.
 - Produção, aliases, variáveis e Root Directory não foram alterados.
+
+
+## 15/12/2026 — correção de fala e timbre do agente X
+- O nome do agente continua escrito como `X` e é pronunciado “Équis” apenas na camada falada.
+- Valores em BRL são convertidos para palavras antes da síntese. Exemplos: `R$ 64.300` → “sessenta e quatro mil e trezentos reais”; `R$ 3.215` → “três mil, duzentos e quinze reais”.
+- A notação `+5 p.p.` é pronunciada “mais cinco pontos percentuais”. A conversão inclui centavos e percentuais decimais; os valores exibidos na tela e os cálculos de domínio não são alterados.
+- Perfil vocal padrão mais grave (pitch 0,78) e um pouco mais ágil (rate 1,04), pausas entre blocos reduzidas de 140 ms para 70 ms.
+- Painel com preferência de timbre grave/masculino ou unissex, perfil neutro alternativo e seleção manual de voz pt-BR instalada. A API de voz do navegador não padroniza metadados de gênero; o resultado auditivo depende do dispositivo.
+- Guardrails preservados: nenhuma ação externa, envio, pagamento ou alteração de dados.
+- Testes automatizados de normalização textual adicionados. A validação auditiva em diferentes navegadores/dispositivos permanece complementar e não pode ser certificada apenas pelo CI.

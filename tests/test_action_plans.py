@@ -3,6 +3,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HTML = (ROOT / "index.html").read_text(encoding="utf-8")
+VOICE = (ROOT / "assets/voice_text.js").read_text(encoding="utf-8")
 
 class ActionPlansUiTests(unittest.TestCase):
     def test_multiple_seed_cases_exist(self):
@@ -47,18 +48,20 @@ class ActionPlansUiTests(unittest.TestCase):
         self.assertIn("latency_ms", HTML)
 
     def test_voice_pronunciation_and_avatar_animation_are_present(self):
-        self.assertIn("Équis", HTML)
+        self.assertIn('/assets/voice_text.js', HTML)
+        self.assertIn("normalizeSpeechText", HTML)
+        self.assertIn("Équis", VOICE)
         self.assertIn("Avatar_X_Anexo_Gemeos.webp", HTML)
         self.assertIn("experian_x_auto_speak", HTML)
         self.assertIn("voice-orb.speaking", HTML)
         self.assertIn("splitSpeechChunks", HTML)
         self.assertIn("function stopSpeechPlayback", HTML)
-        self.assertIn("rate=0.94", HTML)
-        self.assertIn("pitch=0.92", HTML)
+        self.assertIn("utterance.rate=tone==='grave-neutral'?1.04:1.02", HTML)
+        self.assertIn("utterance.pitch=tone==='grave-neutral'?0.78:0.92", HTML)
+        self.assertIn("setTimeout(next,70)", HTML)
+        self.assertIn("voiceTone", HTML)
+        self.assertIn("voiceChoice", HTML)
         self.assertIn("speechSynthesis", HTML)
-        self.assertIn("splitSpeechChunks", HTML)
-        self.assertIn("function stopSpeechPlayback", HTML)
-        self.assertIn("Équis", HTML)
 
 if __name__ == "__main__":
     unittest.main()

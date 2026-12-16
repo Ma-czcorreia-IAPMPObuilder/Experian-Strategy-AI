@@ -1,3 +1,10 @@
+## 2026-12-15 — fala do X: clareza de valores e perfil vocal grave
+- Normalização de moeda brasileira e pontos percentuais para leitura por extenso na camada de fala, preservando o texto e os números exibidos na interface.
+- Pronúncia do nome isolado do agente como “Équis”, sem substituir a letra X em outros contextos.
+- Ritmo mais ágil, pausas menores entre trechos e perfil padrão de pitch mais grave.
+- Preferências locais de timbre e seleção manual de vozes pt-BR instaladas; preferência masculina/neutra é aproximada e depende do catálogo do navegador/sistema.
+- Testes automatizados da conversão de R$ 64.300, +5 p.p. e R$ 3.215, além de centavos e preservação do X em outros contextos.
+
 # Histórico de evolução — Experian Strategy AI
 
 ## 2026-12-15 — confiabilidade do agente, experiência X, integrações e HITL
