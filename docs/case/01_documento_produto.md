@@ -40,3 +40,7 @@ A área de Riscos explica sinais por cliente (dias em atraso, exposição e conc
 
 ## Tela Inicial — cockpit de decisão da PME
 A Tela Inicial é a porta de entrada e consolida os sinais da jornada: caixa e cobertura de obrigações, principais exposições por cliente, risco operacional prioritário, cuidados de crédito/endividamento, ações e recomendações pendentes, status das integrações e governança. Cada painel combina indicador, contexto, orientação e CTA para aprofundamento na página lateral. O usuário pode ocultar/reexibir painéis e reorganizar a ordem de leitura. A preferência é local ao navegador; os indicadores são derivados dos mesmos dados sintéticos das páginas de domínio.
+
+
+## Atualização — relatórios e qualidade da base
+A visão de produto se completa com Relatórios consolidados para leitura de caixa, recebíveis, exposição e planos, e com Configurações para importar uma base de clientes demonstrativa sem duplicidade. O piloto deve validar se a consolidação reduz tempo de análise e se as regras de identidade refletem o cadastro do ERP real. A importação desta branch é local; não é fonte de dados empresarial.
