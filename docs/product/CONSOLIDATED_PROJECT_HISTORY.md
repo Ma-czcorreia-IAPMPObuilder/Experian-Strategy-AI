@@ -145,3 +145,13 @@ Prioridades de evolução: relatórios coerentes com os dados de domínio; quali
 - Nenhum resultado de recuperação, ROI, precisão de score ou superioridade competitiva foi medido. Base sintética é para cenários e testes, não calibração de modelo ou decisão de crédito.
 - CI, Preview, E2E e smoke HTTP desta branch devem ser validados na HEAD final antes de qualquer revisão de produção.
 - Root Directory do projeto Vercel não foi alterado; estrutura observada do repositório está na raiz e a documentação corrente registra root ".".
+
+
+## 11. Evidências e bloqueio de Preview da versão 24 PMEs (16/12/2026)
+- HEAD da validação CI: `8b296a1af2abc09ac48d74e0c1213a4b73aa5f13`.
+- 71 testes aprovados; py_compile e Node checks passaram; gerador e upload do pacote concluídos.
+- Artifact versionado ID 16955155927; SHA256 `eecd271061910d377211fb412ff08524cd01c02d813bfbb427889bf9f568f7c0`; ZIP baixado e validado.
+- PR #12 consolida a evolução anterior e a carteira de 24 PMEs; PR #11 é predecessor não mesclado. Não mesclar os dois separadamente.
+- Preview exato do HEAD não foi disponibilizado: Vercel API respondeu 402 api-deployments-free-per-day por limite diário. O Preview READY anterior (commit f7045bb) está desatualizado em relação à correção de totais da conversa X.
+- Smoke HTTP/E2E final não foram executados; os logs sem erros não são evidência suficiente de funcionamento ponta a ponta.
+- Produção não foi alterada, não houve merge nem promoção.
