@@ -195,3 +195,15 @@
 - E2E interativo para chat, relatórios, importação, reimportação/deduplicação e conflitos: NÃO EXECUTADO.
 - Voz em dispositivos físicos iOS/Android: NÃO EXECUTADA.
 - Produção permanece inalterada no main 7b1dfe38b90af6742c8e99670fdc6692875ce315 até aprovação explícita do Product Owner.
+
+
+## Nova versão — carteira unificada de 24 PMEs + benchmark (15/12/2026)
+- Branch: `feat/portfolio-20plus-clients-benchmark-20261215`.
+- Dataset canônico: `data/demo_portfolio.json`, 24 empresas fictícias; 18 recebíveis vencidos (R$ 291.900), 6 a vencer (R$ 60.500), total R$ 352.400.
+- Cada empresa tem setor, porte, persona, região, contexto, comportamento de pagamento, perfil/score/rating sintéticos, preferências e consentimento de canal; a amostra não contém identificadores ou contatos.
+- Financeiro, Dashboard, Cobrança, Riscos, Insights, Planos e Relatórios derivam dos mesmos registros; backend do agente e estratégia de cobrança lê o mesmo JSON.
+- Configurações mantém CSV local separado da carteira financeira. ERP PME Demo continua sendo simulação; não há conexão real.
+- Benchmark documental: bureaus Serasa Experian/SPC/Equifax/Quod; ERPs Conta Azul/Omie/Nibo; cobrança/pagamentos Asaas; atenção ao agente de IA do Serasa Recupera anunciado em 03/12/2026.
+- Diferencial proposto do X é uma hipótese: camada operacional transversal de contexto, caixa, recebíveis, risco e planos com HITL. Não há comprovação de superioridade, ROI ou recuperação comercial.
+- CI desta branch, build, Preview e E2E ainda devem ser executados e registrados após o último commit. Não reutilizar resultados da PR #11 como evidência desta nova versão.
+- Produção permanece inalterada; Root Directory não foi alterado. Estrutura observada no repo é raiz `.`; pasta `simulador_local` não existe na branch main consultada.
