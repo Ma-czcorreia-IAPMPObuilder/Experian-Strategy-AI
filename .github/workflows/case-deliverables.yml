@@ -2,9 +2,6 @@ name: Case deliverables and quality
 
 on:
   push:
-    branches:
-      - main
-      - feat/reporting-settings-data-hub-20261215
   pull_request:
     branches:
       - main
