@@ -65,22 +65,22 @@ def make_onepage(out,assets):
     add_text(s,"Da carteira à decisão, com X. Prioriza recebíveis, simula cenários e prepara ações; a pessoa responsável revisa, ajusta ou rejeita.",.58,1.91,7.4,.55,14,MUTED)
     if assets.get("avatar2d"): s.shapes.add_picture(str(assets["avatar2d"]),Inches(8.75),Inches(1.04),height=Inches(1.48))
     if assets.get("avatar3d"): s.shapes.add_picture(str(assets["avatar3d"]),Inches(10.88),Inches(1.04),height=Inches(1.48))
-    for i,(v,label) in enumerate([("4","FERRAMENTAS LOCAIS"),("8","PAINÉIS NO COCKPIT"),("5","ESTADOS DO AGENTE X"),("0","AÇÕES EXTERNAS")]):
+    for i,(v,label) in enumerate([("24","PMEs SINTÉTICAS"),("18","TÍTULOS VENCIDOS"),("6","TÍTULOS A VENCER"),("0","AÇÕES EXTERNAS")]):
         x=.55+i*3.12
         sh=s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,Inches(x),Inches(2.68),Inches(2.85),Inches(.55))
         sh.fill.solid(); sh.fill.fore_color.rgb=rgb(CARD2); sh.line.color.rgb=rgb("5E4381")
         add_text(s,v,x+.12,2.77,.4,.28,20,CYAN if i%2==0 else MAGENTA,True,PP_ALIGN.CENTER)
         add_text(s,label,x+.58,2.84,2.15,.18,8,WHITE,True)
-    card(s,.55,3.45,3.93,1.18,"A dor","Cobrança manual, pouca priorização e baixa visibilidade do impacto dos atrasos no caixa.",MAGENTA,10)
-    card(s,4.7,3.45,3.93,1.18,"A solução","X interpreta, usa ferramentas permitidas, calcula cenários e prepara um plano operacional editável.",CYAN,10)
+    card(s,.55,3.45,3.93,1.18,"A dor","Atrasos têm causas distintas: aceite, glosa, sazonalidade, repasse, contestação e vencimento futuro.",MAGENTA,10)
+    card(s,4.7,3.45,3.93,1.18,"A solução","Uma base sintética única conecta contexto, caixa, recebíveis, risco, estratégia e plano.",CYAN,10)
     card(s,8.85,3.45,3.93,1.18,"O controle","HITL obrigatório. Sem envio de mensagem, pagamento, contratação ou alteração externa.",GREEN,10)
     add_text(s,"JORNADA DO USUÁRIO COM X — DO PEDIDO À DECISÃO",.55,4.88,12,.22,10,MAGENTA,True)
     steps=[("01 · OUVINDO","Captura intenção por texto ou voz.",CYAN),("02 · ANALISANDO","Consulta carteira sintética e contexto.",PURPLE),("03 · ORQUESTRANDO","Executa ferramentas no backend.",MAGENTA),("04 · RECOMENDANDO","Explica cenário e prepara plano.",CYAN),("05 · SEGURO / HITL","Aguarda revisão; sem ação externa.",GREEN)]
     for i,(t,b,c) in enumerate(steps):
         x=.55+i*2.55; card(s,x,5.25,2.34,1.12,t,b,c,8.7)
         if i<4: add_text(s,"›",x+2.36,5.67,.16,.25,18,MAGENTA,True,PP_ALIGN.CENTER)
-    add_text(s,"Produção anterior publicada: experian-strategy-ai.vercel.app | Esta branch de Relatórios/Configurações segue em Preview e revisão.",.56,6.62,12,.2,8,WHITE,True)
-    add_text(s,"Dados sintéticos · sem consulta a bases privadas · ERP Demo e importação são locais · scorecard 92/100 é autoavaliação indicativa, não nota oficial.",.56,6.91,12,.16,7,MUTED)
+    add_text(s,"Produção anterior: experian-strategy-ai.vercel.app | Branch de 24 PMEs e benchmark em Preview/revisão.",.56,6.62,12,.2,8,WHITE,True)
+    add_text(s,"R$ 291,9 mil vencidos · R$ 60,5 mil a vencer · dados sintéticos · sem bases privadas · 92/100 é autoavaliação, não nota oficial.",.56,6.91,12,.16,7,MUTED)
     p.save(out)
 
 def extract_slides(md):
