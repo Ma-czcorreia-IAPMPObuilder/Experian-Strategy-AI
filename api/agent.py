@@ -61,6 +61,11 @@ def portfolio_rows():
     return [_customer_row(row) for row in load_demo_data()["customers"]]
 
 
+def format_brl(value):
+    rendered = f"{float(value):,.2f}"
+    return rendered.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
 PORTFOLIO = portfolio_rows()
 
 
