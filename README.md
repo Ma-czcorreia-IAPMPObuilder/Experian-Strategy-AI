@@ -64,7 +64,7 @@ Root Directory: `.` (raiz do repositório; o caminho `simulador_local` não exis
 - Símbolo vetorial interpretativo baseado no ícone quadrado anexado: assets/branding/Serasa_Experian_Logo_Horizontal.svg; no cabeçalho, o nome Serasa Experian é renderizado como texto separado para preservar proporção.
 - Avatar X 2D principal no chat/menus; modelo 3D na experiência de voz.
 - Aba Insights IA com três recomendações editáveis, aprovação no plano, rejeição e contraproposta.
-- Menu Métricas PM com North Star, funil, KRs, ROI e guardrails sintéticos.
+- Menu Guardrails HITL com políticas obrigatórias, regras complementares administráveis, matriz de papéis, fila de revisão, resoluções com/sem ação humana e exportação JSON local.
 - Materiais adicionais em docs/gtm, docs/product e docs/support.
 
 
@@ -140,3 +140,10 @@ A estrutura verificada do repositório tem `index.html`, `api/`, `assets/` e `da
 
 ### Pacote de entregáveis
 O workflow `.github/workflows/case-deliverables.yml` executa testes, validação de sintaxe e geração de pacote em todo push (qualquer branch), PR para main e acionamento manual. O ZIP agora inclui apresentação, documentos, benchmark, dataset e código-fonte seguro; não inclui arquivos de segredo, .env real ou credenciais.
+
+
+## Guardrails HITL
+
+A área **Guardrails HITL** substitui a antiga tela de Métricas PM. Ela reúne a linha de base obrigatória de segurança, regras complementares configuráveis, responsáveis principal/substituto, fila de casos, registro de decisão humana e acompanhamento de encerramento com ou sem intervenção humana. Guardrails obrigatórios não podem ser desativados; casos que exigem revisão humana não podem ser encerrados como resolvidos sem ação humana.
+
+O console desta versão é demonstrativo: regras, matriz, casos e eventos são salvos no armazenamento local do navegador e podem ser exportados em JSON. Isso não equivale a RBAC, segregação de funções, trilha imutável, SSO ou workflow corporativo. Nenhuma comunicação, cobrança, pagamento, contratação ou decisão de crédito é executada. Consulte docs/product/GUARDRAILS_HITL_GOVERNANCA.md.

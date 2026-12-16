@@ -1,3 +1,12 @@
+## 2026-12-16 — Guardrails HITL e simplificação da página de Riscos
+- Removido o cabeçalho genérico redundante da página Análises de Riscos; permanece o painel específico “Risco por cliente: sinais, impacto e mitigação” com o avatar X.
+- Substituída a navegação Métricas PM por Guardrails HITL.
+- Adicionado catálogo com seis guardrails obrigatórios e protegidos para LGPD/consentimento, comunicação externa, pagamentos/contratação, crédito/medidas restritivas, contestações e rastreabilidade.
+- Adicionado gerenciamento de regras complementares com modos bloquear, exigir ação humana e monitorar; edição e ativação/pausa de regras não obrigatórias.
+- Adicionada matriz de papéis responsáveis e substitutos, fila de casos, registro de decisão humana com justificativa/evidência e classificação de resolução com ou sem intervenção humana.
+- Adicionada trilha local de eventos e exportação JSON. Casos iniciais são exemplos sintéticos, identificados como demonstração.
+- Testes unitários da máquina de estados HITL e validações Node incluídos. Nenhum efeito externo foi habilitado.
+
 ## 2026-12-15 — fala do X: clareza de valores e perfil vocal grave
 - Normalização de moeda brasileira e pontos percentuais para leitura por extenso na camada de fala, preservando o texto e os números exibidos na interface.
 - Pronúncia do nome isolado do agente como “Équis”, sem substituir a letra X em outros contextos.
