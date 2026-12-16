@@ -48,9 +48,9 @@ As dores sugeridas no briefing foram saúde financeira, cobrança, vendas, marke
 - Quatro ferramentas locais/demonstrativas: priorizar recebíveis, simular impacto no caixa, preparar rascunho consultivo e criar follow-up local.
 
 ### 4.2 Cobrança e recebíveis
-- Carteira demonstrativa com cinco recebíveis e exposição vencida ilustrativa de R$ 64,3 mil.
-- Priorização operacional por valor e atraso.
-- Recomendação explicável de canal, régua e custo ilustrativo.
+- A carteira inicial de cinco registros foi substituída nesta evolução por 24 PMEs sintéticas em data/demo_portfolio.json: 18 vencidos (R$ 291.900), 6 a vencer (R$ 60.500), total R$ 352.400.
+- Priorização operacional por valor, atraso, contestação, vencimento futuro e contexto setorial/persona.
+- Recomendação explicável de canal, régua e custo ilustrativo, restrita a canais autorizados/consentidos no dataset fictício.
 - Mensagens consultivas preparadas como rascunho, sem envio.
 - Score, rating, perfil e comportamento de pagamento são sintéticos; não equivalem ao Serasa Score nem ao Rating Experian.
 
@@ -65,7 +65,7 @@ As dores sugeridas no briefing foram saúde financeira, cobrança, vendas, marke
 ### 4.4 Análises de Riscos
 - Índice operacional sintético com fatores e racional explicável.
 - Mitigação por cliente e cenários qualitativos.
-- O índice não é score de bureau, probabilidade de default calibrada, perda esperada ou base única para decisão adversa.
+- O índice não é score de bureau, probabilidade de default calibrada, perda esperada ou base única para decisão adversa. A heurística considera atraso, exposição, concentração e sinal de contestação.
 
 ### 4.5 Planos, Insights e governança
 - Planos de ação editáveis, múltiplos casos, histórico local, aprovação, rejeição e contraproposta.
@@ -132,3 +132,16 @@ Prioridades de evolução: relatórios coerentes com os dados de domínio; quali
 - Runtime logs não encontrados nos 30 minutos consultados e nenhum grupo de erro na última hora.
 - Browser E2E, smoke HTTP direto do Preview e homologação física de voz continuam pendentes; não foram presumidos a partir do status READY.
 - Produção anterior continua no main commit 7b1dfe38b90af6742c8e99670fdc6692875ce315; não houve merge nem promoção.
+
+
+## 10. Nova evolução — dataset de 24 PMEs e benchmark (15/12/2026)
+- Branch: feat/portfolio-20plus-clients-benchmark-20261215.
+- Fonte única: data/demo_portfolio.json, versão 2026.12.15.1. Contém 24 empresas fictícias, sem documentos ou contatos pessoais; cada registro tem setor, porte, persona, região, contexto, comportamento, perfil/score/rating sintéticos, permissões de canal e recebível.
+- Totais reconciliados: 18 vencidos (R$ 291.900), seis a vencer (R$ 60.500), total R$ 352.400. Dois casos com contestação explícita.
+- O caixa agregado da PME de referência é separado dos 24 compradores: R$ 82 mil inicial, R$ 98 mil de obrigações e R$ 145 mil de saídas estimadas em 30 dias.
+- Frontend, Dashboard, Financeiro, Cobrança, Riscos, Insights, Planos e Relatórios leem os mesmos registros; APIs Python de agente e estratégia de cobrança consomem o mesmo JSON.
+- CSV adicional é armazenado localmente e permanece separado da carteira financeira até existir identidade/conciliação aprovada.
+- Benchmark atual em docs/benchmark/BENCHMARK_MERCADO_PME_2026-12.md. O agente de IA anunciado pelo Serasa Recupera em 03/12/2026 exige posicionamento além de recomendar cobrança: X é proposto como camada operacional transversal de caixa, contexto, recebíveis, risco e planos com HITL.
+- Nenhum resultado de recuperação, ROI, precisão de score ou superioridade competitiva foi medido. Base sintética é para cenários e testes, não calibração de modelo ou decisão de crédito.
+- CI, Preview, E2E e smoke HTTP desta branch devem ser validados na HEAD final antes de qualquer revisão de produção.
+- Root Directory do projeto Vercel não foi alterado; estrutura observada do repositório está na raiz e a documentação corrente registra root ".".
