@@ -44,7 +44,7 @@ As ferramentas `rank_receivables`, `simulate_cash_impact`, `draft_collection_act
 
 ## Voz do agente
 
-A grafia visual permanece `X`. A fala substitui apenas o nome próprio isolado por `Équis`; não altera outras palavras que contenham a letra X. A voz segmenta respostas em blocos curtos para reduzir cortes no mobile, seleciona preferencialmente voz pt-BR, mantém fila serializada, permite interromper a fala e usa perfil expressivo (velocidade 0,94; pitch 0,92). O timbre final depende das vozes instaladas no dispositivo.
+A grafia visual permanece `X`; na fala, o nome do agente é pronunciado `Équis`, sem alterar usos da letra X em outros contextos. Antes da síntese, valores em reais são convertidos para palavras (por exemplo, `R$ 64.300` vira “sessenta e quatro mil e trezentos reais”) e `+5 p.p.` vira “mais cinco pontos percentuais”; centavos também são preservados. A fala usa blocos serializados com pausas menores, velocidade padrão 1,04 e pitch 0,78 no perfil mais grave. O painel permite preferir timbre mais grave/masculino ou unissex, escolher uma voz pt-BR instalada e alternar para perfil neutro. A preferência masculina/neutra é heurística: Web Speech não fornece metadado de gênero padronizado e o timbre final depende do navegador, do sistema operacional e das vozes instaladas. Testes automatizados verificam a normalização textual, não substituem a validação auditiva em dispositivos reais.
 
 ## Testes
 

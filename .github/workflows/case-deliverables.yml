@@ -43,6 +43,9 @@ jobs:
       - name: Check dashboard JavaScript
         run: node --check assets/home_dashboard.js
 
+      - name: Check voice speech utilities JavaScript
+        run: node --check assets/voice_text.js
+
       - name: Check inline JavaScript
         run: |
           python - <<'PY'
