@@ -195,9 +195,9 @@ def demo_response(prompt):
     incremental = round(exposure * 0.05, 2)
     assistant = (
         f"Sou X. Analisei {totals['customers']} PMEs sintéticas: "
-        f"{totals['overdue']} recebíveis vencidos somam R$ {exposure:,.2f} e "
-        f"{totals['current']} títulos a vencer somam R$ {totals['current_brl']:,.2f}. "
-        f"No cenário matemático de +5 p.p., o incremento ilustrativo seria R$ {incremental:,.2f}; "
+        f"{totals['overdue']} recebíveis vencidos somam R$ {format_brl(exposure)} e "
+        f"{totals['current']} títulos a vencer somam R$ {format_brl(totals['current_brl'])}. "
+        f"No cenário matemático de +5 p.p., o incremento ilustrativo seria R$ {format_brl(incremental)}; "
         "isso não é previsão nem probabilidade individual. Preparei prioridades, rascunho e tarefas. "
         "Nada foi enviado ou criado fora desta demonstração."
     )
