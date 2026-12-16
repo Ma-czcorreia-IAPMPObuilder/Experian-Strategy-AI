@@ -24,3 +24,7 @@ Crédito real requer CET/tarifas completas, política da instituição, explica�
 
 ## Dashboard executivo e preferências
 Os widgets usam cálculos determinísticos e estados existentes: carteira sintética, premissas de caixa, sinais de risco, planos e recomendações. A consulta de status do backend e BCB/SGS ocorre sob demanda; indisponibilidade é mostrada sem mascarar erro. Visibilidade/ordem ficam em localStorage no dispositivo, sem nova API. Para uso multiempresa real, perfil autenticado e preferências sincronizadas exigiriam autenticação, segregação por tenant, RBAC e retenção definida.
+
+
+## Atualização — ingestão e qualidade de dados PME
+A branch de revisão adiciona importação CSV local, prévia, confirmação e deduplicação por documento, ID externo combinado à origem e e-mail + nome. Conflitos de identidade são enviados para revisão. O ERP PME Demo é simulado; persistência local não substitui banco autenticado com tenant isolation, RBAC e auditoria.
