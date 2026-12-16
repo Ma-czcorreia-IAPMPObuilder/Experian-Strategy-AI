@@ -121,3 +121,14 @@ As dores sugeridas no briefing foram saúde financeira, cobrança, vendas, marke
 Apresentar o produto como **copiloto financeiro e de cobrança para PMEs**, não como mais um painel nem como produto oficial já homologado da Serasa Experian. A narrativa é: entender a dor → interpretar intenção → escolher ferramentas → calcular cenários → recomendar plano explicável → aguardar aprovação humana → medir resultado conciliado.
 
 Prioridades de evolução: relatórios coerentes com os dados de domínio; qualidade de dados e deduplicação; conectores homologados; autenticação/tenant/auditoria; E2E e piloto controlado com baseline. A produção só deve receber novas alterações após Preview, evidências e aprovação explícita do Product Owner.
+
+
+## 9. Estado final da branch de Relatórios/Configurações (16/12/2026)
+- PR #11 permanece aberto em draft no branch feat/reporting-settings-data-hub-20261215; commit d4be18f3ff7f985b31140ca1f7ff2cb2335e541a.
+- Preview Vercel READY: dpl_6wQjcDjFLYB8yDYgiHFLiMRb9kAM.
+- CI #49692470487: 58/58 testes; py_compile; Node check do dashboard e script inline; gerador de pacote e upload de artifact passaram.
+- Relatórios inclui o sinal por cliente por meio da mesma função riskSignal() da aba Análises de Riscos.
+- Artifact versionado do CI: ID 16951466129, digest sha256:c399b5f135d4f1fa9883baf4b675ba937d648c48014e59de05eb74b27e8b12dc.
+- Runtime logs não encontrados nos 30 minutos consultados e nenhum grupo de erro na última hora.
+- Browser E2E, smoke HTTP direto do Preview e homologação física de voz continuam pendentes; não foram presumidos a partir do status READY.
+- Produção anterior continua no main commit 7b1dfe38b90af6742c8e99670fdc6692875ce315; não houve merge nem promoção.
