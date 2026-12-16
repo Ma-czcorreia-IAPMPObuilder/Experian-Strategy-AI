@@ -65,7 +65,7 @@ function portfolioTimingLabel(r){
 }
 function normalizeCustomerRecord(customer){
  const rec=customer.receivable||{};
- return {...customer,amount:Number(rec.amount_brl)||0,days:Number(rec.days_overdue)||0,daysToDue:Number(rec.days_to_due)||0,invoiceRef:rec.invoice_ref||'',receivableStatus:rec.status||'Não informado',paymentBehavior:customer.payment_behavior||'',syntheticPaymentScore:Number(customer.synthetic_payment_score)||0,syntheticRating:customer.synthetic_rating||'',riskProfile:customer.risk_profile||'',riskFactors:Array.isArray(customer.risk_factors)?customer.risk_factors:[]};
+ return {...customer,amount:Number(rec.amount_brl)||0,days:Number(rec.days_overdue)||0,daysToDue:Number(rec.days_to_due)||0,invoiceRef:rec.invoice_ref||'',receivableStatus:rec.status||'Não informado',paymentBehavior:customer.payment_behavior||'',profileSummary:customer.profile_summary||'',syntheticPaymentScore:Number(customer.synthetic_payment_score)||0,syntheticRating:customer.synthetic_rating||'',riskProfile:customer.risk_profile||'',riskFactors:Array.isArray(customer.risk_factors)?customer.risk_factors:[]};
 }
 
 const money=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
