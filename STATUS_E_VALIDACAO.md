@@ -170,3 +170,13 @@
 - Logs de produção: requests esperados com HTTP 200/503 conforme endpoint; nenhum grupo de erro de runtime encontrado.
 - Validações automatizadas da release candidata: 52/52 testes; py_compile; node --check do módulo dashboard e do script principal.
 - Não executado: E2E visual interativo em navegador e homologação de voz em dispositivos físicos iOS/Android.
+
+
+## Release em revisão — Relatórios e Configurações (15/12/2026)
+- Branch: feat/reporting-settings-data-hub-20261215.
+- Relatórios: consolidação de fontes compartilhadas de Financeiro, carteira, planos, integrações e base de clientes; aging; exposição; cenários e exportação.
+- Configurações: importação CSV local com prévia + confirmação; deduplicação por documento, ID externo por origem e e-mail + nome; conflitos encaminhados para revisão.
+- ERP PME Demo: sincronização sintética/idempotente no navegador; nenhuma conexão real a ERP/CRM/SQL.
+- Persistência da base importada: localStorage; sem envio do arquivo ao backend.
+- Testes, build, Preview e smoke HTTP desta branch: a executar e registrar antes de qualquer aprovação de merge.
+- Produção permanece no commit 7b1dfe38b90af6742c8e99670fdc6692875ce315 até aprovação explícita do Product Owner.
