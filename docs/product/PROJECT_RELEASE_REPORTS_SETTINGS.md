@@ -1,30 +1,29 @@
-# Release — Relatórios consolidados e base de clientes em Configurações
+# Release — carteira unificada de 24 PMEs, benchmark e relatórios (branch de revisão)
 
-## Escopo desta branch
-- Relatórios executivos alinhados às estruturas de Financeiro, Cobrança e Recebíveis, Análises de Riscos e Planos.
-- Exportação CSV detalhada e impressão / salvar como PDF no navegador.
-- Configurações com importação CSV local, prévia e confirmação.
-- Deduplicação por documento, ID externo por origem e e-mail + nome; conflitos de nome ou identidade vão para revisão.
-- Mesclagem conservadora: completa campos vazios e não substitui automaticamente valores existentes.
-- Conector ERP PME Demo com sincronização idempotente de dados sintéticos.
-- Exportar e limpar a base local.
+## Escopo
+- Fonte canônica data/demo_portfolio.json com 24 PMEs sintéticas, personas, contexto, comportamento, perfis fictícios, consentimento e recebíveis.
+- Dashboard, Financeiro, Cobrança, Riscos, Insights, Planos e Relatórios alinhados ao mesmo dataset.
+- Backend de agente e estratégia de cobrança lê o mesmo JSON.
+- Cobrança distingue atraso, contestação e vencimento futuro; canais respeitam permissões e consentimento modelados.
+- Financeiro e relatórios calculam exposição, aging e caixa dinamicamente.
+- Configurações mantém importações CSV adicionais em cadastro local separado.
+- Benchmark competitivo documenta bureaus, ERPs e plataformas de cobrança e posicionamento proposto do X.
+- Pitch, roteiro, Q&A, scorecard, checklist e pacote completo atualizados.
+
+## Totais de referência — amostra sintética
+- 24 empresas.
+- 18 recebíveis vencidos, R$ 291.900.
+- 6 recebíveis a vencer, R$ 60.500.
+- Total modelado R$ 352.400.
+- Caixa agregado hipotético: R$ 82.000; obrigações: R$ 98.000; saídas operacionais de 30 dias: R$ 145.000.
 
 ## Limites
-- A importação não envia o arquivo ao backend.
-- A base fica no localStorage do navegador; não é armazenamento corporativo ou multi-tenant.
-- ERP PME Demo não chama sistemas reais.
-- Não foram adicionadas credenciais, connection strings ou segredos ao frontend.
-- Integração real requer API/OAuth, backend, tenant, auditoria e autorização.
+- Todos os registros e scores são fictícios; não há dados privados de Serasa Experian, SPC, Quod ou Equifax.
+- Não consulta, envia, paga, contrata, negativa ou altera dado externo.
+- CSV adicional fica no localStorage e não se mistura à carteira principal.
+- ERP PME Demo é simulado, sem conectores reais.
+- Score/rating sintéticos e índice operacional não são modelos validados.
+- Benchmark é documental, com base em fontes públicas de fornecedores; não inclui testes de produto, preço ou resultados independentes.
 
-## Testes e publicação
-Registrar resultados somente após CI e Preview. Não declarar E2E ou chamada real ao modelo sem execução. Produção permanece no commit atual até aprovação explícita do Product Owner.
-
-
-## Validação confirmada — 16/12/2026
-- Commit: e680c75aaf42303f047798491fac1b9a897560c8; PR #11 pronto para revisão, não mesclado.
-- Vercel Preview READY: dpl_6wQjcDjFLYB8yDYgiHFLiMRb9kAM.
-- CI #49692470487: 58/58 testes, py_compile, Node checks, gerador de pacote e upload do artifact concluídos com sucesso.
-- Artifact: ID 16951466129; digest sha256:c399b5f135d4f1fa9883baf4b675ba937d648c48014e59de05eb74b27e8b12dc.
-- Últimos 30 minutos: nenhum runtime log encontrado; última hora: nenhum grupo de runtime errors.
-- Não confirmados: smoke HTTP direto do Preview e E2E interativo em browser; teste físico iOS/Android também pendente.
-- Produção permanece inalterada até aprovação explícita.
+## Validação e publicação
+Registrar apenas resultados do CI e Preview deste branch/commit. Smoke HTTP, E2E/browser e voz em dispositivos físicos precisam ser executados e comprovados antes do merge. Produção permanece inalterada até aprovação explícita do Product Owner.
