@@ -32,3 +32,12 @@ Este diretório reúne os materiais para avaliação do desafio PM Tech Speciali
 
 ## Como executar
 A aplicação e as funções serverless estão na raiz do repositório. Siga o README principal. O diretório raiz de deploy Vercel é o próprio repositório.
+
+
+## Nova versão — carteira unificada e benchmark
+- Dataset canônico de 24 PMEs sintéticas: data/demo_portfolio.json.
+- Especificação da fonte única, campos, consentimento e cálculos: docs/product/REPORTS_AND_CLIENT_DATA_CONFIGURATION.md.
+- Benchmark de players e posicionamento: docs/benchmark/BENCHMARK_MERCADO_PME_2026-12.md.
+- Totais da amostra: R$ 291.900 vencidos, R$ 60.500 a vencer, R$ 352.400 no total.
+- CSV local adicional permanece separado e não altera os saldos da carteira.
+- Os principais players públicos mapeados incluem Serasa Experian/Serasa Recupera, SPC Brasil, Equifax BoaVista, Quod, Conta Azul, Omie, Nibo e Asaas.

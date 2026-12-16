@@ -32,3 +32,13 @@ Os resumos, cobertura de liquidez, ordenação de recebíveis, índice operacion
 
 ## Uso de IA na release de Relatórios/Configurações
 IA foi usada como apoio à especificação, geração/revisão de código, documentação, pitch e materiais. A deduplicação é regra determinística no frontend, não uma inferência de LLM. A pessoa usuária confirma a importação; conflitos são sinalizados e não mesclados silenciosamente. ERP Demo não acessa sistemas reais.
+
+
+## Uso de IA e dados na versão de 24 PMEs
+A geração da estrutura de teste e dos textos de contexto/perfil foi apoiada por IA, mas o JSON é versionado e determinístico. O frontend e APIs carregam os mesmos registros; somas, ranking, aging, risco operacional e custos são calculados por código. O modelo conversacional não inventa cliente, saldo ou score nem substitui o dataset. O comportamento de consentimento usa flags sintéticas de cada registro para limitar canais demonstrativos.
+
+## Benchmark e decisões de produto apoiadas por pesquisa externa
+A pesquisa pública de mercado foi usada para identificar categorias/players e corrigir posicionamento: o agente do Serasa Recupera anunciado em 03/12/2026 já recomenda cobrança amigável ou negativação. A decisão foi não reivindicar “IA de cobrança” como diferencial exclusivo e enfatizar a camada operacional transversal (caixa + contexto + recebíveis + risco + planos). A pesquisa não inclui testes práticos nem prova de superioridade.
+
+## Limites da avaliação
+Não houve entrevistas com clientes, teste de qualidade em dados reais, calibração estatística de risco, benchmark prático, custo de modelo observado, recuperação conciliada ou ROI. Esses itens ficam como discovery/piloto, não como resultado atribuído à IA.

@@ -19,44 +19,143 @@ REASONING_EFFORT = os.getenv("OPENAI_REASONING_EFFORT", "low")
 if REASONING_EFFORT not in {"none", "low", "medium", "high", "xhigh", "max"}:
     REASONING_EFFORT = "low"
 
-PORTFOLIO = [
-    {"id":"R-001","client":"Alfa Distribuidora","amount":24500.0,"days_overdue":28},
-    {"id":"R-002","client":"Beta Comércio","amount":12300.0,"days_overdue":18},
-    {"id":"R-003","client":"Gama Materiais","amount":8700.0,"days_overdue":21},
-    {"id":"R-004","client":"Delta Serviços","amount":7200.0,"days_overdue":15},
-    {"id":"R-005","client":"Épsilon Atacado","amount":11600.0,"days_overdue":12},
-]
+DATA_FILE = __import__("pathlib").Path(__file__).resolve().parents[1] / "data" / "demo_portfolio.json"
 
-def rank_receivables(max_items=5):
-    rows=[]
-    for r in PORTFOLIO:
-        x=dict(r); x["priority_score"]=round(min(100, r["days_overdue"]*1.5+(r["amount"]/1000)*0.8),1)
-        x["reason"]=f"{r['days_overdue']} dias em atraso; exposição de R$ {r['amount']:.2f}"
+
+def load_demo_data():
+    with DATA_FILE.open("r", encoding="utf-8") as handle:
+        data = json.load(handle)
+    customers = data.get("customers")
+    if not isinstance(customers, list) or len(customers) < 20:
+        raise RuntimeError("demo_portfolio_invalid")
+    return data
+
+
+def _customer_row(customer):
+    receivable = customer["receivable"]
+    return {
+        "id": customer["id"],
+        "client": customer["client"],
+        "sector": customer["sector"],
+        "persona": customer["persona"],
+        "company_size": customer["company_size"],
+        "region": customer["region"],
+        "context": customer["context"],
+        "payment_behavior": customer["payment_behavior"],
+        "profile_summary": customer["profile_summary"],
+        "synthetic_payment_score": customer["synthetic_payment_score"],
+        "synthetic_rating": customer["synthetic_rating"],
+        "risk_profile": customer["risk_profile"],
+        "risk_factors": customer.get("risk_factors", []),
+        "allowed_channels": customer.get("allowed_channels", []),
+        "consent": customer.get("consent", {}),
+        "dispute": bool(customer.get("dispute", False)),
+        "amount": float(receivable["amount_brl"]),
+        "days_overdue": int(receivable["days_overdue"]),
+        "days_to_due": int(receivable.get("days_to_due", 0)),
+        "status": receivable.get("status", "Não informado"),
+    }
+
+
+def portfolio_rows():
+    return [_customer_row(row) for row in load_demo_data()["customers"]]
+
+
+def format_brl(value):
+    rendered = f"{float(value):,.2f}"
+    return rendered.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+PORTFOLIO = portfolio_rows()
+
+
+def rank_receivables(max_items=20, include_current=True):
+    """Rank all synthetic receivables using explainable priority rules."""
+    rows = []
+    for item in PORTFOLIO:
+        if not include_current and item["days_overdue"] <= 0:
+            continue
+        x = dict(item)
+        overdue = item["days_overdue"]
+        amount = item["amount"]
+        dispute_boost = 15 if item["dispute"] else 0
+        current_penalty = 20 if overdue <= 0 else 0
+        x["priority_score"] = round(max(0, min(100, overdue * 1.35 + amount / 1000 * 0.75 + dispute_boost - current_penalty)), 1)
+        x["reason"] = (
+            "Contestação aberta: conciliar antes de cobrar" if item["dispute"] else
+            f"{overdue} dias em atraso; exposição de R$ {amount:.2f}" if overdue > 0 else
+            f"A vencer em {item['days_to_due']} dias; acompanhamento preventivo"
+        )
         rows.append(x)
-    return sorted(rows,key=lambda x:(-x['priority_score'],-x['amount']))[:max(1,min(int(max_items),5))]
+    return sorted(rows, key=lambda x: (-x["priority_score"], -x["amount"]))[:max(1, min(int(max_items), 24))]
+
 
 def simulate_cash_impact(horizon_days=15, scenario_pp=5):
-    total=sum(x['amount'] for x in PORTFOLIO); pp=max(0,min(float(scenario_pp),20))
-    return {"horizon_days":int(horizon_days),"overdue_exposure_brl":round(total,2),"scenario_uplift_percentage_points":pp,
-            "illustrative_incremental_regularization_brl":round(total*pp/100,2),
-            "formula":"exposição vencida × hipótese de incremento (p.p.)",
-            "warning":"Cenário matemático sintético; não é previsão, score ou probabilidade individual."}
+    """Use overdue exposure from the shared dataset; this is arithmetic, not a forecast."""
+    data = load_demo_data()
+    overdue_rows = [x for x in PORTFOLIO if x["days_overdue"] > 0]
+    total = sum(x["amount"] for x in overdue_rows)
+    pp = max(0, min(float(scenario_pp), 20))
+    cash = data["financial_context"]
+    current = sum(x["amount"] for x in PORTFOLIO if x["days_overdue"] <= 0)
+    opening = float(cash["opening_cash_brl"])
+    outflows = float(cash["operating_outflows_30d_brl"])
+    return {
+        "horizon_days": int(horizon_days),
+        "overdue_exposure_brl": round(total, 2),
+        "current_receivables_brl": round(current, 2),
+        "scenario_uplift_percentage_points": pp,
+        "illustrative_incremental_regularization_brl": round(total * pp / 100, 2),
+        "opening_cash_brl": opening,
+        "operating_outflows_30d_brl": outflows,
+        "illustrative_ending_cash_brl": round(opening + current * .9 + total * pp / 100 - outflows, 2),
+        "formula": "exposição vencida × hipótese de incremento (p.p.)",
+        "warning": "Cenário matemático sintético; não é previsão, score ou probabilidade individual.",
+    }
+
 
 def draft_collection_action(receivable_id="R-001", tone="respeitoso", channel="e-mail"):
-    item=next((x for x in PORTFOLIO if x['id']==receivable_id),PORTFOLIO[0])
-    return {"receivable_id":item['id'],"client":item['client'],"channel":channel,"tone":tone,
-            "draft":f"Olá, equipe {item['client']}. Identificamos um título em aberto e gostaríamos de confirmar se há previsão de pagamento ou necessidade de apoio. Podemos conversar sobre alternativas disponíveis?",
-            "requires_human_approval":True,"sent":False}
+    item = next((x for x in PORTFOLIO if x["id"] == receivable_id), None)
+    if item is None:
+        raise ValueError("receivable_not_found")
+    permitted = [
+        key for key in item["allowed_channels"]
+        if item["consent"].get(key) is True
+    ]
+    channel_map = {"email": "e-mail", "whatsapp": "WhatsApp", "sms": "SMS", "phone": "ligação"}
+    normalized = next((key for key, label in channel_map.items() if channel.lower() in {key, label.lower()}), None)
+    if normalized and normalized not in permitted:
+        raise ValueError("channel_not_consented")
+    return {
+        "receivable_id": item["id"], "client": item["client"], "channel": channel,
+        "tone": tone,
+        "draft": f"Olá, equipe {item['client']}. Identificamos um título em aberto e gostaríamos de confirmar se há previsão de pagamento ou necessidade de apoio. Podemos conversar sobre alternativas disponíveis?",
+        "requires_human_approval": True, "sent": False, "created_externally": False,
+    }
 
-def create_followup_plan(receivable_ids=None,cadence_days=3):
-    ids=receivable_ids or [x['id'] for x in rank_receivables(3)]
-    allowed={x['id'] for x in PORTFOLIO}; ids=[x for x in ids if x in allowed]
-    return {"tasks":[{"receivable_id":rid,"action":"Revisar retorno e atualizar status","due_in_days":max(1,min(int(cadence_days),30))} for rid in ids],"created_externally":False,"requires_human_approval":True}
+
+def create_followup_plan(receivable_ids=None, cadence_days=3):
+    ids = receivable_ids or [x["id"] for x in rank_receivables(5, include_current=False)]
+    by_id = {x["id"]: x for x in PORTFOLIO}
+    tasks = []
+    for rid in ids:
+        item = by_id.get(rid)
+        if not item:
+            continue
+        tasks.append({
+            "receivable_id": rid,
+            "client": item["client"],
+            "action": "Resolver contestação antes de cobrar" if item["dispute"] else "Revisar retorno e atualizar status",
+            "due_in_days": max(1, min(int(cadence_days), 30)),
+            "requires_human_approval": True,
+        })
+    return {"tasks": tasks, "created_externally": False, "requires_human_approval": True}
+
 
 TOOLS=[
- {"type":"function","function":{"name":"rank_receivables","description":"Consulta e prioriza recebíveis sintéticos por regra operacional explicável. Não estima probabilidade de pagamento.","parameters":{"type":"object","properties":{"max_items":{"type":"integer","minimum":1,"maximum":5}},"additionalProperties":False}}},
- {"type":"function","function":{"name":"simulate_cash_impact","description":"Calcula cenário determinístico de impacto no caixa usando incremento hipotético em pontos percentuais.","parameters":{"type":"object","properties":{"horizon_days":{"type":"integer","minimum":1,"maximum":90},"scenario_pp":{"type":"number","minimum":0,"maximum":20}},"additionalProperties":False}}},
- {"type":"function","function":{"name":"draft_collection_action","description":"Prepara rascunho consultivo de cobrança. Nunca envia mensagens.","parameters":{"type":"object","properties":{"receivable_id":{"type":"string"},"tone":{"type":"string"},"channel":{"type":"string"}},"additionalProperties":False}}},
+ {"type":"function","function":{"name":"rank_receivables","description":"Consulta e prioriza até 24 recebíveis sintéticos por regra operacional explicável. Não estima probabilidade de pagamento.","parameters":{"type":"object","properties":{"max_items":{"type":"integer","minimum":1,"maximum":24},"include_current":{"type":"boolean"}},"additionalProperties":False}}},
+ {"type":"function","function":{"name":"simulate_cash_impact","description":"Calcula cenário determinístico de impacto no caixa usando incremento hipotético em pontos percentuais e a base sintética compartilhada.","parameters":{"type":"object","properties":{"horizon_days":{"type":"integer","minimum":1,"maximum":90},"scenario_pp":{"type":"number","minimum":0,"maximum":20}},"additionalProperties":False}}},
+ {"type":"function","function":{"name":"draft_collection_action","description":"Prepara rascunho consultivo de cobrança. Respeita canais autorizados e nunca envia mensagens.","parameters":{"type":"object","properties":{"receivable_id":{"type":"string"},"tone":{"type":"string"},"channel":{"type":"string"}},"additionalProperties":False}}},
  {"type":"function","function":{"name":"create_followup_plan","description":"Prepara tarefas locais de acompanhamento. Não cria tarefas externas.","parameters":{"type":"object","properties":{"receivable_ids":{"type":"array","items":{"type":"string"}},"cadence_days":{"type":"integer","minimum":1,"maximum":30}},"additionalProperties":False}}}
 ]
 
@@ -67,15 +166,47 @@ RESPONSES_TOOLS = [
     for item in TOOLS
 ]
 
-def execute_tool(name,args):
-    funcs={"rank_receivables":rank_receivables,"simulate_cash_impact":simulate_cash_impact,"draft_collection_action":draft_collection_action,"create_followup_plan":create_followup_plan}
-    if name not in funcs: raise ValueError("tool_not_allowed")
+
+def execute_tool(name, args):
+    funcs = {
+        "rank_receivables": rank_receivables,
+        "simulate_cash_impact": simulate_cash_impact,
+        "draft_collection_action": draft_collection_action,
+        "create_followup_plan": create_followup_plan,
+    }
+    if name not in funcs:
+        raise ValueError("tool_not_allowed")
     return funcs[name](**args)
 
+
 def demo_response(prompt):
-    results={"rank_receivables":rank_receivables(5),"simulate_cash_impact":simulate_cash_impact(15,5),
-             "draft_collection_action":draft_collection_action(),"create_followup_plan":create_followup_plan()}
-    return {"ok":True,"mode":"deterministic-demo","assistant":"Sou X. Analisei a carteira sintética e executei as ferramentas locais. A exposição vencida é R$ 64.300. No cenário hipotético de +5 p.p., o impacto matemático incremental é R$ 3.215 em 15 dias. Isso não é previsão nem probabilidade de pagamento. Preparei rascunho e tarefas; nada foi enviado ou criado fora desta demonstração.","tool_results":results,"tool_calls":list(results),"notice":"Modo demonstrativo local: OPENAI_API_KEY não configurada no servidor."}
+    data = load_demo_data()
+    totals = data["totals"]
+    ranked = rank_receivables(24)
+    top = ranked[:5]
+    selected = top[0] if top else PORTFOLIO[0]
+    results = {
+        "rank_receivables": top,
+        "simulate_cash_impact": simulate_cash_impact(15, 5),
+        "draft_collection_action": draft_collection_action(selected["id"]),
+        "create_followup_plan": create_followup_plan([x["id"] for x in top[:5]]),
+    }
+    exposure = totals["overdue_brl"]
+    incremental = round(exposure * 0.05, 2)
+    assistant = (
+        f"Sou X. Analisei {totals['customers']} PMEs sintéticas: "
+        f"{totals['overdue']} recebíveis vencidos somam R$ {format_brl(exposure)} e "
+        f"{totals['current']} títulos a vencer somam R$ {format_brl(totals['current_brl'])}. "
+        f"No cenário matemático de +5 p.p., o incremento ilustrativo seria R$ {format_brl(incremental)}; "
+        "isso não é previsão nem probabilidade individual. Preparei prioridades, rascunho e tarefas. "
+        "Nada foi enviado ou criado fora desta demonstração."
+    )
+    return {
+        "ok": True, "mode": "deterministic-demo", "assistant": assistant,
+        "tool_results": results, "tool_calls": list(results),
+        "notice": "Modo demonstrativo determinístico. Todos os dados são sintéticos.",
+    }
+
 
 class AgentFailure(RuntimeError):
     """Falha do provedor com código seguro para o cliente e request ID rastreável."""

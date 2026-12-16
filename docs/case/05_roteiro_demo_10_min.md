@@ -1,33 +1,61 @@
-# Roteiro de Demonstração — 10 minutos
+# Roteiro de demonstração — carteira de 24 PMEs (10 minutos)
 
-**Objetivo da demo:** provar a jornada da carteira à decisão aprovada, mostrando como X ajuda sem executar ações externas.
+**Objetivo:** demonstrar que a mesma base de 24 empresas alimenta as páginas e produz diferentes estratégias com explicabilidade, consentimento e HITL.
+
+## Preparação antes da banca
+- Abrir o Preview aprovado e conferir se /data/demo_portfolio.json responde.
+- Limpar filtros e usar perfis da base versionada. Não importar dados reais.
+- Confirmar que a API está em openai-responses-tool-calling ou, se indisponível, declarar deterministic-demo.
+- Separar os cenários abaixo. Todos são fictícios.
 
 ## 0:00–1:00 | Enquadramento
-Abrir Tela Inicial. Explicar a dor: a PME tem recebíveis, compromissos e sinais de risco dispersos e precisa saber o que fazer primeiro. Dizer claramente que a base é sintética.
+Abrir Tela Inicial. Explicar o problema: o atraso é consequência de contextos diversos. X conecta carteira, caixa, risco e planos. Informar que a base tem 24 PMEs sintéticas e não contém dados privados de bureau.
 
-## 1:00–2:30 | Cockpit e leitura financeira
-Percorrer os oito widgets da Tela Inicial. Abrir Financeiro, explicar cobertura de caixa, concentração e cenários de 30 dias. Separar números da demonstração de resultados reais.
+## 1:00–2:00 | Cockpit e caixa
+Mostrar os oito painéis do Dashboard. Abrir Financeiro:
+- Caixa inicial agregado sintético: R$ 82 mil.
+- Obrigações de curto prazo: R$ 98 mil.
+- Saídas operacionais 30 dias: R$ 145 mil.
+- Recebíveis vencidos: R$ 291,9 mil; a vencer: R$ 60,5 mil.
+Explicar que o caixa agregado é uma premissa da PME fictícia de referência, separada das identidades dos 24 compradores.
 
-## 2:30–4:00 | Cobrança e agente X
-Abrir Cobrança e Recebíveis, selecionar um recebível, gerar a estratégia e explicar criticidade, canal elegível, régua e custo ilustrativo. Em Converse com X, pedir priorização da carteira e criação de um plano de follow-up.
+## 2:00–4:30 | Cobrança com cenários contrastantes
+Abrir Cobrança e Recebíveis:
+1. **R-003 Gama Materiais:** contestação documental; conciliar antes de insistir na cobrança.
+2. **R-008 Solar Verde Energia:** título a vencer; prevenção, não cobrança de atraso.
+3. **R-012 Agro Campo Sul:** ciclo ligado à safra e atraso prolongado; confirmar evento operacional e fluxo de caixa.
+4. **R-017 Metalúrgica Vale:** contestação técnica e atraso severo; revisão de documentação e aceite.
+5. **R-009 Café Aurora:** MEI, baixo tíquete, comportamento pontual; abordagem simples se e quando aplicável.
+Aplicar filtro por setor/perfil. Mostrar que cada estratégia respeita canal e consentimento no dataset.
 
-## 4:00–5:00 | Plano e HITL
-Abrir Planos de Ações. Editar uma ação, mostrar o histórico e explicar aprovar/rejeitar/contraproposta. Reforçar: o estado é local e demonstrativo; nenhum contato ou pagamento é executado.
+## 4:30–5:30 | Risco e Insights
+Abrir Análises de Riscos e explicar índice operacional: atraso (até 40), exposição (até 20), concentração (até 30) e sinal adicional de contestação (até 10). Mostrar fatores e plano de mitigação. Reforçar que não é score de bureau ou PD calibrada. Abrir Insights e mostrar hipóteses derivadas da base, não ROI realizado.
 
-## 5:00–6:30 | Relatórios consolidados
-Abrir Relatórios. Mostrar KPIs alinhados ao Financeiro, aging da carteira, exposição por cliente, cenários, status de planos e qualidade das integrações. Exportar CSV ou usar Imprimir / Salvar como PDF.
+## 5:30–6:30 | Planos e HITL
+Abrir Planos de Ações. Mostrar planos gerados da carteira: exposição/atrasos, contestação, vencimentos a vencer e concentração. Editar responsável/prazo; demonstrar aprovar/rejeitar localmente. Nenhum efeito externo ocorre.
 
-## 6:30–8:30 | Configurações e deduplicação
-Abrir Configurações. Baixar o modelo CSV (ou usar um arquivo sintético previamente preparado), selecionar e mostrar a prévia sem gravar. Confirmar a importação. Em seguida, executar ERP PME Demo duas vezes: a segunda execução deve mesclar/detectar os mesmos IDs externos sem elevar a contagem de novos clientes. Mostrar conflitos encaminhados para revisão e a opção de exportar/limpar a base.
+## 6:30–7:30 | Relatórios
+Abrir Relatórios:
+- 24 PMEs e 18/6 vencidos/a vencer.
+- Aging somente sobre títulos vencidos.
+- Exposição por setor/cliente, risco via riskSignal(), cenários de caixa e planos.
+- Exportar CSV e imprimir/salvar PDF.
+Verificar que o relatório bate com Financeiro e Cobrança.
 
-## 8:30–9:30 | Integrações e limites
-Abrir Integrações. Mostrar status real consultado, fallback do BCB se indisponível e modo determinístico quando a chamada ao modelo não está configurada. Não alegar integração real com ERP nem chamadas remotas que não tenham sido verificadas.
+## 7:30–8:30 | Configurações e qualidade
+Abrir Configurações:
+- Mostrar base versionada de 24 PMEs.
+- Explicar que CSV adicional é armazenado separadamente no navegador; não se mistura automaticamente à carteira financeira.
+- ERP PME Demo é simulação. Não existe conexão real a ERP/CRM/SQL nesta versão.
+
+## 8:30–9:30 | Benchmark
+Explicar a paisagem: bureaus (Serasa, SPC, Equifax/BoaVista e Quod), ERPs (Conta Azul, Omie e Nibo) e cobrança/pagamentos (Asaas). Serasa Recupera já anunciou agente de IA para recomendar cobrança amigável ou negativação. Diferencial proposto do X: visão operacional entre caixa, recebíveis, contexto, riscos e planos, com HITL — hipótese a provar no piloto.
 
 ## 9:30–10:00 | Fechamento
-Resumo: X interpreta e organiza; ferramentas determinísticas calculam; pessoa responsável decide. Próximo gate: Preview validado, E2E, integração autorizada e piloto com baseline. Produção só após aprovação explícita do Product Owner.
+X entende e organiza; código calcula; responsável decide. Próximo gate: revisão de Preview, E2E, discovery, piloto e integração autorizada. Produção somente após aprovação explícita.
 
 ### Plano de contingência
-- Se a OpenAI não estiver configurada: usar o botão de demonstração local e declarar deterministic-demo.
-- Se BCB/SGS estiver indisponível: mostrar o aviso e abrir Integrações.
-- Se não houver arquivo CSV: baixar o modelo, ou executar ERP PME Demo.
-- Se o navegador bloquear download/impressão: seguir mostrando a prévia na tela.
+- Base indisponível: não substituir por valores fixos; mostrar o erro e interromper a demo de dados.
+- OpenAI indisponível: usar fallback local e declarar deterministic-demo.
+- BCB/SGS indisponível: mostrar aviso, não inventar taxa.
+- Browser não permite impressão/download: continuar exibindo o relatório; não declarar arquivo gerado.

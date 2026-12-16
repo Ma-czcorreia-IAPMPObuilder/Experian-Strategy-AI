@@ -1,89 +1,50 @@
-# Relatórios e Configurações — especificação funcional e operacional
+# Fonte única de dados, Relatórios e Configurações — especificação
 
-## Objetivo
+## Fonte canônica
+- Arquivo versionado: data/demo_portfolio.json (v2026.12.15.1).
+- 24 PMEs sintéticas e 24 recebíveis com ID estável.
+- Campos: setor, porte, persona, região, contexto, comportamento, score/rating fictícios, perfil, fatores, consentimento de canal e dados do recebível.
+- Totais reconciliáveis: 18 vencidos / R$ 291.900; 6 a vencer / R$ 60.500; total R$ 352.400.
+- Contexto agregado de caixa separado: caixa R$ 82.000, obrigações R$ 98.000 e saídas 30 dias R$ 145.000.
 
-Tornar a leitura gerencial consistente entre as áreas e preparar a solução para receber dados de PME com controle de qualidade, sem introduzir duplicidade nem aparentar integrações que ainda não existem.
+O frontend carrega a fonte antes da renderização. As funções Python api/agent.py e api/collections_strategy.py leem o mesmo arquivo. Dashboard, Financeiro, Cobrança, Riscos, Insights, Planos e Relatórios derivam dela. Uma falha na carga bloqueia a demonstração de dados em vez de substituir silenciosamente a fonte por números fixos.
 
-## Relatórios — definição funcional
+## Relatórios
+A tela reutiliza:
+- portfolio: carteira canônica.
+- financeSnapshot(): soma de vencidos/vincendos e contexto agregado de caixa.
+- riskSignal(receivable): heurística de risco interno exibida na área de Riscos.
+- actionPlans: planos locais derivados da carteira e editados pelo usuário.
+- selic: estado BCB/SGS, somente se consultado na sessão.
+- CSV registry: cadastro adicional armazenado localmente, sempre separado da carteira financeira principal.
 
-A tela consome as mesmas fontes de estado já usadas pelas páginas de domínio:
-- portfolio: recebíveis sintéticos, cliente, valor e dias de atraso.
-- financeSnapshot(): carteira total, vencidos, vincendos, caixa, compromissos e saídas operacionais.
-- actionPlans: planos, status, ações e decisões locais.
-- riskSignal(receivable): o mesmo índice operacional e os mesmos fatores explicáveis da aba Análises de Riscos.
-- selic: quando consultada nesta sessão, exibe somente o estado disponível; indisponibilidade permanece explícita.
-- experian_strategy_ai_client_registry_v1: cadastro de clientes importado localmente.
+Seções: resumo de 24 empresas, caixa e cenários, aging apenas dos vencidos (1–15, 16–30, 31+), exposição por cliente, risco operacional, planos/decisões, qualidade/integrações. Exportação CSV usa colunas consistentes; impressão usa o navegador.
 
-### Seções do relatório
-1. Resumo executivo: recebíveis totais, vencidos, cobertura de caixa e clientes cadastrados.
-2. Saúde financeira: caixa, obrigações, recebíveis a vencer/vencidos e cenários em 30 dias.
-3. Envelhecimento da carteira: faixas 1–15, 16–30 e 31+ dias.
-4. Exposição por cliente: valor vencido, atraso, participação e prioridade operacional.
-5. Risco operacional por cliente: sinal, índice sintético e fatores de atraso, exposição e concentração reutilizando riskSignal().
-6. Planos e governança: quantidade de planos, decisões aguardando revisão, aprovadas e rejeitadas localmente.
-7. Qualidade e integrações: quantidade de clientes importados e status do serviço público consultado.
+## Estratégia de dados e conciliação
+- Não contar os títulos a vencer no saldo vencido nem no aging.
+- Não agregar a base CSV local ao saldo financeiro sem uma chave explícita de identidade e conciliação.
+- Não gerar duplicidades entre API e frontend; o arquivo JSON é a fonte comum.
+- Se o dataset estiver ausente, inválido ou com IDs duplicados, a inicialização apresenta erro explícito e não usa cópia de fallback.
+- As preferências e planos locais não substituem a fonte canônica.
 
-### Regras de consistência
-- Não recalcular métricas com premissas diferentes das páginas Financeiro e Cobrança.
-- Não somar cadastros importados ao saldo financeiro da carteira sem relacionamento por chave e conciliação.
-- Não converter heurística de atraso em score de crédito.
-- Exibir premissas e avisos de simulação; separar saldo observado de cenário matemático.
-- Exportação CSV identifica seção, indicador, valor e unidade.
-- Impressão usa a função nativa do navegador (Imprimir / Salvar como PDF).
+## Configurações e CSV adicional
+Importação CSV UTF-8 até 2 MB e 10.000 linhas, preview e confirmação. Identidade: documento normalizado; ID externo + origem; e-mail + nome. Conflitos seguem para revisão; mesclagem conservadora. A base fica em localStorage e permanece separada da carteira de recebíveis até a conciliação humana e uma migração para backend multi-tenant.
 
-## Configurações — importação e conectores
+## ERP PME Demo
+Simula sincronização idempotente com cinco IDs fictícios estáveis. Não chama ERP, CRM, SQL Server, MySQL, PostgreSQL ou API externa. Não solicitar connection string nem gravar segredo no browser.
 
-### Importação CSV
-Formato aceito: CSV UTF-8, até 2 MB e 10.000 linhas. Separadores ;, , e tab são aceitos.
+## Benchmark e integrações futuras
+O benchmark de 2026-12 mostra que bureaus, ERPs e plataformas de cobrança já atendem partes do fluxo. A camada proposta do X complementa esses sistemas com contexto operacional, simulação e plano supervisionado. Integração futura exige contrato/API/OAuth, consentimento/base legal, tenant, backend, trilha de auditoria, idempotência, retenção e monitoramento.
 
-Cabeçalhos reconhecidos:
-- Nome/razão social: nome, nome_cliente, razao_social, empresa, cliente.
-- Documento: cnpj, cpf_cnpj, documento, taxid.
-- Identificador externo: id_cliente, codigo_cliente, external_id, customer_id.
-- E-mail, telefone, segmento e status.
-
-Fluxo:
-1. Usuário seleciona arquivo.
-2. O navegador lê o arquivo localmente.
-3. O sistema mapeia cabeçalhos e mostra prévia.
-4. A prévia conta novos, mescláveis, conflitos para revisão e inválidos.
-5. Somente após confirmação a base local é atualizada.
-
-### Estratégia de deduplicação
-Chaves fortes, nesta ordem:
-1. Documento normalizado (somente dígitos; aceita 11 ou 14 caracteres nesta demonstração).
-2. Identificador externo combinado com a origem do sistema.
-3. E-mail normalizado + nome normalizado.
-
-Regras adicionais:
-- Mesmo nome sem chave forte ou e-mail com nome divergente é marcado para revisão; não é mesclado silenciosamente.
-- Se identificadores fortes apontarem para mais de um registro existente, o item vai para revisão.
-- Registros sem nome ou chave de identidade são rejeitados.
-- Na mesclagem, campos vazios podem ser preenchidos; valores existentes não são sobrescritos automaticamente por conflitos.
-- Reimportar o mesmo arquivo deve detectar registros existentes, não criar novas linhas.
-
-### Integração simulada
-ERP PME Demo adiciona cinco registros sintéticos e utiliza IDs externos estáveis para que a repetição da sincronização seja idempotente. O estado da simulação e os clientes ficam no localStorage deste navegador. Nenhum ERP, SQL Server, MySQL, PostgreSQL, CRM ou API externa é realmente chamado.
-
-### Integração real — pré-requisitos
-- API/OAuth oficial ou conector suportado, contrato de dados e escopos de acesso.
-- Segredos em variáveis protegidas/cofre no backend; nunca no frontend.
-- Conexões somente leitura para sincronização cadastral, com limites por tenant.
-- Chaves idempotentes, controle de versão, logs redigidos e trilha de auditoria.
-- Mapeamento de empresa/tenant, retenção, exclusão e fluxo de correção/mesclagem.
-- Homologação com dados autorizados e política LGPD validada.
-
-## Segurança e privacidade
-
-Usar apenas dados sintéticos ou anonimizados nesta demonstração. O armazenamento local não oferece sincronização multi-dispositivo, tenant isolation, SSO, RBAC ou retenção corporativa; não é apropriado para dados pessoais reais ou dados financeiros confidenciais. Um piloto real deve migrar para backend autenticado e base controlada.
+## Segurança
+Usar somente dados sintéticos nesta versão. A amostra não tem identificadores pessoais ou canais de contato reais. Canais são elegíveis segundo o consentimento fictício definido no dataset; isso é regra de simulação, não consentimento real de titulares. Não há comunicação, pagamento ou alteração externa.
 
 ## Critérios de aceite
-
-- Relatório usa estados compartilhados existentes e mostra aviso de dados sintéticos.
-- Exportação inclui dados de domínio e não altera a base.
-- Prévia do CSV não grava dados.
-- Confirmar importação aplica deduplicação e contabiliza novos/mescláveis/revisão/inválidos.
-- Repetir sincronização ERP Demo não aumenta contagem de clientes.
-- Conflitos de identidade não são mesclados automaticamente.
-- Usuário consegue exportar e limpar a base local.
-- Nenhuma credencial é solicitada ou armazenada no navegador.
+- As páginas e endpoints leem o mesmo JSON.
+- Totais do dataset reconciliam para 24 clientes, 18 vencidos, 6 a vencer e R$ 352.400.
+- Estratégias de cobrança não oferecem canal fora da lista autorizada/consentida.
+- Títulos a vencer aparecem como prevenção, não atraso.
+- Contestação aciona conciliação antes de cobrança.
+- Planos, Insights e relatórios derivam do mesmo portfólio.
+- CSV adicional não altera automaticamente carteira financeira.
+- Nenhuma ação externa é executada sem autorização humana e integração real homologada.

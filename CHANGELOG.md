@@ -70,3 +70,14 @@
 - Configurações passa a aceitar CSV UTF-8 com prévia e confirmação, validação de registros, deduplicação e revisão de conflitos.
 - ERP PME Demo usa identificadores externos estáveis para simular sincronização idempotente; não acessa sistemas externos.
 - Documentação do histórico, especificação, roteiro de demo, Q&A, pitch e scorecard atualizados. Publicação em produção não realizada nesta branch.
+
+
+## 2026-12-15 — Portfólio unificado de 24 PMEs e benchmark de mercado (branch de revisão)
+- Dataset canônico versionado em `data/demo_portfolio.json`, com 24 PMEs sintéticas, diferentes setores/portes/personas/contextos, comportamento e perfis fictícios, consentimento de canal e recebíveis.
+- Totais reconciliados: 18 títulos vencidos / R$ 291.900; 6 a vencer / R$ 60.500; total R$ 352.400.
+- APIs de agente e estratégia de cobrança passaram a ler o mesmo dataset; estratégias de cobrança avaliam consentimento e distinguem contestação/vencimento futuro.
+- Dashboard, Financeiro, Cobrança, Riscos, Insights, Planos, Relatórios e Configurações foram alinhados à fonte canônica; importações CSV ficam separadas da carteira até conciliação.
+- Relatórios exportam os 24 clientes, contextos, valores, status, scores sintéticos e planos; métricas de adoção/ROI não instrumentadas são apresentadas como não medidas.
+- Benchmark documenta Serasa Experian/Serasa Recupera, SPC Brasil, Equifax BoaVista, Quod, Conta Azul, Omie, Nibo e Asaas, separando fontes públicas, sobreposição e hipótese de diferenciação do X.
+- Atualizados pitch de oito slides, roteiro de demonstração, Q&A e documentos de produto/escala/IA.
+- Gerador de entregáveis passa a incluir código-fonte seguro, dataset e benchmark; artifact é reconstruído em todo push e PR para main. Preview primeiro; sem promoção para produção.

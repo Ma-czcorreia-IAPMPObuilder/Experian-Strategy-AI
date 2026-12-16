@@ -195,3 +195,33 @@
 - E2E interativo para chat, relatórios, importação, reimportação/deduplicação e conflitos: NÃO EXECUTADO.
 - Voz em dispositivos físicos iOS/Android: NÃO EXECUTADA.
 - Produção permanece inalterada no main 7b1dfe38b90af6742c8e99670fdc6692875ce315 até aprovação explícita do Product Owner.
+
+
+## Nova versão — carteira unificada de 24 PMEs + benchmark (15/12/2026)
+- Branch: `feat/portfolio-20plus-clients-benchmark-20261215`.
+- Dataset canônico: `data/demo_portfolio.json`, 24 empresas fictícias; 18 recebíveis vencidos (R$ 291.900), 6 a vencer (R$ 60.500), total R$ 352.400.
+- Cada empresa tem setor, porte, persona, região, contexto, comportamento de pagamento, perfil/score/rating sintéticos, preferências e consentimento de canal; a amostra não contém identificadores ou contatos.
+- Financeiro, Dashboard, Cobrança, Riscos, Insights, Planos e Relatórios derivam dos mesmos registros; backend do agente e estratégia de cobrança lê o mesmo JSON.
+- Configurações mantém CSV local separado da carteira financeira. ERP PME Demo continua sendo simulação; não há conexão real.
+- Benchmark documental: bureaus Serasa Experian/SPC/Equifax/Quod; ERPs Conta Azul/Omie/Nibo; cobrança/pagamentos Asaas; atenção ao agente de IA do Serasa Recupera anunciado em 03/12/2026.
+- Diferencial proposto do X é uma hipótese: camada operacional transversal de contexto, caixa, recebíveis, risco e planos com HITL. Não há comprovação de superioridade, ROI ou recuperação comercial.
+- CI desta branch, build, Preview e E2E ainda devem ser executados e registrados após o último commit. Não reutilizar resultados da PR #11 como evidência desta nova versão.
+- Produção permanece inalterada; Root Directory não foi alterado. Estrutura observada no repo é raiz `.`; pasta `simulador_local` não existe na branch main consultada.
+
+
+## Validação técnica — carteira unificada de 24 PMEs (16/12/2026)
+- HEAD validada: `8b296a1af2abc09ac48d74e0c1213a4b73aa5f13`.
+- GitHub Actions run #49699336396: SUCESSO.
+- Testes Python: 71/71 OK.
+- `python -m py_compile server.py api/*.py tests/*.py scripts/*.py`: sucesso.
+- `node --check assets/home_dashboard.js`: sucesso.
+- Script inline de `index.html` em Node: sucesso.
+- Gerador de entregáveis: sucesso; artifact publicado (ID 16955155927; 35.098.526 bytes; SHA256 `eecd271061910d377211fb412ff08524cd01c02d813bfbb427889bf9f568f7c0`; expira 16/03/2027).
+- ZIP baixado e verificado com `unzip -t`: sem erros de integridade.
+- Dataset: 24 IDs únicos; 18 vencidos/R$291.900; 6 a vencer/R$60.500; total R$352.400; dois casos com contestação.
+- PR #12: aberto, cumulativo, branch dedicada; pronto para revisão depois da validação desta documentação.
+- Preview exato do HEAD: NÃO DISPONÍVEL. A busca Vercel não encontrou deployment para o SHA `8b296a1...`; criação manual respondeu HTTP 402 `api-deployments-free-per-day` (limite de mais de 100 deployments no dia; retryAfter 86400 segundos). Não foi contornado nem alterada configuração.
+- Último Preview READY disponível nesta branch pertence ao commit anterior `f7045bb6...`; ele não contém as alterações posteriores da conversa X e não deve ser usado como evidência de homologação do HEAD final. Smoke HTTP e E2E do HEAD não foram executados.
+- Nenhum grupo de erros de runtime foi encontrado na última consulta, mas isso não substitui smoke/E2E.
+- Produção permanece inalterada. Sem merge, promoção ou alteração de Root Directory.
+- Configuração Vercel consultada via API não expôs `rootDirectory`. Estrutura do GitHub tem `index.html`, `api/`, `assets/` e `data/` na raiz; não foi encontrada pasta `simulador_local` na branch main consultada. O Root Directory do projeto deve ser confirmado no painel Vercel antes de produção.

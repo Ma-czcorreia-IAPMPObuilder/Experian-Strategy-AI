@@ -28,3 +28,15 @@ Os widgets usam cálculos determinísticos e estados existentes: carteira sinté
 
 ## Atualização — ingestão e qualidade de dados PME
 A branch de revisão adiciona importação CSV local, prévia, confirmação e deduplicação por documento, ID externo combinado à origem e e-mail + nome. Conflitos de identidade são enviados para revisão. O ERP PME Demo é simulado; persistência local não substitui banco autenticado com tenant isolation, RBAC e auditoria.
+
+
+## Fonte única e coerência do dataset
+A demonstração usa data/demo_portfolio.json como fonte canônica versionada. O frontend carrega e valida o dataset antes de renderizar; api/agent.py e api/collections_strategy.py leem o mesmo arquivo. Dashboard, Financeiro, Cobrança, Riscos, Insights, Planos e Relatórios derivam dessa estrutura. O inicializador verifica quantidade mínima, unicidade de IDs e presença de campos essenciais; falha de carga é exposta sem substituir os dados por cópia hardcoded.
+
+A carteira CSV adicional permanece separada em localStorage até existir mapeamento explícito por chave, autorização e conciliação. Os saldos da carteira não são alterados silenciosamente por importações locais.
+
+## Cenários de diversidade
+A amostra tem 24 PMEs fictícias de diferentes portes e setores e diferencia atraso, título a vencer, contestação, sazonalidade, repasse, glosa, entrega/aceite, concentração e baixo tíquete. A estratégia de canal somente considera canais permitidos e consentimentos declarados na amostra; tais flags são regras sintéticas de demonstração, não consentimento de titulares reais.
+
+## Benchmark e estratégia de integração
+O benchmark público cobre Serasa Experian (incluindo Serasa Recupera), SPC Brasil, Equifax BoaVista, Quod, Conta Azul, Omie, Nibo e Asaas. A direção de escala é complementar esses sistemas: ingestão autorizada e auditável em modo somente leitura, resolução de identidade, contexto operacional e recomendação explicável com HITL. Não replicar motor de score nem executar cobrança concorrente sem acordo contratual.

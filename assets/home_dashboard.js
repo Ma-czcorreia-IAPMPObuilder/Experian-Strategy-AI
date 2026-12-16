@@ -58,15 +58,15 @@ function renderDashboard(){
       '<p>A cobertura considera compromissos dos próximos 15 dias. Recebíveis vencidos representam '+overduePct.toFixed(1).replace(".",",")+'% da carteira total.</p>'+
       '<div class="home-dash-guidance"><b>Orientação:</b> confirme recebimentos, negocie prazos e revise o cenário conservador antes de assumir novas parcelas.</div>',
       "finance","Analisar fluxo de caixa"),
-    customers:homeDashWidget("customers","Clientes e recebíveis",portfolio.length+" títulos na amostra",
+    customers:homeDashWidget("customers","Clientes e recebíveis",portfolio.length+" PMEs sintéticas na amostra",
       '<div class="home-dash-leader"><div><small>Maior exposição vencida</small><b>'+esc(top.client)+'</b></div><strong>'+money(top.amount)+'</strong></div>'+
-      topClients.map(r=>'<div class="list-row"><span>'+esc(r.client)+' · '+r.days+' dias</span><b>'+money(r.amount)+'</b></div>').join("")+
+      topClients.map(r=>'<div class="list-row"><span>'+esc(r.client)+' · '+esc(portfolioTimingLabel(r))+'</span><b>'+money(r.amount)+'</b></div>').join("")+
       '<p class="small">Saldo vencido total: '+money(snap.overdue)+'. Dados sintéticos.</p>',
       "receivables","Ver carteira de clientes"),
     risk:homeDashWidget("risk","Risco prioritário",risk.signal.level+" · sinal operacional",
       '<div class="home-dash-leader"><div><small>Cliente para revisar</small><b>'+esc(risk.item.client)+'</b></div><strong>'+risk.signal.score+'/100</strong></div>'+
-      '<p>'+risk.item.days+' dias em atraso · exposição de '+money(risk.item.amount)+'. Índice operacional demonstrativo, não score ou probabilidade de inadimplência.</p>'+
-      '<div class="home-dash-guidance"><b>Orientação:</b> '+(risk.item.days>=21?"validar entrega, aceite e eventuais disputas antes de novo contato.":"confirmar previsão de pagamento e registrar compromisso de forma consultiva.")+'</div>',
+      '<p>'+esc(portfolioTimingLabel(risk.item))+' · exposição de '+money(risk.item.amount)+'. Índice operacional demonstrativo, não score ou probabilidade de inadimplência.</p>'+
+      '<div class="home-dash-guidance"><b>Orientação:</b> '+(risk.item.dispute?"validar documentos e resolver a contestação antes de retomar cobrança.":risk.item.days>=21?"validar entrega, aceite e eventuais disputas antes de novo contato.":risk.item.days===0?"acompanhar vencimento e evitar contato antecipado.":"confirmar previsão de pagamento e registrar compromisso de forma consultiva.")+'</div>',
       "risk","Abrir análise de riscos"),
     credit:homeDashWidget("credit","Crédito e endividamento","Decisão financeira",
       '<p>Compare a parcela com o fluxo conservador e avalie CET, IOF, tarifas, seguros, garantias e prazo antes de contratar ou renegociar.</p>'+

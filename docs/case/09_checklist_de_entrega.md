@@ -1,57 +1,71 @@
-# Checklist de Entrega — case Experian Strategy AI
+# Checklist de entrega — Experian Strategy AI / carteira 24 PMEs
 
-## Entregáveis obrigatórios do desafio
-- [x] Aplicação web publicada: https://experian-strategy-ai.vercel.app/
-- [x] Repositório Git e README com execução, APIs e decisões.
-- [x] Documento de produto.
-- [x] Registro do uso de IA e decisões humanas.
-- [x] Visão de escala, segurança, privacidade, custo e observabilidade.
-- [x] Pitch com oito slides e roteiro de demonstração.
-- [x] Perguntas e respostas para a banca.
+## Escopo de produto desta versão
+- [x] Fonte canônica versionada: data/demo_portfolio.json.
+- [x] 24 PMEs sintéticas com ID único, setor, porte, persona, região, contexto, comportamento, perfil/rating sintético e recebível.
+- [x] 18 títulos vencidos (R$ 291.900), seis a vencer (R$ 60.500), total R$ 352.400.
+- [x] Frontend carrega e valida a base antes de renderizar; nenhum fallback para saldos fixos.
+- [x] APIs Python de agente e estratégia de cobrança leem o mesmo dataset.
+- [x] Financeiro e Dashboard derivam de totais reconciliados.
+- [x] Cobrança permite filtro por setor/perfil e estratégia por cliente.
+- [x] Estratégia considera contestação, vencimento futuro e canais consentidos.
+- [x] Risco e mitigação por todos os clientes.
+- [x] Insights e planos são derivados da carteira.
+- [x] Relatórios apresentam aging só de títulos vencidos, exposição, riscos e planos.
+- [x] CSV local permanece separado da carteira financeira principal.
+- [x] Benchmark competitivo com fontes públicas e posicionamento explícito.
+- [x] Pitch de oito slides, roteiro demo e Q&A atualizados.
 
-## Release publicada antes desta branch
-- [x] Financeiro com caixa, compromissos, cenários e concentração.
-- [x] Cobrança e recebíveis com estratégia sintética e rascunho consultivo.
-- [x] Análises de Riscos com heurística operacional explicável.
-- [x] Planos de ações, edição, aprovação/rejeição demonstrativa e histórico local.
-- [x] Tela Inicial executiva personalizável com oito módulos.
-- [x] Segurança: dados sintéticos, ferramentas allowlisted, sem ações externas.
-- [x] 52/52 testes automatizados anteriores aprovados.
-- [x] py_compile e Node check aprovados.
-- [x] Smoke HTTP anterior em produção: home, assets, health, collections e agent demo.
-- [x] PR #9 e PR #10 mesclados e publicados.
+## Evidências de engenharia — confirmar no CI desta branch
+- [ ] Suíte Python integral verde na HEAD final.
+- [ ] py_compile em server.py, api, tests e scripts.
+- [ ] node --check assets/home_dashboard.js.
+- [ ] node --check do script inline index.html.
+- [ ] Script de geração do pacote completa e faz upload de Artifact.
+- [ ] Smoke HTTP da Preview (/, /data/demo_portfolio.json, assets e endpoints).
+- [ ] Runtime logs e runtime errors inspecionados na janela de retenção disponível.
+- [ ] E2E/browser: filtrar 24, selecionar recebível, contestação, vencimento futuro, cenário caixa, riscos, plano, relatório, CSV e erro de base.
+- [ ] Voz em dispositivos reais iOS/Android.
 
+## Segurança, privacidade e limitações
+- [x] Dataset versionado sem CNPJ/CPF, e-mail, telefone ou endereço.
+- [x] Scores/ratings/índice operacional rotulados como sintéticos; sem consulta privada Serasa.
+- [x] Canais de cobrança limitados ao que a amostra declara autorizado/consentido.
+- [x] Nenhuma comunicação, pagamento, contratação, negativação ou alteração externa.
+- [x] Importação CSV local separada; não altera saldo da carteira.
+- [x] ERP PME Demo continua simulado.
+- [ ] Backend multi-tenant, SSO/RBAC, auditoria, retenção e integração real — evolução futura.
 
-## Release desta branch — validada em CI/Preview (16/12/2026)
-- [x] Página Relatórios consolida Financeiro, carteira, sinais de risco via riskSignal(), planos, qualidade e integrações.
-- [x] Exportação CSV detalhada e impressão / salvar como PDF.
-- [x] Configurações com importação CSV local em prévia + confirmação.
-- [x] Deduplicação por documento, ID externo + origem e e-mail + nome.
-- [x] Conflitos encaminhados para revisão; mesclagem sem sobrescrever valores conflitantes.
-- [x] ERP PME Demo com IDs externos estáveis e sincronização idempotente simulada.
-- [x] Exportação e limpeza da base local.
-- [x] Documentação consolidada e material visual atualizado.
-- [x] 58/58 testes automatizados passaram no CI (run #49692470487).
-- [x] py_compile, Node check do dashboard e script inline passaram.
-- [x] Gerador de entregáveis executou e artifact GitHub Actions foi publicado (ID 16951466129).
-- [x] Preview Vercel READY: deployment dpl_6wQjcDjFLYB8yDYgiHFLiMRb9kAM.
-- [x] Runtime sem grupo de erro na última hora consultada.
-- [ ] Smoke HTTP direto e revisão browser do Preview (não confirmados nesta sessão).
-- [ ] E2E visual/interativo de importação, duplicidade, conflito, reimportação, relatórios e navegação.
-- [ ] Teste físico de voz em iOS/Android.
-
-## Limites que devem permanecer visíveis
-- Dados sintéticos e sem consulta a bases privadas Serasa Experian.
-- Importação e base de clientes ficam no localStorage do navegador nesta release.
-- ERP PME Demo é simulação, sem conexão externa.
-- BCB/SGS retornou 503 bcb_unavailable na última validação de produção conhecida.
-- E2E interativo e homologação de voz iOS/Android não foram executados.
-- Scorecard 92/100 é autoavaliação indicativa, não nota oficial.
-
-## Aprovação e produção
-- [x] Branch dedicada criada: feat/reporting-settings-data-hub-20261215.
-- [x] PR #11 pronto para revisão para revisão.
-- [x] Preview READY e validação automatizada/artefato concluídos.
-- [ ] Revisão funcional humana do Preview e E2E.
+## GitHub, Vercel e promoção
+- [x] Branch específica: feat/portfolio-20plus-clients-benchmark-20261215.
+- [ ] PR para main criado e atualizado para HEAD final.
+- [ ] Preview Vercel READY para HEAD final.
+- [ ] CI/Artifact validado para HEAD final.
+- [ ] Revisão funcional humana do Preview.
 - [ ] Aprovação explícita do Product Owner.
-- [ ] Somente depois da aprovação: merge e promoção para produção.
+- [ ] Só então merge e promoção para produção.
+
+## Materiais
+- [x] Documento de Produto e Visão de Escala.
+- [x] Registro de Uso de IA.
+- [x] Benchmark de mercado e matriz de capacidades.
+- [x] Pitch em oito slides e roteiro de demo.
+- [x] Q&A e avaliação indicativa.
+- [x] One-page executivo e pacote com documentação, dados e fonte.
+
+
+## Evidências finais da versão (16/12/2026)
+- [x] 24 PMEs sintéticas com perfis e recebíveis; totais reconciliados.
+- [x] Frontend e APIs alinhados ao dataset canônico.
+- [x] Benchmark competitivo e entregáveis atualizados.
+- [x] CI na HEAD 8b296a1: 71/71 testes, py_compile e Node checks aprovados.
+- [x] Artifact do GitHub Actions criado (ID 16955155927) e ZIP baixado/testado sem erro.
+- [ ] Preview da HEAD final: bloqueado por quota Vercel (HTTP 402 api-deployments-free-per-day); último Preview READY é de commit anterior.
+- [ ] Smoke HTTP direto e E2E/browser na HEAD final.
+- [ ] Voz em dispositivos físicos iOS/Android.
+
+## Promoção
+- [x] PR #12 aberto para revisão e integra cumulativamente as alterações de PR #11.
+- [ ] Resolver disponibilidade de deployment Preview da HEAD final.
+- [ ] Revisão funcional humana e aprovação explícita do Product Owner.
+- [ ] Merge e promoção para produção somente após aprovação.

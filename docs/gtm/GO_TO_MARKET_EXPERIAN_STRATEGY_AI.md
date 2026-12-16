@@ -33,3 +33,9 @@ Activation; time-to-first-value; recommendation acceptance/edit/rejection; plano
 
 ## Comunicação responsável
 Não prometer recuperação, redução de inadimplência ou ROI sem piloto medido. Separar dados públicos, sintéticos, hipóteses e observações. Validar uso institucional com brandbook e áreas responsáveis antes de campanha externa.
+
+
+## Atualização de posicionamento — benchmark dezembro de 2026
+O benchmark em docs/benchmark/BENCHMARK_MERCADO_PME_2026-12.md identifica players em três categorias: bureaus/risco (Serasa Experian, SPC Brasil, Equifax BoaVista e Quod), ERP/gestão financeira (Conta Azul, Omie e Nibo) e cobrança/pagamento (Asaas). O agente de IA do Serasa Recupera anunciado em 03/12/2026 recomenda cobrança amigável ou negativação a partir de Score e dados de dívida; portanto, o X não deve se posicionar apenas como “IA que recomenda cobrança”.
+
+Hipótese de posicionamento: X atua como camada de decisão operacional para PME, conectando caixa, recebíveis, contexto setorial/persona, contestação, risco interno, cenários e planos supervisionados. A proposta é complementar sistemas de registro, bureau e motor de cobrança. Diferenciação e disposição a pagar ainda dependem de discovery, benchmark prático e piloto; não há evidência de superioridade ou ROI comercial.

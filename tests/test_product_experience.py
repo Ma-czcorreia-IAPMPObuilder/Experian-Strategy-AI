@@ -9,8 +9,8 @@ class ProductExperienceTests(unittest.TestCase):
         self.assertIn('data-page="metrics"', HTML)
         self.assertIn("function renderProductMetrics()", HTML)
         self.assertIn("North Star", HTML)
-        self.assertIn("ROI demonstrativo", HTML)
-        self.assertIn("corte de análise e resultados inteiramente sintéticos", HTML)
+        self.assertIn("Economia e ROI", HTML)
+        self.assertIn("métricas de adoção e resultado comercial ainda não instrumentadas", HTML)
 
     def test_insights_tab_has_three_human_review_recommendations(self):
         self.assertIn('data-tab="insights"', HTML)
@@ -20,6 +20,14 @@ class ProductExperienceTests(unittest.TestCase):
         self.assertIn("data-insight-approve", HTML)
         self.assertIn("data-insight-reject", HTML)
         self.assertIn("data-insight-reproposal", HTML)
+
+    def test_insights_and_product_metrics_reuse_canonical_portfolio(self):
+        self.assertIn("const snap=financeSnapshot()", HTML)
+        self.assertIn("function buildInitialInsights()", HTML)
+        self.assertIn("portfolio.length", HTML)
+        self.assertIn("North Star · Plano aprovado e resultado conciliado", HTML)
+        self.assertIn("ROI", HTML)
+        self.assertIn("Não há telemetria real", HTML)
 
     def test_vector_brand_assets_are_referenced(self):
         self.assertIn("/assets/branding/Serasa_Experian_Logo_Horizontal.svg", HTML)

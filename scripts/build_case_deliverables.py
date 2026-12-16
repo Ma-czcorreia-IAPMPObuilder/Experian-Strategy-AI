@@ -65,22 +65,22 @@ def make_onepage(out,assets):
     add_text(s,"Da carteira à decisão, com X. Prioriza recebíveis, simula cenários e prepara ações; a pessoa responsável revisa, ajusta ou rejeita.",.58,1.91,7.4,.55,14,MUTED)
     if assets.get("avatar2d"): s.shapes.add_picture(str(assets["avatar2d"]),Inches(8.75),Inches(1.04),height=Inches(1.48))
     if assets.get("avatar3d"): s.shapes.add_picture(str(assets["avatar3d"]),Inches(10.88),Inches(1.04),height=Inches(1.48))
-    for i,(v,label) in enumerate([("4","FERRAMENTAS LOCAIS"),("8","PAINÉIS NO COCKPIT"),("5","ESTADOS DO AGENTE X"),("0","AÇÕES EXTERNAS")]):
+    for i,(v,label) in enumerate([("24","PMEs SINTÉTICAS"),("18","TÍTULOS VENCIDOS"),("6","TÍTULOS A VENCER"),("0","AÇÕES EXTERNAS")]):
         x=.55+i*3.12
         sh=s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,Inches(x),Inches(2.68),Inches(2.85),Inches(.55))
         sh.fill.solid(); sh.fill.fore_color.rgb=rgb(CARD2); sh.line.color.rgb=rgb("5E4381")
         add_text(s,v,x+.12,2.77,.4,.28,20,CYAN if i%2==0 else MAGENTA,True,PP_ALIGN.CENTER)
         add_text(s,label,x+.58,2.84,2.15,.18,8,WHITE,True)
-    card(s,.55,3.45,3.93,1.18,"A dor","Cobrança manual, pouca priorização e baixa visibilidade do impacto dos atrasos no caixa.",MAGENTA,10)
-    card(s,4.7,3.45,3.93,1.18,"A solução","X interpreta, usa ferramentas permitidas, calcula cenários e prepara um plano operacional editável.",CYAN,10)
+    card(s,.55,3.45,3.93,1.18,"A dor","Atrasos têm causas distintas: aceite, glosa, sazonalidade, repasse, contestação e vencimento futuro.",MAGENTA,10)
+    card(s,4.7,3.45,3.93,1.18,"A solução","Uma base sintética única conecta contexto, caixa, recebíveis, risco, estratégia e plano.",CYAN,10)
     card(s,8.85,3.45,3.93,1.18,"O controle","HITL obrigatório. Sem envio de mensagem, pagamento, contratação ou alteração externa.",GREEN,10)
     add_text(s,"JORNADA DO USUÁRIO COM X — DO PEDIDO À DECISÃO",.55,4.88,12,.22,10,MAGENTA,True)
     steps=[("01 · OUVINDO","Captura intenção por texto ou voz.",CYAN),("02 · ANALISANDO","Consulta carteira sintética e contexto.",PURPLE),("03 · ORQUESTRANDO","Executa ferramentas no backend.",MAGENTA),("04 · RECOMENDANDO","Explica cenário e prepara plano.",CYAN),("05 · SEGURO / HITL","Aguarda revisão; sem ação externa.",GREEN)]
     for i,(t,b,c) in enumerate(steps):
         x=.55+i*2.55; card(s,x,5.25,2.34,1.12,t,b,c,8.7)
         if i<4: add_text(s,"›",x+2.36,5.67,.16,.25,18,MAGENTA,True,PP_ALIGN.CENTER)
-    add_text(s,"Produção anterior publicada: experian-strategy-ai.vercel.app | Esta branch de Relatórios/Configurações segue em Preview e revisão.",.56,6.62,12,.2,8,WHITE,True)
-    add_text(s,"Dados sintéticos · sem consulta a bases privadas · ERP Demo e importação são locais · scorecard 92/100 é autoavaliação indicativa, não nota oficial.",.56,6.91,12,.16,7,MUTED)
+    add_text(s,"Produção anterior: experian-strategy-ai.vercel.app | Branch de 24 PMEs e benchmark em Preview/revisão.",.56,6.62,12,.2,8,WHITE,True)
+    add_text(s,"R$ 291,9 mil vencidos · R$ 60,5 mil a vencer · dados sintéticos · sem bases privadas · 92/100 é autoavaliação, não nota oficial.",.56,6.91,12,.16,7,MUTED)
     p.save(out)
 
 def extract_slides(md):
@@ -116,44 +116,88 @@ def make_pitch(out,assets):
         footer(s,n)
     p.save(out)
 
+def copy_filtered(source, destination):
+    """Copy source material while excluding local environments and secrets."""
+    ignored = shutil.ignore_patterns(".git", ".venv", "__pycache__", "*.pyc", ".env", ".env.*.local", "node_modules", "dist")
+    if source.is_dir():
+        shutil.copytree(source, destination, dirs_exist_ok=True, ignore=ignored)
+    elif source.is_file():
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, destination)
+
+
 def main():
     DIST.mkdir(exist_ok=True)
     package=DIST/"Experian_Strategy_AI_Entregaveis"
     if package.exists(): shutil.rmtree(package)
-    (package/"apresentacao").mkdir(parents=True)
-    (package/"documentacao").mkdir()
-    (package/"referencias_visuais").mkdir()
+    for folder in ["apresentacao","documentacao","referencias_visuais","fonte","dados"]:
+        (package/folder).mkdir(parents=True)
     assets={"logo":to_png("assets/serasa-symbol.webp") or to_png("assets/serasa-symbol.png"),
             "avatar2d":to_png("assets/avatar_x/Avatar_X_2D_Principal.png"),
             "avatar3d":to_png("assets/avatar_x/Avatar_X_3D_Principal.png"),
             "journey":to_png("assets/Jornada_Avatar_X_5_Estados.png")}
     one=package/"apresentacao/One_Page_Executivo_Experian_Strategy_AI.pptx"
     pitch=package/"apresentacao/Pitch_Experian_Strategy_AI_8_Slides.pptx"
-    make_onepage(one,assets); make_pitch(pitch,assets)
-    for rel in ["README.md","CHANGELOG.md","STATUS_E_VALIDACAO.md","docs/case","docs/product"]:
+    make_onepage(one,assets)
+    make_pitch(pitch,assets)
+
+    # Human-readable product/case documentation and market benchmark.
+    for rel in ["README.md","CHANGELOG.md","STATUS_E_VALIDACAO.md","docs/case","docs/product","docs/benchmark","docs/gtm","docs/support"]:
         src=ROOT/rel
         if src.exists():
             dst=package/"documentacao"/Path(rel).name
-            if src.is_dir(): shutil.copytree(src,dst,dirs_exist_ok=True)
-            else: shutil.copy2(src,dst)
-    for rel,name in [("assets/avatar_x/Avatar_X_2D_Principal.png","Avatar_X_2D_Principal.png"),("assets/avatar_x/Avatar_X_3D_Principal.png","Avatar_X_3D_Principal.png"),("assets/Jornada_Avatar_X_5_Estados.png","Jornada_Avatar_X_5_Estados.png")]:
+            copy_filtered(src,dst)
+
+    # Source code needed to run and inspect the demonstrator.
+    for rel in ["index.html","server.py","vercel.json","requirements.txt","api","assets","data","tests","scripts"," .github/workflows/case-deliverables.yml"]:
+        clean=rel.strip()
+        src=ROOT/clean
+        if src.exists():
+            dst=package/"fonte"/Path(clean).name
+            copy_filtered(src,dst)
+
+    # Keep the canonical dataset visible as a separately inspectable data deliverable.
+    dataset=ROOT/"data/demo_portfolio.json"
+    if dataset.exists():
+        shutil.copy2(dataset,package/"dados/demo_portfolio.json")
+
+    for rel,name in [("assets/avatar_x/Avatar_X_2D_Principal.png","Avatar_X_2D_Principal.png"),
+                     ("assets/avatar_x/Avatar_X_3D_Principal.png","Avatar_X_3D_Principal.png"),
+                     ("assets/Jornada_Avatar_X_5_Estados.png","Jornada_Avatar_X_5_Estados.png")]:
         src=ROOT/rel
         if src.exists(): shutil.copy2(src,package/"referencias_visuais"/name)
-    (package/"README_DO_PACOTE.md").write_text("# Pacote de Entregáveis — Experian Strategy AI\n\nInclui one-page executivo, pitch de oito slides, documentos do case/produto e referências visuais.\n\nAplicação publicada anteriormente: https://experian-strategy-ai.vercel.app/\n\nDados sintéticos. Importação CSV e ERP PME Demo são locais/simulados. Esta branch exige CI, Preview e E2E antes de qualquer promoção. Autoavaliação 92/100 não é nota oficial nem garantia.\n",encoding="utf-8")
+
+    (package/"README_DO_PACOTE.md").write_text(
+        "# Pacote de Entregáveis — Experian Strategy AI\n\n"
+        "Conteúdo: apresentações editáveis e PDFs; documentos do case, produto, benchmark, escala e governança; código-fonte seguro; testes; workflow de CI; dataset canônico de 24 PMEs sintéticas; avatares e referências visuais.\n\n"
+        "## Execução local\n"
+        "Consulte fonte/README.md. O aplicativo é Python serverless + frontend web. Não copie .env real ou segredos para este pacote. Configure variáveis privadas no ambiente local/Vercel.\n\n"
+        "## Dataset demonstrativo\n"
+        "dados/demo_portfolio.json contém 24 PMEs fictícias, sem documentos ou contatos. 18 recebíveis estão vencidos (R$ 291.900) e 6 a vencer (R$ 60.500). Caixa agregado é uma premissa sintética separada.\n\n"
+        "## Limites\n"
+        "Nenhum dado privado Serasa é consultado. CSV adicional é local e separado. ERP PME Demo é simulado. Não há envio de comunicação, pagamento, contratação ou alteração cadastral. Benchmark usa material público dos próprios fornecedores; não é teste comparativo prático. A autoavaliação 92/100 não é nota oficial nem garantia.\n\n"
+        "Produção anterior: https://experian-strategy-ai.vercel.app/ . A versão deste pacote deve ser validada em Preview e aprovada antes de promoção para produção.\n",
+        encoding="utf-8"
+    )
+
     try:
         subprocess.run(["libreoffice","--headless","--convert-to","pdf","--outdir",str(package/"apresentacao"),str(one),str(pitch)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     except Exception as exc:
         (package/"apresentacao/CONVERSAO_PDF_PENDENTE.txt").write_text(str(exc),encoding="utf-8")
+
     entries=[]
-    for f in sorted(package.rglob("*")):
-        if f.is_file() and f.name!="MANIFEST.json":
-            data=f.read_bytes(); entries.append({"path":str(f.relative_to(package)),"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()})
+    for file in sorted(package.rglob("*")):
+        if file.is_file() and file.name!="MANIFEST.json":
+            data=file.read_bytes()
+            entries.append({"path":str(file.relative_to(package)),"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()})
     (package/"MANIFEST.json").write_text(json.dumps({"files":entries},ensure_ascii=False,indent=2),encoding="utf-8")
+
     zip_path=DIST/"Experian_Strategy_AI_Pacote_Completo.zip"
     if zip_path.exists(): zip_path.unlink()
-    with zipfile.ZipFile(zip_path,"w",zipfile.ZIP_DEFLATED) as z:
-        for f in package.rglob("*"):
-            if f.is_file(): z.write(f,f.relative_to(DIST))
-    print(zip_path)
+    with zipfile.ZipFile(zip_path,"w",zipfile.ZIP_DEFLATED) as archive:
+        for file in package.rglob("*"):
+            if file.is_file(): archive.write(file,file.relative_to(DIST))
+    print(f"Package created: {zip_path} ({len(entries)} files)")
+
 
 if __name__=="__main__": main()

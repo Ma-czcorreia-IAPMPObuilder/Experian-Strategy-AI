@@ -1,0 +1,877 @@
+{
+  "metadata": {
+    "product": "Experian Strategy AI",
+    "agent": "X",
+    "version": "2026.12.15.1",
+    "as_of_date": "2026-12-15",
+    "classification": "100% sintético e fictício",
+    "description": "Carteira demonstrativa com 24 PMEs, personas, setores, comportamentos e perfis diversos. Não contém dados pessoais, documentos, contatos, score oficial ou informações de bases privadas.",
+    "usage": "Usar para demonstrar priorização, cenários financeiros, riscos operacionais, cobrança consultiva e planos com HITL."
+  },
+  "financial_context": {
+    "portfolio_company_label": "PME agregada demonstrativa (fictícia)",
+    "opening_cash_brl": 82000,
+    "short_term_payables_brl": 98000,
+    "operating_outflows_30d_brl": 145000,
+    "notes": "Premissas financeiras agregadas da PME fictícia de referência. Não pertencem individualmente aos 24 clientes da carteira."
+  },
+  "channels": {
+    "email": {
+      "label": "E-mail consultivo",
+      "unit_cost_brl": 0.04,
+      "base_fit": 0.55
+    },
+    "whatsapp": {
+      "label": "WhatsApp Business (opt-in obrigatório)",
+      "unit_cost_brl": 0.22,
+      "base_fit": 0.86
+    },
+    "sms": {
+      "label": "SMS (consentimento obrigatório)",
+      "unit_cost_brl": 0.18,
+      "base_fit": 0.58
+    },
+    "phone": {
+      "label": "Ligação por analista (contato autorizado)",
+      "unit_cost_brl": 5.8,
+      "base_fit": 0.72
+    }
+  },
+  "totals": {
+    "customers": 24,
+    "overdue": 18,
+    "current": 6,
+    "overdue_brl": 291900,
+    "current_brl": 60500,
+    "total_brl": 352400
+  },
+  "customers": [
+    {
+      "id": "R-001",
+      "client": "Alfa Distribuidora",
+      "sector": "Distribuição",
+      "company_size": "Pequena",
+      "persona": "Controller financeiro",
+      "region": "Sudeste",
+      "context": "Distribuidora B2B com vendas a prazo; concentra recebimentos no fim do mês e tem dois grandes compradores.",
+      "payment_behavior": "Atrasos recorrentes; costuma regularizar após alinhamento de calendário.",
+      "profile_summary": "Risco alto · recorrência e concentração",
+      "synthetic_payment_score": 38,
+      "synthetic_rating": "D",
+      "risk_profile": "Elevado",
+      "risk_factors": [
+        "Exposição elevada"
+      ],
+      "preferred_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "email",
+        "phone"
+      ],
+      "consent": {
+        "whatsapp": true,
+        "email": true,
+        "phone": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-001",
+        "amount_brl": 24500,
+        "days_overdue": 28,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-11-17"
+      }
+    },
+    {
+      "id": "R-002",
+      "client": "Beta Comércio",
+      "sector": "Varejo",
+      "company_size": "Microempresa",
+      "persona": "Proprietário-operador",
+      "region": "Sudeste",
+      "context": "Loja de materiais de escritório com giro diário; atraso pontual após troca do responsável financeiro.",
+      "payment_behavior": "Histórico geralmente pontual; responde a lembretes digitais claros.",
+      "profile_summary": "Atraso pontual · bom histórico",
+      "synthetic_payment_score": 82,
+      "synthetic_rating": "A",
+      "risk_profile": "Favorável",
+      "risk_factors": [],
+      "preferred_channel": "email",
+      "allowed_channels": [
+        "email",
+        "whatsapp"
+      ],
+      "consent": {
+        "email": true,
+        "whatsapp": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-002",
+        "amount_brl": 12300,
+        "days_overdue": 18,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-11-27"
+      }
+    },
+    {
+      "id": "R-003",
+      "client": "Gama Materiais",
+      "sector": "Materiais de construção",
+      "company_size": "Pequena",
+      "persona": "Gerente administrativo",
+      "region": "Sul",
+      "context": "Venda vinculada a pedido e comprovante de entrega; há divergência comercial aberta que precisa ser conciliada.",
+      "payment_behavior": "Pagamento sazonal; contestação documental em análise.",
+      "profile_summary": "Contestação · resolver antes de cobrar",
+      "synthetic_payment_score": 61,
+      "synthetic_rating": "C",
+      "risk_profile": "Moderado",
+      "risk_factors": [
+        "Contestação aberta"
+      ],
+      "preferred_channel": "email",
+      "allowed_channels": [
+        "email",
+        "phone"
+      ],
+      "consent": {
+        "email": true,
+        "phone": true
+      },
+      "dispute": true,
+      "receivable": {
+        "invoice_ref": "FAT-003",
+        "amount_brl": 8700,
+        "days_overdue": 21,
+        "days_to_due": 0,
+        "status": "Em contestação",
+        "due_date": "2026-11-24"
+      }
+    },
+    {
+      "id": "R-004",
+      "client": "Delta Serviços",
+      "sector": "Serviços profissionais",
+      "company_size": "Microempresa",
+      "persona": "Sócia-administradora",
+      "region": "Sudeste",
+      "context": "Prestadora recorrente com contratos mensais; pagamentos dependem de aprovação do cliente corporativo.",
+      "payment_behavior": "Boa resposta a contato consultivo; atraso moderado em ciclos de aprovação.",
+      "profile_summary": "Relacionamento recorrente",
+      "synthetic_payment_score": 73,
+      "synthetic_rating": "B",
+      "risk_profile": "Moderado",
+      "risk_factors": [],
+      "preferred_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "email",
+        "sms"
+      ],
+      "consent": {
+        "whatsapp": true,
+        "email": true,
+        "sms": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-004",
+        "amount_brl": 7200,
+        "days_overdue": 15,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-11-30"
+      }
+    },
+    {
+      "id": "R-005",
+      "client": "Épsilon Atacado",
+      "sector": "Atacado",
+      "company_size": "Pequena",
+      "persona": "Diretor comercial",
+      "region": "Centro-Oeste",
+      "context": "Atacadista com histórico pontual; atraso recente associado a janela de liquidação bancária.",
+      "payment_behavior": "Pontualidade alta; atraso isolado e recente.",
+      "profile_summary": "Bom histórico · preservar relacionamento",
+      "synthetic_payment_score": 89,
+      "synthetic_rating": "A",
+      "risk_profile": "Favorável",
+      "risk_factors": [],
+      "preferred_channel": "email",
+      "allowed_channels": [
+        "email",
+        "sms"
+      ],
+      "consent": {
+        "email": true,
+        "sms": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-005",
+        "amount_brl": 11600,
+        "days_overdue": 12,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-12-03"
+      }
+    },
+    {
+      "id": "R-006",
+      "client": "Zeta Tecnologia",
+      "sector": "Tecnologia B2B",
+      "company_size": "Média",
+      "persona": "CFO",
+      "region": "Sudeste",
+      "context": "Software B2B com contratos anuais; cliente final postergou aceite de entregáveis e pressionou capital de giro.",
+      "payment_behavior": "Atrasos longos e pagamentos parciais; exige acompanhamento executivo.",
+      "profile_summary": "Exposição elevada · escalada executiva",
+      "synthetic_payment_score": 32,
+      "synthetic_rating": "E",
+      "risk_profile": "Elevado",
+      "risk_factors": [
+        "Atraso prolongado",
+        "Exposição elevada"
+      ],
+      "preferred_channel": "phone",
+      "allowed_channels": [
+        "phone",
+        "email"
+      ],
+      "consent": {
+        "phone": true,
+        "email": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-006",
+        "amount_brl": 32000,
+        "days_overdue": 42,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-11-03"
+      }
+    },
+    {
+      "id": "R-007",
+      "client": "Horizonte Clínica",
+      "sector": "Saúde",
+      "company_size": "Pequena",
+      "persona": "Gestora financeira",
+      "region": "Nordeste",
+      "context": "Clínica com receitas recorrentes de convênios; parte do atraso decorre do ciclo de glosa e repasse.",
+      "payment_behavior": "Paga após conciliação de lotes; atraso curto e previsível.",
+      "profile_summary": "Atraso curto · conciliação de convênio",
+      "synthetic_payment_score": 78,
+      "synthetic_rating": "B",
+      "risk_profile": "Moderado",
+      "risk_factors": [],
+      "preferred_channel": "email",
+      "allowed_channels": [
+        "email",
+        "phone"
+      ],
+      "consent": {
+        "email": true,
+        "phone": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-007",
+        "amount_brl": 5400,
+        "days_overdue": 5,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-12-10"
+      }
+    },
+    {
+      "id": "R-008",
+      "client": "Solar Verde Energia",
+      "sector": "Energia renovável",
+      "company_size": "Pequena",
+      "persona": "Controller",
+      "region": "Nordeste",
+      "context": "Integradora solar com recebíveis por marcos de projeto; título vence na próxima semana.",
+      "payment_behavior": "Histórico de pagamento consistente; recebimento futuro depende de aceite do marco.",
+      "profile_summary": "A vencer · acompanhamento preventivo",
+      "synthetic_payment_score": 91,
+      "synthetic_rating": "A",
+      "risk_profile": "Favorável",
+      "risk_factors": [
+        "Título a vencer"
+      ],
+      "preferred_channel": "email",
+      "allowed_channels": [
+        "email",
+        "phone"
+      ],
+      "consent": {
+        "email": true,
+        "phone": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-008",
+        "amount_brl": 17800,
+        "days_overdue": 0,
+        "days_to_due": 6,
+        "status": "A vencer",
+        "due_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "R-009",
+      "client": "Café Aurora",
+      "sector": "Alimentação",
+      "company_size": "MEI",
+      "persona": "Proprietária",
+      "region": "Sudeste",
+      "context": "Torrefação artesanal com baixo tíquete médio e vendas recorrentes a cafeterias locais.",
+      "payment_behavior": "Paga no prazo em ciclos curtos; sem necessidade de escalada.",
+      "profile_summary": "A vencer · baixo valor",
+      "synthetic_payment_score": 87,
+      "synthetic_rating": "A",
+      "risk_profile": "Favorável",
+      "risk_factors": [
+        "Título a vencer"
+      ],
+      "preferred_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "email"
+      ],
+      "consent": {
+        "whatsapp": true,
+        "email": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-009",
+        "amount_brl": 2600,
+        "days_overdue": 0,
+        "days_to_due": 4,
+        "status": "A vencer",
+        "due_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "R-010",
+      "client": "Oficina Rota 8",
+      "sector": "Automotivo",
+      "company_size": "Microempresa",
+      "persona": "Dono e gerente de oficina",
+      "region": "Sul",
+      "context": "Oficina depende de seguradoras e frotistas; atraso prolongado em uma ordem de serviço.",
+      "payment_behavior": "Pagamentos variáveis; precisa validar aceite da ordem e data do repasse.",
+      "profile_summary": "Atraso alto · cadeia de aceite",
+      "synthetic_payment_score": 47,
+      "synthetic_rating": "C",
+      "risk_profile": "Atenção",
+      "risk_factors": [
+        "Atraso prolongado"
+      ],
+      "preferred_channel": "phone",
+      "allowed_channels": [
+        "phone",
+        "email"
+      ],
+      "consent": {
+        "phone": true,
+        "email": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-010",
+        "amount_brl": 9800,
+        "days_overdue": 35,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-11-10"
+      }
+    },
+    {
+      "id": "R-011",
+      "client": "Escola Vértice",
+      "sector": "Educação",
+      "company_size": "Pequena",
+      "persona": "Diretora administrativa",
+      "region": "Sudeste",
+      "context": "Escola com mensalidades e sazonalidade de matrícula; cobrança a vencer no próximo ciclo.",
+      "payment_behavior": "Comportamento recorrente; maior previsibilidade após calendário escolar.",
+      "profile_summary": "A vencer · recorrência mensal",
+      "synthetic_payment_score": 84,
+      "synthetic_rating": "B",
+      "risk_profile": "Favorável",
+      "risk_factors": [
+        "Título a vencer"
+      ],
+      "preferred_channel": "email",
+      "allowed_channels": [
+        "email",
+        "whatsapp"
+      ],
+      "consent": {
+        "email": true,
+        "whatsapp": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-011",
+        "amount_brl": 12500,
+        "days_overdue": 0,
+        "days_to_due": 9,
+        "status": "A vencer",
+        "due_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "R-012",
+      "client": "Agro Campo Sul",
+      "sector": "Agronegócio",
+      "company_size": "Média",
+      "persona": "Proprietário e financeiro",
+      "region": "Centro-Oeste",
+      "context": "Fornecedor de insumos com ciclo de caixa ligado à safra e concentração em poucos compradores.",
+      "payment_behavior": "Atrasos sazonais longos e pagamentos concentrados após colheita.",
+      "profile_summary": "Risco muito alto · sazonalidade e concentração",
+      "synthetic_payment_score": 28,
+      "synthetic_rating": "E",
+      "risk_profile": "Elevado",
+      "risk_factors": [
+        "Atraso prolongado",
+        "Exposição elevada"
+      ],
+      "preferred_channel": "phone",
+      "allowed_channels": [
+        "phone",
+        "email"
+      ],
+      "consent": {
+        "phone": true,
+        "email": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-012",
+        "amount_brl": 41500,
+        "days_overdue": 53,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-10-23"
+      }
+    },
+    {
+      "id": "R-013",
+      "client": "Moda Estação",
+      "sector": "Moda e vestuário",
+      "company_size": "Microempresa",
+      "persona": "Empreendedora",
+      "region": "Sudeste",
+      "context": "Loja de moda com vendas sazonais e múltiplos canais; atraso recente após troca de coleção.",
+      "payment_behavior": "Oscilação sazonal; responde bem a comunicação cordial e objetiva.",
+      "profile_summary": "Atraso leve · sazonalidade",
+      "synthetic_payment_score": 76,
+      "synthetic_rating": "B",
+      "risk_profile": "Moderado",
+      "risk_factors": [],
+      "preferred_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "email"
+      ],
+      "consent": {
+        "whatsapp": true,
+        "email": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-013",
+        "amount_brl": 6300,
+        "days_overdue": 9,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-12-06"
+      }
+    },
+    {
+      "id": "R-014",
+      "client": "Logística Pontal",
+      "sector": "Logística",
+      "company_size": "Média",
+      "persona": "Gerente financeiro",
+      "region": "Sul",
+      "context": "Operador logístico B2B com prazo longo de faturamento e concentração em dois embarcadores.",
+      "payment_behavior": "Atrasos de 20 a 35 dias; exige confirmação de medição e canhoto.",
+      "profile_summary": "Exposição alta · dependência de embarcador",
+      "synthetic_payment_score": 44,
+      "synthetic_rating": "C",
+      "risk_profile": "Atenção",
+      "risk_factors": [
+        "Exposição elevada"
+      ],
+      "preferred_channel": "phone",
+      "allowed_channels": [
+        "phone",
+        "email"
+      ],
+      "consent": {
+        "phone": true,
+        "email": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-014",
+        "amount_brl": 22100,
+        "days_overdue": 27,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-11-18"
+      }
+    },
+    {
+      "id": "R-015",
+      "client": "Mercado Bom Dia",
+      "sector": "Alimentos e mercearia",
+      "company_size": "Pequena",
+      "persona": "Gerente da loja",
+      "region": "Nordeste",
+      "context": "Mercado de bairro com giro diário; pequeno atraso administrativo em compra recorrente.",
+      "payment_behavior": "Alta frequência e baixo atraso; melhor abordagem é lembrete curto.",
+      "profile_summary": "Atraso inicial · baixo valor",
+      "synthetic_payment_score": 86,
+      "synthetic_rating": "A",
+      "risk_profile": "Favorável",
+      "risk_factors": [],
+      "preferred_channel": "email",
+      "allowed_channels": [
+        "email",
+        "whatsapp"
+      ],
+      "consent": {
+        "email": true,
+        "whatsapp": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-015",
+        "amount_brl": 4900,
+        "days_overdue": 2,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-12-13"
+      }
+    },
+    {
+      "id": "R-016",
+      "client": "Consultoria Farol",
+      "sector": "Consultoria",
+      "company_size": "Pequena",
+      "persona": "Sócio-diretor",
+      "region": "Sudeste",
+      "context": "Consultoria com faturamento por entrega e recebimento previsto para amanhã após aceite de horas.",
+      "payment_behavior": "Histórico de pontualidade e baixa incidência de contestação.",
+      "profile_summary": "A vencer · bom histórico",
+      "synthetic_payment_score": 93,
+      "synthetic_rating": "A",
+      "risk_profile": "Favorável",
+      "risk_factors": [
+        "Título a vencer"
+      ],
+      "preferred_channel": "email",
+      "allowed_channels": [
+        "email"
+      ],
+      "consent": {
+        "email": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-016",
+        "amount_brl": 15200,
+        "days_overdue": 0,
+        "days_to_due": 1,
+        "status": "A vencer",
+        "due_date": "2026-12-16"
+      }
+    },
+    {
+      "id": "R-017",
+      "client": "Metalúrgica Vale",
+      "sector": "Indústria metalmecânica",
+      "company_size": "Média",
+      "persona": "Controller industrial",
+      "region": "Sul",
+      "context": "Fornecedor industrial com aceite técnico pendente; valor elevado e disputa sobre especificação do lote.",
+      "payment_behavior": "Atrasos severos; contestação técnica e dependência de aceite.",
+      "profile_summary": "Contestação crítica · não pressionar antes de conciliar",
+      "synthetic_payment_score": 23,
+      "synthetic_rating": "E",
+      "risk_profile": "Elevado",
+      "risk_factors": [
+        "Atraso prolongado",
+        "Exposição elevada",
+        "Contestação aberta"
+      ],
+      "preferred_channel": "phone",
+      "allowed_channels": [
+        "phone",
+        "email"
+      ],
+      "consent": {
+        "phone": true,
+        "email": true
+      },
+      "dispute": true,
+      "receivable": {
+        "invoice_ref": "FAT-017",
+        "amount_brl": 38900,
+        "days_overdue": 64,
+        "days_to_due": 0,
+        "status": "Em contestação",
+        "due_date": "2026-10-12"
+      }
+    },
+    {
+      "id": "R-018",
+      "client": "Pet Vida",
+      "sector": "Pet shop e serviços",
+      "company_size": "Microempresa",
+      "persona": "Proprietária",
+      "region": "Sudeste",
+      "context": "Pet shop com receita recorrente de banho, tosa e assinaturas; um cliente corporativo atrasou.",
+      "payment_behavior": "Pagador recorrente; atraso moderado em tíquete pequeno.",
+      "profile_summary": "Baixa exposição · contato digital",
+      "synthetic_payment_score": 71,
+      "synthetic_rating": "B",
+      "risk_profile": "Moderado",
+      "risk_factors": [],
+      "preferred_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "email"
+      ],
+      "consent": {
+        "whatsapp": true,
+        "email": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-018",
+        "amount_brl": 1900,
+        "days_overdue": 14,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-12-01"
+      }
+    },
+    {
+      "id": "R-019",
+      "client": "Construtora Arco",
+      "sector": "Construção civil",
+      "company_size": "Pequena",
+      "persona": "Diretor administrativo",
+      "region": "Centro-Oeste",
+      "context": "Construtora com faturamento por medição e recebimentos atrelados à liberação de obra.",
+      "payment_behavior": "Atrasos longos em contratos por marcos; precisa revalidar medição e cronograma.",
+      "profile_summary": "Atraso crítico · ciclo de obra",
+      "synthetic_payment_score": 39,
+      "synthetic_rating": "D",
+      "risk_profile": "Elevado",
+      "risk_factors": [
+        "Atraso prolongado",
+        "Exposição elevada"
+      ],
+      "preferred_channel": "phone",
+      "allowed_channels": [
+        "phone",
+        "email"
+      ],
+      "consent": {
+        "phone": true,
+        "email": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-019",
+        "amount_brl": 28600,
+        "days_overdue": 31,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-11-14"
+      }
+    },
+    {
+      "id": "R-020",
+      "client": "Gráfica Prisma",
+      "sector": "Comunicação visual",
+      "company_size": "Microempresa",
+      "persona": "Gestora administrativa",
+      "region": "Sudeste",
+      "context": "Gráfica com pedidos recorrentes de empresas locais; fatura vence em doze dias.",
+      "payment_behavior": "Boa pontualidade e baixa exposição; lembrete preventivo suficiente.",
+      "profile_summary": "A vencer · prevenção",
+      "synthetic_payment_score": 90,
+      "synthetic_rating": "A",
+      "risk_profile": "Favorável",
+      "risk_factors": [
+        "Título a vencer"
+      ],
+      "preferred_channel": "email",
+      "allowed_channels": [
+        "email",
+        "sms"
+      ],
+      "consent": {
+        "email": true,
+        "sms": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-020",
+        "amount_brl": 7600,
+        "days_overdue": 0,
+        "days_to_due": 12,
+        "status": "A vencer",
+        "due_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "R-021",
+      "client": "E-commerce Nuvem",
+      "sector": "Comércio eletrônico",
+      "company_size": "Pequena",
+      "persona": "Head de operações",
+      "region": "Sudeste",
+      "context": "Varejo online com múltiplos marketplaces; conciliação de repasses e devoluções pode atrasar a liquidação.",
+      "payment_behavior": "Comportamento irregular; investigar repasses, devoluções e chargebacks.",
+      "profile_summary": "Atraso médio · conciliação de canais",
+      "synthetic_payment_score": 59,
+      "synthetic_rating": "C",
+      "risk_profile": "Atenção",
+      "risk_factors": [],
+      "preferred_channel": "email",
+      "allowed_channels": [
+        "email",
+        "phone"
+      ],
+      "consent": {
+        "email": true,
+        "phone": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-021",
+        "amount_brl": 13200,
+        "days_overdue": 17,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-11-28"
+      }
+    },
+    {
+      "id": "R-022",
+      "client": "Restaurante Ipê",
+      "sector": "Alimentação",
+      "company_size": "MEI",
+      "persona": "Sócio-operador",
+      "region": "Sudeste",
+      "context": "Restaurante com recebimentos diários e contratos de fornecimento locais; atraso curto.",
+      "payment_behavior": "Pagamentos normalmente frequentes e de baixo tíquete.",
+      "profile_summary": "Atraso leve · ciclo diário",
+      "synthetic_payment_score": 80,
+      "synthetic_rating": "B",
+      "risk_profile": "Favorável",
+      "risk_factors": [],
+      "preferred_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "email"
+      ],
+      "consent": {
+        "whatsapp": true,
+        "email": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-022",
+        "amount_brl": 3400,
+        "days_overdue": 6,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-12-09"
+      }
+    },
+    {
+      "id": "R-023",
+      "client": "Transportes Serra",
+      "sector": "Transporte rodoviário",
+      "company_size": "Pequena",
+      "persona": "Diretor financeiro",
+      "region": "Sul",
+      "context": "Transportadora com custo de combustível antecipado e prazo longo de recebimento de embarcadores.",
+      "payment_behavior": "Atrasos prolongados e pressão de capital de giro; precisa confirmar medição e frete.",
+      "profile_summary": "Risco alto · capital de giro",
+      "synthetic_payment_score": 35,
+      "synthetic_rating": "D",
+      "risk_profile": "Elevado",
+      "risk_factors": [
+        "Atraso prolongado"
+      ],
+      "preferred_channel": "phone",
+      "allowed_channels": [
+        "phone",
+        "email"
+      ],
+      "consent": {
+        "phone": true,
+        "email": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-023",
+        "amount_brl": 19600,
+        "days_overdue": 45,
+        "days_to_due": 0,
+        "status": "Vencido",
+        "due_date": "2026-10-31"
+      }
+    },
+    {
+      "id": "R-024",
+      "client": "Studio Lume",
+      "sector": "Design e comunicação",
+      "company_size": "Microempresa",
+      "persona": "Fundadora",
+      "region": "Sudeste",
+      "context": "Estúdio de design com contratos mensais; recebimento esperado em três dias após aprovação do cliente.",
+      "payment_behavior": "Histórico pontual e relacionamento estável.",
+      "profile_summary": "A vencer · baixo risco operacional",
+      "synthetic_payment_score": 95,
+      "synthetic_rating": "A",
+      "risk_profile": "Favorável",
+      "risk_factors": [
+        "Título a vencer"
+      ],
+      "preferred_channel": "email",
+      "allowed_channels": [
+        "email"
+      ],
+      "consent": {
+        "email": true
+      },
+      "dispute": false,
+      "receivable": {
+        "invoice_ref": "FAT-024",
+        "amount_brl": 4800,
+        "days_overdue": 0,
+        "days_to_due": 3,
+        "status": "A vencer",
+        "due_date": "2026-12-18"
+      }
+    }
+  ]
+}
