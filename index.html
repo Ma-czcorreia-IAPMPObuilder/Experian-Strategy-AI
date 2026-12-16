@@ -55,18 +55,47 @@
 <div class="aside-foot"><strong>✦ IA First</strong><small>Decide · Analisa · Propõe · Age com controle e segurança</small></div></aside>
 <main><div id="view"></div><div class="footer">Experian Strategy AI · Dados sintéticos · API BCB/SGS como contexto macroeconômico · Nenhuma ação externa sem aprovação humana</div></main></div><div id="toast" role="status"></div>
 <script>
-const portfolio=[{id:'R-001',client:'Alfa Distribuidora',amount:24500,days:28},{id:'R-002',client:'Beta Comércio',amount:12300,days:18},{id:'R-003',client:'Gama Materiais',amount:8700,days:21},{id:'R-004',client:'Delta Serviços',amount:7200,days:15},{id:'R-005',client:'Épsilon Atacado',amount:11600,days:12}];
+let portfolio=[];
+let portfolioContext=null;
+let portfolioMetadata=null;
+let portfolioReady=false;
+let portfolioLoadError='';
+function portfolioTimingLabel(r){
+ return r.days>0?r.days+' dias em atraso':(r.daysToDue>0?'Vence em '+r.daysToDue+' dias':'Vencimento hoje');
+}
+function normalizeCustomerRecord(customer){
+ const rec=customer.receivable||{};
+ return {...customer,amount:Number(rec.amount_brl)||0,days:Number(rec.days_overdue)||0,daysToDue:Number(rec.days_to_due)||0,invoiceRef:rec.invoice_ref||'',receivableStatus:rec.status||'Não informado'};
+}
+
 const money=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const avatar='/assets/avatar_x/Avatar_X_2D_Principal.png';let autoSpeak=(localStorage.getItem('experian_x_auto_speak')!=='false');let currentPage='home',chatTab='overview',history=[],lastResult=null,selic=null;
 const pages={home:['Tela Inicial','Resumo executivo da saúde financeira da empresa.'],finance:['Financeiro','Visão de caixa, compromissos e exposição financeira.'],receivables:['Cobrança e Recebíveis','Carteira sintética, priorização operacional e preparação de contatos.'],risk:['Análises de Riscos','Sinais operacionais explicáveis; não representa score ou decisão de crédito.'],plans:['Planos de Ações','Ações sugeridas e aprovação humana antes de qualquer execução.'],integrations:['Integrações','Conectores públicos e pontos de integração demonstrativos.'],reports:['Relatórios','Indicadores consolidados e exportação demonstrativa.'],settings:['Configurações','Preferências de demonstração, voz e segurança.'],metrics:['Métricas de Produto','North Star, funil de ativação, KRs, ROI e guardrails do produto.'],help:['Ajuda e Atendimento','Perguntas frequentes com X e continuidade com suporte humano.']};
-const PLAN_STORE='experian_strategy_ai_action_plans_v1';
-const seedPlans=[
-{id:'PL-001',caseName:'PME · Distribuição',title:'Recuperar recebíveis críticos',priority:'Alta',status:'Em revisão humana',owner:'Financeiro',createdAt:'2026-12-15T09:00:00-03:00',summary:'Concentrar esforço nos cinco títulos com maior exposição e atraso, preservando abordagem consultiva.',actions:[{id:'A1',title:'Priorizar Alfa e Gama',owner:'Analista de cobrança',due:'2026-12-17',amount:33200,channel:'Análise interna',status:'Pendente'},{id:'A2',title:'Preparar mensagens consultivas',owner:'Relacionamento',due:'2026-12-18',amount:0,channel:'E-mail (rascunho)',status:'Pendente'},{id:'A3',title:'Avaliar condição de negociação',owner:'Gestor financeiro',due:'2026-12-19',amount:3320,channel:'Revisão humana',status:'Pendente'}],history:[{at:'15/12/2026 09:00',event:'Plano criado por X',detail:'Sugestão inicial gerada sobre carteira sintética.'}]},
-{id:'PL-002',caseName:'PME · Varejo',title:'Reequilibrar caixa antes da folha',priority:'Crítica',status:'Aguardando decisão',owner:'Tesouraria',createdAt:'2026-12-15T09:10:00-03:00',summary:'Organizar recebimentos e compromissos dos próximos 10 dias. Caso demonstrativo independente.',actions:[{id:'B1',title:'Mapear recebíveis com liquidação em 5 dias',owner:'Tesouraria',due:'2026-12-16',amount:18500,channel:'Análise interna',status:'Pendente'},{id:'B2',title:'Renegociar prazo com fornecedor',owner:'Compras',due:'2026-12-17',amount:12000,channel:'Contato sujeito a aprovação',status:'Pendente'}],history:[{at:'15/12/2026 09:10',event:'Plano criado por X',detail:'Cenário sintético de capital de giro.'}]},
-{id:'PL-003',caseName:'PME · Serviços',title:'Reduzir concentração de atraso',priority:'Média',status:'Contraproposta necessária',owner:'Operações',createdAt:'2026-12-15T09:20:00-03:00',summary:'Distribuir acompanhamento por responsável e reavaliar acordos vencidos.',actions:[{id:'C1',title:'Validar títulos em disputa',owner:'Operações',due:'2026-12-18',amount:9400,channel:'Validação interna',status:'Pendente'},{id:'C2',title:'Criar agenda semanal de retorno',owner:'Financeiro',due:'2026-12-20',amount:0,channel:'Tarefa local',status:'Pendente'}],history:[{at:'15/12/2026 09:20',event:'Sugestão rejeitada pelo usuário',detail:'Exemplo de estado inicial para demonstrar fluxo de contraproposta.'}]}
-];
-let actionPlans=(()=>{try{const saved=JSON.parse(localStorage.getItem(PLAN_STORE)||'null');return Array.isArray(saved)&&saved.length?saved:seedPlans.map(x=>structuredClone(x))}catch(e){return seedPlans.map(x=>structuredClone(x))}})();
-let selectedPlanId=actionPlans[0]?.id||null;
+const PLAN_STORE='experian_strategy_ai_action_plans_v2';
+let actionPlans=[];
+let selectedPlanId=null;
+function buildSeedPlansFromPortfolio(){
+ const sorted=[...portfolio].sort((a,b)=>b.amount-a.amount);
+ const disputes=portfolio.filter(r=>r.dispute);
+ const overdue=portfolio.filter(r=>r.days>0).sort((a,b)=>(b.days*0.7+b.amount/1000)-(a.days*0.7+a.amount/1000));
+ const current=portfolio.filter(r=>r.days===0).sort((a,b)=>a.daysToDue-b.daysToDue);
+ const actionFor=(r,title,owner,channel)=>({id:'A-'+r.id,title,owner,due:'2026-12-18',amount:r.amount,channel,status:'Pendente',receivableId:r.id});
+ const history=(detail)=>[{at:'15/12/2026',event:'Plano inicial gerado a partir da base sintética v'+(portfolioMetadata?.version||'2026.12.15'),detail}];
+ return [
+  {id:'PL-001',caseName:'PME · Distribuição / Alto risco',title:'Priorizar exposição e atrasos prolongados',priority:'Crítica',status:'Em revisão humana',owner:'Financeiro / Cobrança',createdAt:'2026-12-15T09:00:00-03:00',summary:'Atuar primeiro em clientes com atraso prolongado, maior exposição ou risco operacional, sem pressionar casos em contestação.',actions:overdue.slice(0,4).map(r=>actionFor(r,'Revisar título '+r.id+' · '+r.client,'Analista de cobrança',r.dispute?'Conciliação interna':'Contato sujeito a aprovação')),history:history('Plano derivado dos maiores sinais de atraso e exposição da carteira.')},
+  {id:'PL-002',caseName:'PME · Contestação / Conciliação',title:'Resolver divergências antes de retomar cobrança',priority:'Alta',status:disputes.length?'Aguardando decisão':'Sem contestação aberta',owner:'Operações / Financeiro',createdAt:'2026-12-15T09:10:00-03:00',summary:'Validar pedido, nota, medição, entrega e aceite. A cobrança só é retomada após revisão humana da divergência.',actions:disputes.map(r=>actionFor(r,'Conciliar documentos do título '+r.id+' · '+r.client,'Operações','Validação documental')),history:history('A carteira contém '+disputes.length+' caso(s) com contestação explícita.')},
+  {id:'PL-003',caseName:'PME · Prevenção / Vencimentos',title:'Proteger recebimentos a vencer e relacionamento',priority:'Média',status:'Em revisão humana',owner:'Relacionamento / Financeiro',createdAt:'2026-12-15T09:20:00-03:00',summary:'Acompanhar os vencimentos próximos e confirmar calendário de recebimento sem antecipar cobrança nem desrespeitar preferências de canal.',actions:current.slice(0,4).map(r=>actionFor(r,'Confirmar calendário de vencimento · '+r.client,'Relacionamento','Lembrete preventivo com consentimento')),history:history('Plano baseado nos '+current.length+' títulos ainda não vencidos.')},
+  {id:'PL-004',caseName:'PME · Concentração / Capital de giro',title:'Reduzir dependência de grandes compradores',priority:'Alta',status:'Aguardando decisão',owner:'Diretoria / Tesouraria',createdAt:'2026-12-15T09:30:00-03:00',summary:'Avaliar a concentração por cliente e seu impacto no capital de giro. Rever compras e compromissos de acordo com entradas confirmadas.',actions:sorted.slice(0,4).map(r=>actionFor(r,'Avaliar exposição agregada · '+r.client,'Tesouraria','Análise interna')),history:history('Plano criado a partir dos maiores valores por cliente.')},
+ ];
+}
+function initializePlans(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(PLAN_STORE)||'null');
+  actionPlans=Array.isArray(saved)&&saved.length?saved:buildSeedPlansFromPortfolio();
+ }catch(e){actionPlans=buildSeedPlansFromPortfolio();}
+ selectedPlanId=actionPlans[0]?.id||null;
+ if(!localStorage.getItem(PLAN_STORE))persistPlans();
+}
 function persistPlans(){try{localStorage.setItem(PLAN_STORE,JSON.stringify(actionPlans))}catch(e){toast('Não foi possível salvar nesta sessão. Verifique o armazenamento do navegador.')}}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function activePlan(){return actionPlans.find(p=>p.id===selectedPlanId)||actionPlans[0]}
@@ -83,15 +112,36 @@ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.sty
 function setPage(p){currentPage=p;document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
 document.querySelectorAll('.nav').forEach(x=>x.addEventListener('click',()=>setPage(x.dataset.page)));
 function card(title,body){return `<section class="card"><h2><span class="accent">✧</span>${title}</h2>${body}</section>`}
-function kpis(){return `<div class="grid-kpi"><div class="card"><div class="kpi-label">TÍTULOS NA AMOSTRA</div><div class="kpi">05</div><div class="good small">Base sintética demonstrativa</div></div><div class="card"><div class="kpi-label">RECEBÍVEIS EM ATRASO</div><div class="kpi">${money(64300)}</div><div class="bad small">5 títulos sintéticos</div></div><div class="card"><div class="kpi-label">CENÁRIO INCREMENTAL · 15 DIAS</div><div class="kpi">${money(3215)}</div><div class="good small">Hipótese matemática de +5 p.p.; não é previsão</div></div></div>`}
-function tableRows(){return `<table><thead><tr><th>Cliente</th><th>Valor</th><th>Atraso</th><th>Prioridade</th></tr></thead><tbody>${portfolio.map(r=>`<tr><td>${r.client}</td><td>${money(r.amount)}</td><td>${r.days} dias</td><td><span class="pill ${r.days>20?'warn':''}">${r.days>20?'Alta':'Média'}</span></td></tr>`).join('')}</tbody></table>`}
-const INSIGHT_STORE='experian_strategy_ai_insights_v1';
-const initialInsights=[
-{id:'INS-01',title:'Priorizar recebíveis por valor, atraso e concentração',detail:'Ordenar títulos por exposição e atraso; revisar exceções e clientes estratégicos antes do contato.',impact:'R$ 3.215',metric:'Cenário ilustrativo: +5 p.p.',why:'Foco no potencial de caixa, sem assumir probabilidade individual de pagamento.',status:'Aguardando aprovação humana',note:'Validar cliente estratégico e títulos em disputa.'},
-{id:'INS-02',title:'Preparar comunicação consultiva por perfil de cliente',detail:'Criar rascunhos individualizados e revisar tom, canal, consentimento e histórico de relacionamento.',impact:'5 rascunhos',metric:'Preparação, não envio',why:'Reduzir retrabalho e preservar relacionamento; contato externo continua bloqueado.',status:'Aguardando aprovação humana',note:'Revisar tom e canal com responsável de relacionamento.'},
-{id:'INS-03',title:'Simular negociação e condição de desconto',detail:'Comparar cenários de prazo e desconto com cálculo determinístico; apresentar premissas e efeito no caixa.',impact:'Até 5%',metric:'Parâmetro de simulação',why:'Dar transparência ao trade-off sem sugerir desconto automático.',status:'Aguardando aprovação humana',note:'Limite de desconto depende da política comercial e da alçada.'}
-];
-let insightRecommendations=(()=>{try{const saved=JSON.parse(localStorage.getItem(INSIGHT_STORE)||'null');return Array.isArray(saved)&&saved.length?saved:initialInsights.map(x=>({...x}))}catch(e){return initialInsights.map(x=>({...x}))}})();
+function kpis(){
+ const snap=financeSnapshot();
+ const overdueCount=portfolio.filter(r=>r.days>0).length;
+ const incremental=snap.overdue*.05;
+ return `<div class="grid-kpi"><div class="card"><div class="kpi-label">CLIENTES NA AMOSTRA</div><div class="kpi">${portfolio.length}</div><div class="good small">PMEs sintéticas · base ${esc(portfolioMetadata?.version||'demo')}</div></div><div class="card"><div class="kpi-label">RECEBÍVEIS VENCIDOS</div><div class="kpi">${money(snap.overdue)}</div><div class="bad small">${overdueCount} títulos vencidos</div></div><div class="card"><div class="kpi-label">CENÁRIO INCREMENTAL · 15 DIAS</div><div class="kpi">${money(incremental)}</div><div class="good small">Hipótese matemática de +5 p.p.; não é previsão</div></div></div>`
+}
+function tableRows(rows=portfolio){
+ return `<div class="report-table-wrap"><table><thead><tr><th>Cliente</th><th>Setor / porte</th><th>Persona</th><th>Recebível</th><th>Status</th><th>Perfil sintético</th></tr></thead><tbody>${rows.map(r=>{const priority=r.dispute?'Revisar contestação':r.days>=30||r.amount>=30000?'Alta':r.days>0?'Média':'Preventiva';return `<tr><td><b>${esc(r.client)}</b><div class="small">${esc(r.id)} · ${esc(r.region||'')}</div></td><td>${esc(r.sector||'')}<div class="small">${esc(r.company_size||'')}</div></td><td>${esc(r.persona||'')}</td><td>${money(r.amount)}<div class="small">${portfolioTimingLabel(r)}</div></td><td><span class="pill ${priority==='Alta'||priority==='Revisar contestação'?'warn':''}">${esc(r.receivableStatus||'')}</span></td><td>${esc(r.riskProfile||'')} · score sintético ${r.syntheticPaymentScore??'—'} / rating ${esc(r.syntheticRating||'—')}</td></tr>`}).join('')}</tbody></table></div>`
+}
+const INSIGHT_STORE='experian_strategy_ai_insights_v2';
+function buildInitialInsights(){
+ const overdue=portfolio.filter(r=>r.days>0).reduce((s,r)=>s+r.amount,0);
+ const disputes=portfolio.filter(r=>r.dispute).length;
+ const dueSoon=portfolio.filter(r=>r.days===0&&r.daysToDue<=7).length;
+ const incremental=overdue*.05;
+ return [
+  {id:'INS-01',title:'Priorizar recebíveis por atraso, exposição e setor',detail:'Ordenar a carteira por dias de atraso, valor, concentração e contexto operacional; revisar exceções antes do contato.',impact:money(incremental),metric:'Hipótese matemática de +5 p.p. sobre vencidos',why:'A priorização precisa considerar valor e contexto, não apenas um score único.',status:'Aguardando aprovação humana',note:'Validar os maiores casos com a área financeira.'},
+  {id:'INS-02',title:'Resolver contestações antes de intensificar cobrança',detail:'A carteira tem '+disputes+' caso(s) com contestação declarada. Conciliar pedido, nota, entrega, medição e aceite antes de qualquer retomada.',impact:String(disputes)+' casos',metric:'Conciliação documental',why:'Evita contato inadequado e preserva relacionamento e trilha de evidência.',status:'Aguardando aprovação humana',note:'Atribuir responsável de Operações para cada divergência.'},
+  {id:'INS-03',title:'Prevenir atrasos em vencimentos próximos',detail:'Acompanhar '+dueSoon+' recebível(is) com vencimento até sete dias e usar apenas canais com consentimento explícito no dataset.',impact:String(dueSoon)+' títulos',metric:'Prevenção / consentimento',why:'Ação preventiva reduz surpresa sem antecipar indevidamente a cobrança.',status:'Aguardando aprovação humana',note:'Confirmar calendário e canal de preferência.'},
+  {id:'INS-04',title:'Revisar concentração e ciclo de caixa por segmento',detail:'Cruzar valor em aberto, setor, porte, persona e contexto operacional para identificar dependência em grandes compradores e sazonalidade.',impact:money(overdue),metric:'Exposição vencida da amostra',why:'O contexto do segmento muda a abordagem: medição, glosa, repasse, safra e aceite não são equivalentes.',status:'Aguardando aprovação humana',note:'Comparar com dados operacionais autorizados no piloto.'}
+ ];
+}
+let insightRecommendations=[];
+function initializeInsights(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(INSIGHT_STORE)||'null');
+  insightRecommendations=Array.isArray(saved)&&saved.length?saved:buildInitialInsights();
+ }catch(e){insightRecommendations=buildInitialInsights();}
+ if(!localStorage.getItem(INSIGHT_STORE))persistInsights();
+}
 function persistInsights(){try{localStorage.setItem(INSIGHT_STORE,JSON.stringify(insightRecommendations))}catch(e){toast('Não foi possível persistir os insights no navegador.')}} 
 function renderInsights(){
  const cards=insightRecommendations.map((r,i)=>'<article class="card recommendation-card"><div class="recommendation-head"><span class="recommendation-number">0'+(i+1)+'</span><span class="plan-status review">'+esc(r.status)+'</span></div><h3>'+esc(r.title)+'</h3><p>'+esc(r.detail)+'</p><div class="recommendation-kpi"><strong>'+esc(r.impact)+'</strong><span>'+esc(r.metric)+'</span></div><p class="small"><b>Racional:</b> '+esc(r.why)+'</p><div class="plan-field"><label>Editar recomendação</label><input data-insight-title="'+esc(r.id)+'" value="'+esc(r.title)+'" maxlength="150"></div><div class="plan-field"><label>Ajuste / observação</label><textarea data-insight-note="'+esc(r.id)+'">'+esc(r.note||'')+'</textarea></div><div class="actions-row"><button class="btn secondary" data-insight-save="'+esc(r.id)+'">Salvar ajuste</button><button class="btn" data-insight-approve="'+esc(r.id)+'">Aprovar no plano</button><button class="btn secondary" data-insight-reject="'+esc(r.id)+'">Rejeitar</button><button class="btn secondary" data-insight-reproposal="'+esc(r.id)+'">Pedir contraproposta ao X</button></div></article>').join('');
@@ -211,7 +261,18 @@ function financePriceInstallment(principal,monthlyRate,months){
   if(monthlyRate===0)return principal/months;
   return principal*monthlyRate/(1-Math.pow(1+monthlyRate,-months));
 }
-function financeSnapshot(){return {overdue:portfolio.reduce((s,r)=>s+r.amount,0),currentReceivables:118100,totalReceivables:182400,openingCash:38000,shortTermPayables:50000,operatingOutflows:112000};}
+function financeSnapshot(){
+ const overdue=portfolio.filter(r=>r.days>0).reduce((s,r)=>s+r.amount,0);
+ const currentReceivables=portfolio.filter(r=>r.days===0).reduce((s,r)=>s+r.amount,0);
+ const totalReceivables=overdue+currentReceivables;
+ const ctx=portfolioContext||{};
+ return {
+  overdue,currentReceivables,totalReceivables,
+  openingCash:Number(ctx.opening_cash_brl)||0,
+  shortTermPayables:Number(ctx.short_term_payables_brl)||0,
+  operatingOutflows:Number(ctx.operating_outflows_30d_brl)||0
+ };
+}
 function renderFinanceAdvisory(){
   const {overdue,currentReceivables,totalReceivables,openingCash,shortTermPayables,operatingOutflows}=financeSnapshot();
   const overdueRatio=overdue/totalReceivables;
@@ -274,30 +335,32 @@ function explainCreditDenial(){
   out.innerHTML='<div class="notice"><b>'+item.title+'</b><p>'+item.why+'</p><b>Ações recomendadas</b><ol>'+item.actions.map(a=>'<li>'+a+'</li>').join('')+'</ol><p><b>Documentos para organizar:</b> '+item.evidence+'</p><p class="small">Isto é orientação geral. Não identifica a razão real da negativa nem garante aprovação. Solicite ao credor os critérios e dados utilizados; conteste divergências por canal oficial.</p></div>';
 }
 function riskSignal(r){
-  const total=portfolio.reduce((s,x)=>s+x.amount,0);
-  const delay=Math.min(40,r.days*1.4);
+  const overdueTotal=portfolio.filter(x=>x.days>0).reduce((s,x)=>s+x.amount,0);
+  const denominator=overdueTotal||portfolio.reduce((s,x)=>s+x.amount,0)||1;
+  const delay=Math.min(40,Math.max(0,r.days)*1.4);
   const exposure=Math.min(20,r.amount/2000);
-  const concentration=(r.amount/total)*30;
-  const score=Math.round(Math.min(100,delay+exposure+concentration));
-  return {score,delay,exposure,concentration,level:score>=55?'Alto':score>=35?'Moderado':'Baixo'};
+  const concentration=Math.min(30,(r.amount/denominator)*30);
+  const dispute=r.dispute?10:0;
+  const score=Math.round(Math.min(100,delay+exposure+concentration+dispute));
+  return {score,delay,exposure,concentration,dispute,level:score>=60?'Alto':score>=35?'Moderado':'Baixo'};
+}
+function riskPlaybook(r){
+ if(r.dispute)return {mitigation:['Validar pedido, nota fiscal, medição, entrega e aceite.','Designar responsável pela conciliação e registrar evidências.','Retomar qualquer abordagem de cobrança somente após decisão humana.'],positive:'A divergência é resolvida e o título recebe previsão de liquidação conciliada.',negative:'Sem conciliação, a cobrança pode prolongar a disputa e deteriorar o relacionamento.',priority:'Conciliação documental prioritária antes de contato de cobrança.'};
+ if(r.days===0)return {mitigation:['Confirmar a data contratual e o evento que libera o pagamento.','Enviar lembrete apenas no vencimento ou na janela permitida e em canal consentido.','Atualizar a projeção de caixa com a data confirmada.'],positive:'O vencimento é confirmado e o caixa mantém previsibilidade.',negative:'Mudança de aceite ou repasse posterga a entrada; reestimar o fluxo sem antecipar cobrança.',priority:'Acompanhamento preventivo; não cobrar título ainda não vencido.'};
+ if(r.days>=30||r.amount>=30000)return {mitigation:['Validar aceite, entrega e documentação que sustenta o recebível.','Revisar concentração por grupo comprador e exposição agregada.','Avaliar negociação dentro de alçada e revisar compromissos de caixa.'],positive:'A data de regularização é acordada e a projeção de caixa melhora.',negative:'A exposição permanece pressionando capital de giro e pode exigir replanejamento de compras.',priority:'Revisão de responsável financeiro e contato consultivo sujeito a aprovação.'};
+ if(/saúde|educação|agronegócio|construção/i.test(r.sector||''))return {mitigation:['Confirmar o ciclo de repasse, safra, glosa, medição ou liberação contratual aplicável.','Separar atraso administrativo de disputa de entrega ou documentação.','Registrar data de retorno e reestimar caixa após confirmação.'],positive:'O evento operacional é conciliado e a entrada volta a ter previsão.',negative:'O ciclo setorial segue incerto; atualizar caixa conservador e escalonar ao responsável.',priority:'Validar o evento de negócio antes de escolher régua ou canal.'};
+ return {mitigation:['Confirmar previsão de pagamento e canal com consentimento registrado.','Preparar mensagem individualizada e revisar tom e histórico.','Registrar promessa ou ausência de retorno para o próximo ciclo.'],positive:'O cliente confirma data e a equipe reduz esforço repetitivo.',negative:'Sem retorno, a data de recebimento perde confiabilidade; reestimar caixa e escalar apenas se necessário.',priority:'Acompanhamento consultivo pelo canal permitido.'};
 }
 function renderRiskAdvisory(){
-  const playbooks={
-    'R-001':{mitigation:['Confirmar entrega, aceite e eventual contestação antes de cobrar.','Solicitar previsão de pagamento e oferecer parcelamento dentro da alçada.','Reavaliar exposição comercial e novos pedidos com gestor humano.'],positive:'Cliente confirma recebimento e agenda pagamento ou acordo; o caixa ganha previsibilidade e a equipe evita contatos repetidos.',negative:'A disputa ou o atraso permanece sem resolução; a exposição consome capital de giro e pode exigir revisão de compras, estoque e compromissos.',priority:'Contato consultivo em até 1 dia útil; escalar se houver disputa ou ausência de retorno.'},
-    'R-002':{mitigation:['Confirmar a data de pagamento alinhada ao ciclo financeiro do cliente.','Enviar lembrete no canal previamente autorizado, após revisão humana.','Registrar compromisso e acompanhar no próximo dia útil após a data combinada.'],positive:'A data é confirmada e o recebimento pode ser incorporado ao fluxo previsto.',negative:'A ausência de confirmação aumenta a incerteza de caixa; reprogramar o forecast e revisar limite com o gestor.',priority:'Confirmar agenda em até 2 dias úteis.'},
-    'R-003':{mitigation:['Validar nota fiscal, pedido, entrega e aceite.','Resolver divergência documental ou comercial antes de nova cobrança.','Após conciliação, combinar data realista e registrar responsável.'],positive:'A divergência é resolvida e o título volta a ter previsão de liquidação.',negative:'A cobrança sem conciliação pode deteriorar a relação e prolongar o atraso; manter caso em resolução e escalar para operação.',priority:'Conciliação prioritária antes de qualquer contato de pressão.'},
-    'R-004':{mitigation:['Confirmar recebimento da fatura e canal de preferência.','Programar lembrete cordial próximo ao vencimento renegociado.','Acompanhar apenas se não houver confirmação, respeitando opt-out e política de contato.'],positive:'O cliente confirma o calendário e a equipe reduz esforço manual.',negative:'Sem retorno, a data projetada perde confiabilidade; reestimar o caixa e encaminhar para analista.',priority:'Acompanhamento programado, sem escalada automática.'},
-    'R-005':{mitigation:['Validar previsão de pagamento e eventuais retenções comerciais.','Avaliar desconto por antecipação somente após validar margem e alçada.','Monitorar concentração e exposição agregada por grupo econômico, quando os dados forem autorizados.'],positive:'A data ou condição comercial é confirmada sem sacrificar margem indevidamente.',negative:'Uma retenção inesperada reduz entradas previstas; rever compras e compromissos discricionários.',priority:'Confirmar previsão e margem antes de conceder condição.'}
-  };
-  const cards=portfolio.map(r=>{
-    const s=riskSignal(r),p=playbooks[r.id];
-    const share=(r.amount/portfolio.reduce((a,x)=>a+x.amount,0)*100).toFixed(1).replace('.',',');
-    const color=s.level==='Alto'?'bad':s.level==='Moderado'?'':'good';
-    return card(r.client,'<div class="metric-row"><div class="metric">Sinal operacional<strong class="'+color+'">'+s.level+' · '+s.score+'/100</strong></div><div class="metric">Saldo vencido<strong>'+money(r.amount)+'</strong></div><div class="metric">Atraso<strong>'+r.days+' dias</strong></div></div><p><b>Fatores explicáveis</b></p><div class="list-row"><span>Atraso · até 40 pontos</span><b>'+s.delay.toFixed(1).replace('.',',')+'</b></div><div class="list-row"><span>Exposição · até 20 pontos</span><b>'+s.exposure.toFixed(1).replace('.',',')+'</b></div><div class="list-row"><span>Concentração · até 30 pontos</span><b>'+s.concentration.toFixed(1).replace('.',',')+'</b></div><p class="small">Participação no saldo vencido: '+share+'%. Índice demonstrativo, não score de bureau ou probabilidade de inadimplência.</p><details><summary><b>Mitigação e impacto da decisão</b></summary><p><b>Próxima prioridade:</b> '+p.priority+'</p><ol>'+p.mitigation.map(a=>'<li>'+a+'</li>').join('')+'</ol><div class="notice"><b>Cenário favorável:</b> '+p.positive+'</div><div class="notice"><b>Cenário adverso:</b> '+p.negative+'</div></details>');
-  }).join('');
-  return '<div class="page-hero"><div><h2>Risco por cliente: sinais, impacto e mitigação</h2><p>Revisão operacional da carteira fictícia para apoiar priorização, caixa e relacionamento.</p></div><img src="/assets/avatar_x/Avatar_X_2D_Principal.png" alt="Agente X analisando risco"></div><div class="notice"><b>Como ler:</b> o índice de 0 a 100 é uma heurística interna de demonstração, composta por atraso (até 40), exposição (até 20) e concentração (até 30). Não é Serasa Score, Rating Experian, probabilidade de default, perda esperada ou decisão de crédito. Não use isoladamente para negar crédito, restringir cliente ou interromper fornecimento.</div><div class="page-grid">'+cards+'</div>'+card('Como acompanhar o impacto','<ul><li><b>Indicadores de sucesso:</b> promessa registrada, divergência resolvida, recebimento conciliado, redução de dias em atraso e melhora de cobertura de caixa.</li><li><b>Sinais de falha:</b> compromisso não cumprido, contestação aberta, contato sem resposta, concentração crescente ou saldo projetado abaixo do mínimo.</li><li><b>Reação:</b> atualizar o fluxo de caixa, documentar o motivo, revisar a estratégia com responsável e registrar aprovação humana.</li></ul><p class="small">Os cenários descrevem consequências plausíveis, não estimam probabilidades. Somente dados reais autorizados e validação formal poderiam sustentar um modelo de risco para uso decisório.</p>');
+ const cards=portfolio.map(r=>{
+  const s=riskSignal(r),p=riskPlaybook(r);
+  const share=portfolio.filter(x=>x.days>0).reduce((a,x)=>a+x.amount,0);
+  const sharePct=r.days>0&&share?(r.amount/share*100):0;
+  const color=s.level==='Alto'?'bad':s.level==='Moderado'?'':'good';
+  return card(r.client,'<div class="small">'+esc(r.sector)+' · '+esc(r.company_size)+' · '+esc(r.persona)+'</div><div class="metric-row"><div class="metric">Sinal operacional<strong class="'+color+'">'+s.level+' · '+s.score+'/100</strong></div><div class="metric">Exposição<strong>'+money(r.amount)+'</strong></div><div class="metric">Situação<strong>'+esc(r.receivableStatus)+'</strong></div></div><p><b>Contexto:</b> '+esc(r.context)+'</p><p><b>Comportamento:</b> '+esc(r.paymentBehavior)+'</p><div class="list-row"><span>Atraso · até 40 pontos</span><b>'+s.delay.toFixed(1).replace('.',',')+'</b></div><div class="list-row"><span>Exposição · até 20 pontos</span><b>'+s.exposure.toFixed(1).replace('.',',')+'</b></div><div class="list-row"><span>Concentração · até 30 pontos</span><b>'+s.concentration.toFixed(1).replace('.',',')+'</b></div><div class="list-row"><span>Contestação (sinal adicional)</span><b>'+s.dispute.toFixed(1).replace('.',',')+'</b></div><p class="small">Participação no saldo vencido: '+sharePct.toFixed(1).replace('.',',')+'%. Score de pagamento/rating são sintéticos e distintos do índice operacional.</p><details><summary><b>Mitigação e impacto da decisão</b></summary><p><b>Próxima prioridade:</b> '+p.priority+'</p><ol>'+p.mitigation.map(a=>'<li>'+a+'</li>').join('')+'</ol><div class="notice"><b>Cenário favorável:</b> '+p.positive+'</div><div class="notice"><b>Cenário adverso:</b> '+p.negative+'</div></details>');
+ }).join('');
+ return '<div class="page-hero"><div><h2>Risco por cliente: sinais, impacto e mitigação</h2><p>24 PMEs sintéticas, com setores, personas e contextos distintos. A heurística prioriza revisão operacional, não decisão de crédito.</p></div><img src="/assets/avatar_x/Avatar_X_2D_Principal.png" alt="Agente X analisando risco"></div><div class="notice"><b>Como ler:</b> índice interno demonstrativo (atraso até 40, exposição até 20, concentração até 30 e sinal adicional de contestação). Não é Serasa Score, Rating Experian, probabilidade de default, perda esperada ou decisão de crédito. Não use isoladamente para negar crédito, restringir cliente ou interromper fornecimento.</div><div class="page-grid">'+cards+'</div>'+card('Como acompanhar o impacto','<ul><li><b>Indicadores de sucesso:</b> promessa registrada, divergência resolvida, recebimento conciliado, redução de dias em atraso e melhora da cobertura de caixa.</li><li><b>Sinais de falha:</b> compromisso não cumprido, contestação aberta, contato sem resposta, concentração crescente ou saldo projetado abaixo do mínimo.</li><li><b>Reação:</b> atualizar fluxo de caixa, documentar o motivo, revisar a estratégia e registrar aprovação humana.</li></ul><p class="small">Os cenários descrevem consequências plausíveis, não estimam probabilidades. O índice é uma heurística sintética de apoio operacional.</p>');
 }
-
 
 const CLIENT_REGISTRY_KEY='experian_strategy_ai_client_registry_v1';
 const CONNECTOR_DEMO_KEY='experian_strategy_ai_connector_demo_v1';
@@ -713,5 +776,29 @@ async function loadSelic(){
  }
 }
 function exportCsv(){const lines=[['ID','Cliente','Valor_BRL','Dias_Atraso'],...portfolio.map(x=>[x.id,x.client,x.amount,x.days])];const csv='\ufeff'+lines.map(r=>r.join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='recebiveis_sinteticos.csv';a.click();URL.revokeObjectURL(a.href)}
-render();
+async function initializePortfolio(){
+ const panel=document.getElementById('view');
+ if(panel)panel.innerHTML='<section class="card"><h2>Carregando base sintética de PMEs…</h2><p>Validando a fonte única de dados compartilhada entre as áreas.</p></section>';
+ try{
+  const response=await fetch('/data/demo_portfolio.json',{cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok||!Array.isArray(data.customers)||data.customers.length<20)throw new Error('demo_portfolio_invalid');
+  portfolioMetadata=data.metadata||{};
+  portfolioContext=data.financial_context||{};
+  portfolio=data.customers.map(normalizeCustomerRecord);
+  if(new Set(portfolio.map(x=>x.id)).size!==portfolio.length)throw new Error('demo_portfolio_duplicate_ids');
+  const ids=new Set(portfolio.map(x=>x.id));
+  if(portfolio.some(x=>!x.id||!x.client||!x.sector||!x.persona||!Number.isFinite(x.amount)||!Number.isFinite(x.days)))throw new Error('demo_portfolio_incomplete');
+  if(!localStorage.getItem(PLAN_STORE))localStorage.removeItem(PLAN_STORE);
+  initializePlans();
+  initializeInsights();
+  portfolioReady=true;
+  render();
+ }catch(error){
+  portfolioReady=false;
+  portfolioLoadError=error.message||'portfolio_unavailable';
+  if(panel)panel.innerHTML='<div class="page-hero"><div><h2>Base demonstrativa indisponível</h2><p>O sistema não substituiu dados ausentes por valores fixos. Verifique o arquivo de dados e o Preview.</p></div><img src="/assets/avatar_x/Avatar_X_2D_Principal.png" alt="Agente X"></div><div class="notice"><b>Erro:</b> '+esc(portfolioLoadError)+'<br>Atualize a página após corrigir o artefato de dados.</div>';
+ }
+}
+initializePortfolio();
 </script></body></html>
