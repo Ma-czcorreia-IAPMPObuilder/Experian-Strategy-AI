@@ -180,3 +180,18 @@
 - Persistência da base importada: localStorage; sem envio do arquivo ao backend.
 - Testes, build, Preview e smoke HTTP desta branch: a executar e registrar antes de qualquer aprovação de merge.
 - Produção permanece no commit 7b1dfe38b90af6742c8e99670fdc6692875ce315 até aprovação explícita do Product Owner.
+
+
+## Validação final da branch — PR #11 (16/12/2026)
+- Branch: feat/reporting-settings-data-hub-20261215.
+- Commit validado: d4be18f3ff7f985b31140ca1f7ff2cb2335e541a.
+- PR #11: aberto em draft, sem merge: https://github.com/Ma-czcorreia-IAPMPObuilder/Experian-Strategy-AI/pull/11.
+- Preview Vercel READY: https://experian-strategy-4hf7hu8fp-ma-czcorreia-iapmpo-builder.vercel.app/.
+- Deployment: dpl_6wQjcDjFLYB8yDYgiHFLiMRb9kAM; inspector: https://vercel.com/ma-czcorreia-iapmpo-builder/experian-strategy-ai/6wQjcDjFLYB8yDYgiHFLiMRb9kAM.
+- CI GitHub Actions run #49692470487: SUCESSO; 58/58 testes; python -m py_compile server.py api/*.py tests/*.py scripts/*.py passou; node --check assets/home_dashboard.js passou; script inline do index.html passou em node --check.
+- Geração do pacote passou e artifact foi publicado: Experian-Strategy-AI-Entregaveis-d4be18f3ff7f985b31140ca1f7ff2cb2335e541a (artifact ID 16951466129; digest sha256:c399b5f135d4f1fa9883baf4b675ba937d648c48014e59de05eb74b27e8b12dc; expira em 16/03/2027).
+- Runtime logs: nenhum log encontrado nos últimos 30 minutos do deployment consultado; erros de runtime: nenhum grupo encontrado na última hora.
+- Smoke HTTP direto e navegação browser do Preview: NÃO CONFIRMADOS nesta sessão; a URL não foi acessível pela ferramenta de navegação. Não equivaler a ausência de erros.
+- E2E interativo para chat, relatórios, importação, reimportação/deduplicação e conflitos: NÃO EXECUTADO.
+- Voz em dispositivos físicos iOS/Android: NÃO EXECUTADA.
+- Produção permanece inalterada no main 7b1dfe38b90af6742c8e99670fdc6692875ce315 até aprovação explícita do Product Owner.
