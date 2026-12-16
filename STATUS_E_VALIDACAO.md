@@ -43,7 +43,7 @@
 - Health Preview: model=`gpt-6-luna`; `openai_configured=false`; mode=`deterministic-demo`. Portanto, chamada real OpenAI/Tool Calling LLM não foi realizada.
 - BCB SGS 432: serviço respondeu com data futura `27/01/2027`; endpoint agora recusa a observação com HTTP 503 / `bcb_future_date`, sem apresentá-la como vigente.
 - Browser E2E não executado: Chromium/Playwright/Puppeteer não instalados no sandbox; revisão visual no navegador permanece pendente.
-- Produção não foi alterada; PR permanece draft para revisão e correções finais.
+- Produção não foi alterada; PR #11 está aberto e pronto para revisão.
 
 
 ## Release — Central de Ajuda e Avatar X 2D (15/12/2026)
@@ -185,7 +185,7 @@
 ## Validação final da branch — PR #11 (16/12/2026)
 - Branch: feat/reporting-settings-data-hub-20261215.
 - Commit validado: d4be18f3ff7f985b31140ca1f7ff2cb2335e541a.
-- PR #11: aberto em draft, sem merge: https://github.com/Ma-czcorreia-IAPMPObuilder/Experian-Strategy-AI/pull/11.
+- PR #11: pronto para revisão, sem merge: https://github.com/Ma-czcorreia-IAPMPObuilder/Experian-Strategy-AI/pull/11.
 - Preview Vercel READY: https://experian-strategy-4hf7hu8fp-ma-czcorreia-iapmpo-builder.vercel.app/.
 - Deployment: dpl_6wQjcDjFLYB8yDYgiHFLiMRb9kAM; inspector: https://vercel.com/ma-czcorreia-iapmpo-builder/experian-strategy-ai/6wQjcDjFLYB8yDYgiHFLiMRb9kAM.
 - CI GitHub Actions run #49692470487: SUCESSO; 58/58 testes; python -m py_compile server.py api/*.py tests/*.py scripts/*.py passou; node --check assets/home_dashboard.js passou; script inline do index.html passou em node --check.
