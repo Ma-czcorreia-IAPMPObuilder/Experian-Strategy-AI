@@ -1,30 +1,33 @@
 # Roteiro de Demonstração — 10 minutos
 
-**0:00–1:00 | Contexto:** dor de caixa e cobrança de PMEs; explicar os dados sintéticos.
+**Objetivo da demo:** provar a jornada da carteira à decisão aprovada, mostrando como X ajuda sem executar ações externas.
 
-**1:00–3:00 | Carteira:** abrir Cobrança e Recebíveis, escolher Alfa Distribuidora e gerar a estratégia. Mostrar criticidade, score/rating simulados, perfil, comportamento, canal e premissas.
+## 0:00–1:00 | Enquadramento
+Abrir Tela Inicial. Explicar a dor: a PME tem recebíveis, compromissos e sinais de risco dispersos e precisa saber o que fazer primeiro. Dizer claramente que a base é sintética.
 
-**3:00–5:00 | Régua e custo:** explicar sequência D+0/D+2 etc., custos unitários estimados e comparativo de canais; mostrar que nenhum contato real é obtido.
+## 1:00–2:30 | Cockpit e leitura financeira
+Percorrer os oito widgets da Tela Inicial. Abrir Financeiro, explicar cobertura de caixa, concentração e cenários de 30 dias. Separar números da demonstração de resultados reais.
 
-**5:00–6:30 | Comunicação:** ler rascunho consultivo, copiar sem enviar, destacar contestação e opt-in.
+## 2:30–4:00 | Cobrança e agente X
+Abrir Cobrança e Recebíveis, selecionar um recebível, gerar a estratégia e explicar criticidade, canal elegível, régua e custo ilustrativo. Em Converse com X, pedir priorização da carteira e criação de um plano de follow-up.
 
-**6:30–8:00 | Agente X:** usar chat para analisar carteira; reproduzir apresentação e resposta, mostrar nome escrito X e pronúncia oral “Équis”; explicar que vozes disponíveis variam por dispositivo.
+## 4:00–5:00 | Plano e HITL
+Abrir Planos de Ações. Editar uma ação, mostrar o histórico e explicar aprovar/rejeitar/contraproposta. Reforçar: o estado é local e demonstrativo; nenhum contato ou pagamento é executado.
 
-**8:00–9:00 | HITL e limites:** editar, aprovar/rejeitar; reforçar que a aprovação é local na demonstração e não dispara ação externa.
+## 5:00–6:30 | Relatórios consolidados
+Abrir Relatórios. Mostrar KPIs alinhados ao Financeiro, aging da carteira, exposição por cliente, cenários, status de planos e qualidade das integrações. Exportar CSV ou usar Imprimir / Salvar como PDF.
 
-**9:00–10:00 | Arquitetura e escala:** ferramentas determinísticas, guardrails, LGPD, custo e caminho de piloto.
+## 6:30–8:30 | Configurações e deduplicação
+Abrir Configurações. Baixar o modelo CSV (ou usar um arquivo sintético previamente preparado), selecionar e mostrar a prévia sem gravar. Confirmar a importação. Em seguida, executar ERP PME Demo duas vezes: a segunda execução deve mesclar/detectar os mesmos IDs externos sem elevar a contagem de novos clientes. Mostrar conflitos encaminhados para revisão e a opção de exportar/limpar a base.
 
-## Bloco adicional — Financeiro e Riscos (3 minutos)
-1. Abrir Financeiro e explicar cobertura de caixa e percentual vencido.
-2. Comparar cenários de 30 dias e suas premissas.
-3. Simular valor/prazo de crédito e explicar que taxa nominal não equivale ao CET.
-4. Selecionar hipótese de negativa e mostrar evidências/plano.
-5. Abrir Análises de Riscos e explicar fatores e cenários favorável/adverso.
-6. Testar BCB/SGS; se indisponível, mostrar fallback e atalho para Integrações.
+## 8:30–9:30 | Integrações e limites
+Abrir Integrações. Mostrar status real consultado, fallback do BCB se indisponível e modo determinístico quando a chamada ao modelo não está configurada. Não alegar integração real com ERP nem chamadas remotas que não tenham sido verificadas.
 
-## Abertura — Tela Inicial executiva (1–2 minutos)
-1. Apresentar o alerta de caixa e a cobertura de compromissos.
-2. Mostrar maior exposição de cliente e risco prioritário.
-3. Personalizar painéis: ocultar/reexibir, reordenar e salvar.
-4. Usar o CTA para abrir Financeiro, Análises de Riscos ou Planos de Ações.
-5. Atualizar a situação do backend/BCB e mostrar contingência SGS quando indisponível.
+## 9:30–10:00 | Fechamento
+Resumo: X interpreta e organiza; ferramentas determinísticas calculam; pessoa responsável decide. Próximo gate: Preview validado, E2E, integração autorizada e piloto com baseline. Produção só após aprovação explícita do Product Owner.
+
+### Plano de contingência
+- Se a OpenAI não estiver configurada: usar o botão de demonstração local e declarar deterministic-demo.
+- Se BCB/SGS estiver indisponível: mostrar o aviso e abrir Integrações.
+- Se não houver arquivo CSV: baixar o modelo, ou executar ERP PME Demo.
+- Se o navegador bloquear download/impressão: seguir mostrando a prévia na tela.
