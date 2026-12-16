@@ -3,6 +3,25 @@ sys.path.insert(0,os.path.join(os.path.dirname(__file__),'..','api'))
 import collections_strategy
 import api.collections as vercel_collections_endpoint
 class CollectionStrategyTests(unittest.TestCase):
+ def test_strategy_catalog_contains_all_24_synthetic_pmes(self):
+  self.assertEqual(len(collections_strategy.PROFILES),24)
+  self.assertEqual(len({p["client"] for p in collections_strategy.PROFILES.values()}),24)
+  self.assertTrue(all(p["sector"] and p["persona"] and p["context"] for p in collections_strategy.PROFILES.values()))
+ def test_all_24_strategies_respect_allowed_channels_and_hitl(self):
+  for rid in collections_strategy.PROFILES:
+   result=collections_strategy.build_collection_strategy(rid)
+   allowed=set(collections_strategy.PROFILES[rid]["allowed"])
+   self.assertIn(result["recommended_channel"],allowed)
+   self.assertTrue(all(step["channel"] in allowed for step in result["collection_rule"]))
+   self.assertFalse(result["sent"])
+   self.assertTrue(result["requires_human_approval"])
+   self.assertFalse(result["created_externally"])
+ def test_upcoming_receivable_uses_preventive_not_overdue_language(self):
+  result=collections_strategy.build_collection_strategy("R-008")
+  self.assertEqual(result["days_overdue"],0)
+  self.assertGreater(result["days_to_due"],0)
+  self.assertIn("preventivo",result["next_best_action"].lower())
+  self.assertIn("A vencer",result["receivable_status"])
  def test_known_receivable_returns_explainable_strategy(self):
   r=collections_strategy.build_collection_strategy("R-001")
   self.assertEqual(r["receivable_id"],"R-001");self.assertIn(r["criticality"],{"critica","alta","moderada","baixa"})
