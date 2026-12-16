@@ -21,7 +21,7 @@ Registrar resultados somente após CI e Preview. Não declarar E2E ou chamada re
 
 
 ## Validação confirmada — 16/12/2026
-- Commit: d4be18f3ff7f985b31140ca1f7ff2cb2335e541a; PR #11 open/draft, não mesclado.
+- Commit: e680c75aaf42303f047798491fac1b9a897560c8; PR #11 pronto para revisão, não mesclado.
 - Vercel Preview READY: dpl_6wQjcDjFLYB8yDYgiHFLiMRb9kAM.
 - CI #49692470487: 58/58 testes, py_compile, Node checks, gerador de pacote e upload do artifact concluídos com sucesso.
 - Artifact: ID 16951466129; digest sha256:c399b5f135d4f1fa9883baf4b675ba937d648c48014e59de05eb74b27e8b12dc.
