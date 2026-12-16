@@ -21,33 +21,37 @@
 - [x] Smoke HTTP anterior em produção: home, assets, health, collections e agent demo.
 - [x] PR #9 e PR #10 mesclados e publicados.
 
-## Release desta branch — em validação
-- [x] Página Relatórios reestruturada para consolidar Financeiro, carteira, risco operacional, planos e qualidade de dados.
+
+## Release desta branch — validada em CI/Preview (16/12/2026)
+- [x] Página Relatórios consolida Financeiro, carteira, sinais de risco via riskSignal(), planos, qualidade e integrações.
 - [x] Exportação CSV detalhada e impressão / salvar como PDF.
 - [x] Configurações com importação CSV local em prévia + confirmação.
 - [x] Deduplicação por documento, ID externo + origem e e-mail + nome.
 - [x] Conflitos encaminhados para revisão; mesclagem sem sobrescrever valores conflitantes.
 - [x] ERP PME Demo com IDs externos estáveis e sincronização idempotente simulada.
 - [x] Exportação e limpeza da base local.
-- [x] Documentação consolidada e material visual atualizado (registrar links após geração).
-- [ ] Executar suíte automatizada nesta branch.
-- [ ] Executar py_compile e Node check no commit desta branch.
-- [ ] Preview Vercel READY e smoke HTTP.
-- [ ] Testar importação, deduplicação, reimportação e conflito no browser.
-- [ ] E2E visual completo e validação mobile.
-- [ ] Criar/validar pacote de entregáveis versionável e artefato de CI.
+- [x] Documentação consolidada e material visual atualizado.
+- [x] 58/58 testes automatizados passaram no CI (run #49692470487).
+- [x] py_compile, Node check do dashboard e script inline passaram.
+- [x] Gerador de entregáveis executou e artifact GitHub Actions foi publicado (ID 16951466129).
+- [x] Preview Vercel READY: deployment dpl_6wQjcDjFLYB8yDYgiHFLiMRb9kAM.
+- [x] Runtime sem grupo de erro na última hora consultada.
+- [ ] Smoke HTTP direto e revisão browser do Preview (não confirmados nesta sessão).
+- [ ] E2E visual/interativo de importação, duplicidade, conflito, reimportação, relatórios e navegação.
+- [ ] Teste físico de voz em iOS/Android.
 
 ## Limites que devem permanecer visíveis
 - Dados sintéticos e sem consulta a bases privadas Serasa Experian.
 - Importação e base de clientes ficam no localStorage do navegador nesta release.
 - ERP PME Demo é simulação, sem conexão externa.
-- BCB/SGS retornou 503 bcb_unavailable na última validação conhecida.
-- E2E interativo e homologação de voz iOS/Android não foram executados na release anterior.
+- BCB/SGS retornou 503 bcb_unavailable na última validação de produção conhecida.
+- E2E interativo e homologação de voz iOS/Android não foram executados.
 - Scorecard 92/100 é autoavaliação indicativa, não nota oficial.
 
 ## Aprovação e produção
 - [x] Branch dedicada criada: feat/reporting-settings-data-hub-20261215.
-- [ ] Abrir PR para revisão.
-- [ ] Validar Preview e evidências técnicas.
+- [x] PR #11 aberto em draft para revisão.
+- [x] Preview READY e validação automatizada/artefato concluídos.
+- [ ] Revisão funcional humana do Preview e E2E.
 - [ ] Aprovação explícita do Product Owner.
 - [ ] Somente depois da aprovação: merge e promoção para produção.
