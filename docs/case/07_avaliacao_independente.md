@@ -1,75 +1,49 @@
-# Avaliação Independente Indicativa — Simulação de Banca
+# Avaliação independente indicativa — simulação de banca
 
-**Natureza:** scorecard de autoavaliação estruturado a partir dos critérios do desafio. Não é parecer da Serasa Experian nem garantia de nota.
+**Natureza:** autoavaliação estruturada pelos critérios do desafio. Não é parecer, nota ou garantia da Serasa Experian.
 
-| Critério | Peso | Estimativa após melhorias | Evidência / condição |
+## Scorecard indicativo após a release executiva anterior
+
+| Critério oficial | Peso | Autoavaliação indicativa | Evidência e ressalva |
 |---|---:|---:|---|
-| Problema, visão e produto | 25 | 23 | Persona, dor, hipótese, sizing, escopo, North Star e métricas; validar sizing com pesquisa. |
-| Solução agentic / IA | 25 | 23 | Tool calling e ferramentas determinísticas, explicabilidade, rascunho e HITL; demonstrar tool calling real na banca. |
-| Execução técnica | 20 | 18 | Python serverless, endpoint de cobrança, agente, testes automatizados; validar build/Preview e dispositivos móveis. |
-| Segurança e escala | 15 | 14 | Dados sintéticos, segredos server-side, no-send, handoff e plano LGPD; falta tenancy/SSO/CRM real para produção. |
-| Comunicação e processo | 15 | 14 | Pitch em 8 slides, demo, Q&A, arquitetura, registro de IA e checklist; apresentar evidências dentro do tempo. |
-| **Total indicativo** | **100** | **92/100** | **Potencial estimado acima de 90**, sujeito à banca, à demonstração e aos gates. |
+| Problema e visão de produto | 25 | 24 | Dor de cobrança/caixa, persona, hipótese e North Star definidos; entrevistas e sizing precisam ser validados. |
+| Solução agêntica e IA | 25 | 22 | Tool calling, ferramentas allowlisted, cálculos determinísticos e HITL; chamada real ao modelo depende de chave/quota e não deve ser confundida com mocks ou demo. |
+| Execução e qualidade técnica | 20 | 18 | Web app publicado, backend Python, endpoints, 52 testes automatizados anteriores, py_compile e Node check; E2E visual ainda pendente. |
+| Confiabilidade, segurança e escala | 15 | 14 | Dados sintéticos, sem side effects, secrets server-side e fallback; faltam tenant/SSO/RBAC/auditoria e persistência corporativa. |
+| Comunicação e processo | 15 | 14 | Pitch, demo, Q&A, arquitetura e checklist; atualizar materiais e validar com usuários. |
+| **Total** | **100** | **92/100** | **Potencial autoavaliado, sujeito à banca e às evidências pendentes.** |
 
-## O que pode reduzir a nota
-- Apresentar dados simulados como se fossem score ou dados privados Serasa Experian.
-- Não demonstrar o fluxo ponta a ponta, inclusive falha de API/fallback e HITL.
-- Voz móvel falhar em aparelho específico; o engine de fala é fornecido pelo sistema.
-- Tratar ROI hipotético como resultado real.
-- Não apresentar logs, testes, URL Preview e commit reproduzível.
+## Atualização desta branch — Relatórios e Configurações
 
-## Melhorias executadas nesta release
-1. Estratégia explicável de cobrança por título com criticidade, score/rating sintéticos, perfil e comportamento simulados.
-2. Seleção do canal recomendado entre canais elegíveis, sequência e custo demonstrativo.
-3. Mensagem consultiva preparada, sem envio automático.
-4. Voz serializada em segmentos curtos, preferência pt-BR, controle de parada e parâmetros expressivos.
-5. Padronização da linguagem, responsividade e pacote documental do case.
+A implementação adiciona:
+- Relatório integrado aos estados financeiros, carteira de recebíveis e planos.
+- Exportação CSV e impressão / salvar como PDF.
+- Importação CSV em duas etapas, prévia e confirmação.
+- Deduplicação por documento, ID externo + origem e e-mail + nome.
+- Tratamento conservador de conflitos e sincronização ERP somente simulada.
+- Avisos claros sobre armazenamento local e pré-requisitos de uma integração real.
 
-## Gatilhos para sustentar a meta acima de 90
-Demo real no Preview; execução da suíte de testes; inspeção mobile; evidência do endpoint; exposição honesta das limitações; explicação de como medir o piloto e por que cálculos determinísticos ficam fora do LLM.
+Estes itens só devem entrar no scorecard de execução após testes automatizados, Preview e smoke test. Não aumentar a nota apenas pela existência de código.
 
-## Reavaliação independente indicativa — release Financeiro/Risco
-**Estimativa provisória de potencial: 91/100**, condicionada à validação do Preview, execução dos testes, demonstração ponta a ponta e inspeção mobile. Não é nota da Serasa Experian, nem garantia.
+## Principais críticas que a banca pode levantar
 
-| Critério | Peso | Estimativa | Crítica / condição |
-|---|---:|---:|---|
-| Problema, visão e produto | 25 | 24 | Integra caixa, carteira, crédito e risco; validar com PMEs reais. |
-| Solução agentic / IA | 25 | 22 | IA como copiloto e cálculos determinísticos; demonstrar limites e fallback. |
-| Execução técnica | 20 | 17 | Frontend e cenários transparentes; suíte e Preview ainda precisam ser validados. |
-| Segurança e governança | 15 | 14 | Dados sintéticos, sem decisão/ação externa; falta tenancy/SSO e dados autorizados. |
-| Comunicação e processo | 15 | 14 | Case, demo e Q&A; ensaiar narrativa e tempo. |
-| **Total provisório** | **100** | **91/100** | **Potencial acima de 90, sujeito aos gates e à banca.** |
+1. Não há entrevistas nem piloto com PME; evidência de dor vem do briefing do desafio e da hipótese.
+2. O sizing de mercado e adoção é hipótese; fonte e recorte precisam de confirmação antes de decisão comercial.
+3. O exemplo de recuperação incremental é matemática sobre dados sintéticos, não receita ou recuperação observada.
+4. Score, rating e índice operacional não são produtos oficiais Serasa Experian, nem modelos estatísticos validados.
+5. Crédito simulado não inclui CET, IOF, tarifas, seguros ou garantias.
+6. O cadastro importado fica no navegador; não há sincronização multi-tenant.
+7. ERP PME Demo não é conexão real a banco, ERP ou CRM.
+8. A API BCB/SGS retornou 503 bcb_unavailable na última validação de produção conhecida.
+9. E2E em browser e voz em dispositivos reais permanecem pendentes.
 
-### Críticas que a banca deve levantar
-- Fluxo usa fotografia e hipóteses fixas; precisa extratos/ERP autorizado, realizado versus previsto e sazonalidade.
-- Crédito exclui CET, IOF, tarifas, seguros e garantias; não recomendar oferta sem custo comparável completo.
-- Índice de risco é heurística pequena, não modelo validado; não automatizar negativa ou restrição.
-- Negativas são hipóteses educativas; motivo efetivo vem do credor.
-- Persistência local; produção exige autenticação, tenancy, RBAC, auditoria e retenção.
-- Voz varia por dispositivo; homologar aparelhos.
-- Não alegar ROI sem piloto, baseline e conciliação.
+## O que sustenta uma avaliação acima de 90
 
-### Próximas melhorias
-1. Importação segura de extratos/ERP e fluxo de caixa de 13 semanas.
-2. Comparação por CET e stress test de capacidade.
-3. Histórico de risco, evidências, contestação e auditoria.
-4. Testes E2E mobile e telemetria BCB/SGS.
-5. Piloto controlado com PMEs.
+- Demonstrar o fluxo completo e explicar exatamente o que é real, sintético e simulado.
+- Executar Preview/E2E nas jornadas de chat, cobrança, plano, relatório, importação e deduplicação.
+- Apresentar evidência de chamada real a modelo somente se ocorrer no ambiente autorizado; não usar teste mock como prova.
+- Medir baseline com PME real, com consentimento e desenho de piloto.
+- Migrar persistência e conectores para arquitetura multi-tenant com controles LGPD e auditoria.
+- Manter transparência sobre indisponibilidade de APIs e ausência de side effects.
 
-## Reavaliação indicativa após a Tela Inicial executiva
-A experiência melhora descoberta, visão holística e navegação orientada por decisão. Potencial simulado: **92/100**, sujeito à banca real e à validação do Preview; não é nota oficial nem garantia.
-
-| Critério | Peso | Estimativa | Evidência / ressalva |
-|---|---:|---:|---|
-| Problema, visão e produto | 25 | 24 | Cockpit conecta caixa, carteira, risco e decisões; validar uso com PMEs. |
-| Solução IA / agentic | 25 | 22 | Copiloto e regras determinísticas, com HITL; sem autonomia externa. |
-| Execução técnica | 20 | 18 | Widgets, persistência local, APIs existentes e testes; Preview final READY e publicação em produção confirmados; manter os testes E2E/mobile como validação manual. |
-| Segurança e governança | 15 | 14 | Dados sintéticos, preferências locais e zero ações externas; falta tenancy/SSO real. |
-| Comunicação e processo | 15 | 14 | Cockpit melhora abertura e roteiro de demo; validar com usuários reais. |
-| **Total** | **100** | **92/100** | Estimativa indicativa, sem vínculo com nota da banca. |
-
-### Críticas específicas ao cockpit
-- Em produção, cada indicador precisa exibir origem, atualização e qualidade do dado real.
-- Preferências locais não acompanham a pessoa em outros dispositivos; sincronização exige perfil autenticado e segregação por empresa.
-- A priorização e os CTAs precisam de teste de usabilidade e telemetria para confirmar a relevância e a taxa de ação.
-- Evitar excesso de módulos e validar a ordem padrão com PMEs.
+**Conclusão:** recomendar evolução para piloto controlado, não escala irrestrita. O scorecard 92/100 é autoavaliação indicativa, não nota oficial nem garantia de aprovação.
