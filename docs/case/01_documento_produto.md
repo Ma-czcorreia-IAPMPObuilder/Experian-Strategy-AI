@@ -44,3 +44,12 @@ A Tela Inicial é a porta de entrada e consolida os sinais da jornada: caixa e c
 
 ## Atualização — relatórios e qualidade da base
 A visão de produto se completa com Relatórios consolidados para leitura de caixa, recebíveis, exposição e planos, e com Configurações para importar uma base de clientes demonstrativa sem duplicidade. O piloto deve validar se a consolidação reduz tempo de análise e se as regras de identidade refletem o cadastro do ERP real. A importação desta branch é local; não é fonte de dados empresarial.
+
+
+## Dataset e cenários demonstrativos (versão 24 PMEs)
+A fonte de demonstração foi ampliada para 24 PMEs sintéticas e está versionada em data/demo_portfolio.json. Cada registro tem ID estável, setor, porte, persona, região, contexto, comportamento de pagamento, score/rating fictícios, perfil, fatores operacionais, permissões de canal e um recebível. A amostra cobre distribuição, varejo, materiais, serviços, atacado, tecnologia, saúde, energia solar, alimentação, automotivo, educação, agronegócio, moda, logística, indústria, pet, construção, gráfica, comércio eletrônico e transporte.
+
+A amostra reconcilia 18 títulos vencidos (R$ 291.900), seis a vencer (R$ 60.500) e carteira total de R$ 352.400. Dois registros sinalizam contestação explícita. A PME agregada de referência tem premissas separadas de caixa inicial (R$ 82.000), obrigações de curto prazo (R$ 98.000) e saídas operacionais (R$ 145.000 em 30 dias). Esses valores não são dados observados.
+
+## Diferenciação e benchmark
+O benchmark de dezembro de 2026, em docs/benchmark/BENCHMARK_MERCADO_PME_2026-12.md, mapeia bureaus, ERPs e plataformas de cobrança. O agente do Serasa Recupera anunciado em 03/12/2026 torna a recomendação de cobrança por IA uma capacidade já anunciada no mercado. A hipótese de posicionamento do X passa a ser uma camada transversal que conecta contexto operacional, caixa, recebíveis, contestação, risco e planos supervisionados. Essa hipótese precisa de discovery/piloto; não é afirmação de superioridade competitiva.
