@@ -21,7 +21,7 @@ Este mapa identifica a organização lógica e os principais pontos de entrada d
 | Integrações | Health, BCB/SGS, BrasilAPI e teste de Tool Calling | index.html; api/health.py; endpoints de integração | Status, contingência e configuração |
 | Relatórios | Consolidação, aging, exposição, caixa e exportação | index.html | CSV/impressão |
 | Configurações | Importação CSV e preferências locais | index.html | Cadastro adicional, conflito e exportação |
-| Gestão & Performance | OKRs, KPIs, North Star, metas, owners, IA, GTM, Go Live e sustentação | assets/product_performance.js; assets/home_dashboard.css; index.html | Visão executiva, OKRs, dicionário, lifecycle, experimentos |
+| Gestão & Performance | OKRs, KPIs, North Star, metas, owners, IA, GTM, Go Live e sustentação | assets/product_performance.js; assets/home_dashboard.css; index.html | Visão executiva, OKRs, dicionário, lifecycle, experimentos, Comercial & Billing, MLOps & LLMOps |
 
 ## 2. Mapa técnico e de dados
 
@@ -84,6 +84,11 @@ Este mapa identifica a organização lógica e os principais pontos de entrada d
 - docs/product/PROJECT_RELEASE_REPORTS_SETTINGS.md — histórico e validação de release.
 - docs/product/ONE_PAGE_EXECUTIVO.html — síntese executiva.
 
+### Comercial, Billing e Operações de IA
+- docs/commercial/GO_TO_MARKET_BILLING_MLOPS_LLMOPS.md — estratégia de venda pela Serasa Experian, ICP, canais, packaging, pricing, TQX, billing, faturamento, cancelamento, unit economics, RevOps, metering, observabilidade, FinOps, MLOps e LLMOps.
+- A aba Gestão & Performance possui as seções Comercial & Billing e MLOps & LLMOps, incluindo simulador local de unit economics sem envio ou persistência.
+- A aplicação não cobra clientes nem mantém ledger multi-tenant; faturamento real depende de integração corporativa homologada e gates Financeiro/Fiscal/Jurídico/Segurança.
+
 ### Mercado e GTM
 - docs/benchmark/BENCHMARK_MERCADO_PME_2026-12.md — bureaus, ERPs, cobrança e posicionamento.
 - docs/gtm/GO_TO_MARKET_EXPERIAN_STRATEGY_AI.md — estratégia de GTM.
@@ -104,7 +109,7 @@ Os binários enviados estão incorporados ao pacote ZIP desta entrega local. Ele
 
 - Indicadores da amostra: data/demo_portfolio.json.
 - Fórmulas operacionais: código determinístico e documentação de produto.
-- OKRs/KPIs/targets: docs/management/GESTAO_E_PERFORMANCE_PM_IA_TECH.md e aba Gestão & Performance; targets propostos não são resultados.
+- OKRs/KPIs/targets: docs/management/GESTAO_E_PERFORMANCE_PM_IA_TECH.md, docs/commercial/GO_TO_MARKET_BILLING_MLOPS_LLMOPS.md e aba Gestão & Performance; targets e pricing propostos não são resultados nem tabela comercial aprovada.
 - Adoção, NPS, churn, receita e ROI reais: ainda dependem de instrumentação, pilotos e fontes corporativas autorizadas.
 - Estado de produção: Vercel deployment e monitoramento; status READY não equivale a teste E2E.
 - Evidência de execução real do agente: POST autorizado com resposta e modo openai-responses-tool-calling; CI com mocks não prova isso.
