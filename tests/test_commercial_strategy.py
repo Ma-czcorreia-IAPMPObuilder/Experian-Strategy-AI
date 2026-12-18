@@ -36,7 +36,7 @@ class CommercialProductTests(unittest.TestCase):
     def test_revenue_and_ai_quality_metrics_are_documented(self):
         for term in ("MRR", "CAC", "GRR", "NRR", "Billing Accuracy", "Revenue Leakage", "Cost per Successful TQX"):
             self.assertIn(term, DOC)
-        for term in ("gen_ai.client", "OpenTelemetry", "MLflow", "drift", "canary", "rollback"):
+        for term in ("OpenTelemetry", "token usage", "MLflow", "drift", "canary", "rollback"):
             self.assertIn(term, DOC)
 
 if __name__ == "__main__":
