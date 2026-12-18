@@ -69,3 +69,28 @@ Não. O scorecard é autoavaliação independente. A banca define a nota oficial
 
 **20. O que falta antes de produção?**  
 CI e Preview desta branch; E2E visual dos filtros, APIs e cenários; validação de acessibilidade/mobile/voz; revisão humana de segurança; discovery e piloto; integração autorizada e multi-tenant. Produção exige aprovação explícita do Product Owner.
+
+
+## Comercialização, monetização e escala pela Serasa Experian
+
+**21. Quem vende e quem paga pelo X?**  
+O modelo proposto é B2B2SMB: Serasa Experian comercializa, contrata, fatura e opera o relacionamento; a PME contrata por CNPJ/tenant e usa a solução. A distribuição deve priorizar o ecossistema Serasa Empresas, sem duplicar Descomplica ou Serasa Recupera. Precisa de aprovação do Product Line Owner.
+
+**22. Qual será o modelo de preço?**  
+Ainda não existe preço aprovado para o X. A hipótese a testar é assinatura por CNPJ + franquia de Tarefas Qualificadas X (TQX) + pacotes pré-pagos opcionais. Excedente pós-pago só com opt-in e teto de gasto. O preço precisa passar por pesquisa de willingness-to-pay, custo por tarefa, margem, CAC payback e análise de canibalização do portfólio Serasa.
+
+**23. Como será a bilhetagem e o billing?**  
+O backend gera eventos com tenant pseudonimizado, SKU, idempotency key, tarefa, status, quantidade, provider/model/version, tokens retornados, duração, custo e reason billable. Um ledger append-only deduplica; o rating engine aplica franquia/tabela de preços; invoice preview precede faturamento; billing/ERP/PSP corporativo homologado emite cobrança e fiscal; reconciliação compara eventos, invoice e pagamento. O protótipo atual não implementa esse fluxo nem cobra clientes.
+
+**24. Como controlar custo e uso de IA?**  
+Instrumentar tokens input/output/cache/reasoning retornados, tools, retries, storage, egress, dados externos e infraestrutura; atribuir custo por tenant, tarefa bem-sucedida, plano e modelo. Usar OpenTelemetry/GenAI traces, budgets, rate limits, alertas 50/80/100%, circuit breaker e FinOps. Token é unidade de custo técnico, não unidade de faturamento transparente à PME.
+
+**25. Como MLOps/LLMOps garantem qualidade?**  
+Versionar datasets, features, modelos, prompts, ferramentas e eval sets. Executar avaliação offline, shadow, canary e rollout gradual; medir factualidade, groundedness, task success, tool calling, latência, fallback, custo, drift e vieses. Ter rollback por versão, revisão humana, red team e quality gates por classe de risco.
+
+**26. Como controlar cancelamento e expansão?**  
+Medir churn voluntário/involuntário, motivo, downgrade/pausa, reativação, GRR/NRR, attach rate, expansão MRR, uso de franquia, suporte e valor conciliado. Customer Success atua com playbook de adoção e recuperação de conta sem dark patterns. Cancelamento encerra entitlement e cobrança na data contratual, concilia o período, revoga acessos e aplica retenção/apagamento de dados conforme política.
+
+**27. O produto já está pronto para cobrar uma PME?**  
+Não. A aba Comercial & Billing é blueprint e simulador local. Não há metering multi-tenant, usage ledger, invoice, PSP/ERP, emissão fiscal, dunning ou cancelamento operacional. O Go Live financeiro depende de integração corporativa, homologação em sandbox, Financeiro/Pricing, Fiscal/Jurídico, Segurança/Privacidade e Tecnologia aprovarem os gates descritos em docs/commercial/GO_TO_MARKET_BILLING_MLOPS_LLMOPS.md.
+
