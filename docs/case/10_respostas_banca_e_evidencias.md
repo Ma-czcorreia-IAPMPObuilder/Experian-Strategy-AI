@@ -211,3 +211,30 @@ A autoavaliação existente no repositório é 92/100, distribuída em: problema
 6. Serasa Experian, app Serasa Empresas/Descomplica (15/12/2026): https://www.serasaexperian.com.br/sala-de-imprensa/pmes/serasa-experian-lanca-app-que-reune-gestao-financeira-e-negociacao-de-dividas-para-pmes/
 7. Serasa Experian, Descomplica: https://empresas.serasaexperian.com.br/serasa-descomplica
 8. Serasa Experian, Serasa Recupera: https://empresas.serasaexperian.com.br/serasa-recupera
+
+
+## Anexo comercial — venda pela Serasa Experian, receita e operação
+
+### Modelo de venda e monetização
+- B2B2SMB: Serasa Experian é merchant/contratante/faturadora; PME contrata por CNPJ e utiliza o X.
+- Distribuição prioritária: cross-sell no app Serasa Empresas, self-service, inside sales para PME de maior complexidade, inbound e parceiros/embedded homologados.
+- X deve ser SKU integrado, add-on ou bundle, não uma oferta paralela que canibalize produtos já existentes. Validar attach rate, receita incremental e impacto em churn com o Product Line Owner.
+- Monetização proposta: assinatura por CNPJ + franquia mensal de Tarefas Qualificadas X (TQX) + créditos pré-pagos opcionais; excedente pós-pago apenas com opt-in e teto de gasto.
+- TQX é uma tarefa de valor definida por catálogo e critério de sucesso, não um token de LLM. Tarefa com erro, timeout, retry interno, duplicidade ou falha de provedor não deve ser faturada duas vezes.
+- Não foi aprovada tabela comercial do X, preço unitário, volume de franquia ou comissão. Valores públicos atuais do Serasa Empresas são referência de portfólio, nunca preço atribuído a este novo produto.
+
+### Billing, MLOps e LLMOps
+A arquitetura-alvo inclui catálogo e entitlements, metering no backend, ledger imutável/idempotente, rating, invoice preview, integração corporativa de billing/ERP/fiscal/PSP, reconciliação, disputa/refund e cancelamento. Observabilidade deve distinguir métricas de serviço, custo interno e unidades faturáveis: tokens/latência/erros e custo por tenant/tarefa não são equivalentes a invoice.
+
+MLOps/LLMOps requer dataset/model/prompt registry, eval set, tracing, qualidade online, versionamento de tools, budgets, routing, fallback transparente, canary/rollback, detecção de drift e revisão humana. Monitorar CAC, attach, conversão, ARPA, MRR/ARR, gross/contribution margin, CAC payback, GRR/NRR, churn, billing accuracy, revenue leakage, cost-to-serve, custo por tarefa, tokens, latência e qualidade.
+
+### Limite real desta release
+A aba **Comercial & Billing** implementada em Gestão & Performance é blueprint e simulador local de unit economics; **não** existe integração corporativa de faturamento, captura multi-tenant de consumo, ledger, emissão fiscal, gateway/PSP, cobrança, cancelamento ou dunning real. Não são realizadas cobranças nem armazenados dados de cartão. O desenho e os gates estão documentados em docs/commercial/GO_TO_MARKET_BILLING_MLOPS_LLMOPS.md. Billing real depende da plataforma corporativa aprovada e dos gates Financeiro/Pricing, Fiscal/Jurídico, Security/Privacy e Technology.
+
+### Evidência pública de posicionamento e billing
+- Planos pós-pagos Serasa Empresas: Essencial, Controle e Controle Total, valores exibidos na consulta pública de 18/12/2026. https://empresas.serasaexperian.com.br/planos-pos
+- Ofertas PME e pacotes de créditos: https://empresas.serasaexperian.com.br/pme/melhores-ofertas
+- AWS SaaS Lens — consumo por tenant e metering: https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-activity-and-consumption.html
+- OpenTelemetry GenAI token metrics: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-token-metrics.md
+- MLflow production tracing: https://mlflow.org/docs/latest/genai/tracing/prod-tracing
+
