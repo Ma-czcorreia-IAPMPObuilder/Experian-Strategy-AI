@@ -10,7 +10,8 @@
 
 Em uma frase: **uma PME que hoje precisa cruzar caixa, recebíveis e contexto em sistemas dispersos ganha um copiloto que prioriza recebíveis, simula cenários e prepara planos explicáveis, com aprovação humana antes de qualquer ação externa.**
 
-- Cliente-alvo: micro, pequenas e médias empresas (PMEs), especialmente proprietário, controller ou analista financeiro de equipe enxuta.
+- Cliente-alvo e comprador: micro e pequenas empresas (PMEs), especialmente proprietário, controller ou analista financeiro de equipe enxuta. A Serasa Experian é a empresa vendedora, contratante e faturadora no modelo B2B2SMB; o CNPJ/tenant PME é o cliente e usuário.
+- Estratégia comercial: oferta integrada como add-on/bundle no ecossistema Serasa Empresas, validando sobreposição/canibalização com Descomplica, Serasa Recupera e planos atuais. Packaging proposto: assinatura por CNPJ + franquia de tarefas qualificadas + créditos pré-pagos; excedente só com opt-in e teto. Não há preço do X aprovado.
 - Produto construído: aplicação web demonstrativa com cockpit financeiro, carteira sintética unificada, agente conversacional X por texto/voz, quatro ferramentas allowlisted, estratégia de cobrança determinística, planos editáveis, relatórios e console de guardrails HITL.
 - Estado de dados: 24 PMEs fictícias; nenhum CPF/CNPJ, e-mail, telefone ou endereço real na carteira canônica.
 - Acesso à aplicação: https://experian-strategy-ai.vercel.app/
