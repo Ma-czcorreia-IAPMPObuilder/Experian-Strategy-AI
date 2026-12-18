@@ -60,3 +60,12 @@ Registrar apenas resultados do CI e Preview deste branch/commit. Smoke HTTP, E2E
 - Casos e eventos de exemplo são sintéticos. Os dados são persistidos no localStorage do navegador e exportáveis em JSON; não representam telemetria real, RBAC ou auditoria corporativa imutável.
 - Nenhuma ação externa, mensagem, pagamento, contratação, alteração cadastral ou decisão de crédito é executada pelo console.
 - Testes automatizados verificam a máquina de estados, a proteção de guardrails-base, a regra de resolução sem ação humana e a renderização de cabeçalho único em Riscos.
+
+
+## 18/12/2026 — modelo comercial PME, billing, Revenue Ops e MLOps/LLMOps
+
+- Contexto explícito B2B2SMB: Serasa Experian comercializa/contrata/fatura; PME é cliente e usuária por CNPJ/tenant.
+- Nova aba Gestão & Performance inclui Comercial & Billing e MLOps & LLMOps, com packaging, pricing hipotético, TQX, funil, faturamento, cancelamento, unit economics e métricas de retenção/expansão.
+- Adicionada documentação docs/commercial/GO_TO_MARKET_BILLING_MLOPS_LLMOPS.md e atualização do GTM, North Star, Q&A, scorecard, mapa e README.
+- Simulador de unit economics calcula MRR, ARR run-rate, COGS, gross margin, contribuição e CAC payback localmente.
+- Limite intencional: não há metering real multi-tenant, ledger, emissão fiscal, billing/ERP/PSP, dunning ou cancelamento real. Nenhum cliente é cobrado; tudo depende de sistemas corporativos homologados e gates Financeiro/Fiscal/Jurídico/Segurança.
