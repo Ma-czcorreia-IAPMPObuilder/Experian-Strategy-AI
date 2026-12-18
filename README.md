@@ -81,9 +81,13 @@ O simulador recomenda canal, cadência e custo por título. Score de pagamento, 
 - Avatar 2D principal da interface: `assets/avatar_x/Avatar_X_2D_Principal.png`. O avatar 3D e os estados específicos da animação são preservados.
 
 
+## Gestão & Performance
+
+A aplicação inclui a aba **Gestão & Performance**, com visão executiva, OKRs trimestrais propostos, dicionário de KPIs/fórmulas/owners, ciclo POC → MVP → piloto → rollout → sustentação, gates Go Live e desenho de experimentos. Consulte [docs/management](docs/management/README.md). Os indicadores sem telemetria aparecem como “A medir”; metas são propostas, não resultados.
+
 ## Case para avaliação
 
-Materiais organizados para a banca estão em [docs/case](docs/case/README.md): documento de produto, visão de escala, registro de IA, pitch de 8 slides, roteiro de demonstração, Q&A, arquitetura, checklist e scorecard independente indicativo.
+Materiais organizados para a banca estão em [docs/case](docs/case/README.md): documento de produto, visão de escala, registro de IA, pitch de 8 slides, roteiro de demonstração, Q&A, respostas às oito questões com evidências, arquitetura, checklist e scorecard indicativo. Mapa do código e dos entregáveis: [docs/management/MAPA_ENTREGAVEIS_E_DOCUMENTACAO.md](docs/management/MAPA_ENTREGAVEIS_E_DOCUMENTACAO.md).
 
 ## Release 2026-12-15 — orientação financeira, risco explicável e contingência BCB
 - Financeiro ampliado com saúde financeira demonstrativa, projeção de caixa em cenários de 30 dias, recebíveis por cliente, cobertura de obrigações e prioridades.
