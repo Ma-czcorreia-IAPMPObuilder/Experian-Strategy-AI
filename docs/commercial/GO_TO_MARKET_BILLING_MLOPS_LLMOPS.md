@@ -2,7 +2,7 @@
 
 **Versão:** 1.0 · **Data:** 18/12/2026 · **Status:** proposta para aprovação de Produto, Pricing, Comercial, Finanças, Fiscal/Jurídico, Segurança, Dados e Tecnologia.
 
-> **Contexto de comercialização:** o Experian Strategy AI será um produto comercial da Serasa Experian, vendido a micro e pequenas empresas no ecossistema PME. A Serasa Experian será responsável pela comercialização e faturamento; a PME é cliente e usuária. Este documento define a estratégia-alvo e os controles para validação, venda, faturamento, consumo, margem e escala. Preços, limites, tributos, meios de pagamento e sistemas corporativos precisam de decisão formal; nenhum preço é ativado por este protótipo.
+> **Contexto de comercialização:** o modelo de venda é B2B2SMB: o Experian Strategy AI será um produto comercial da Serasa Experian, vendido a micro e pequenas empresas no ecossistema PME. A Serasa Experian será responsável pela comercialização e faturamento; a PME é cliente e usuária. Este documento define a estratégia-alvo e os controles para validação, venda, faturamento, consumo, margem e escala. Preços, limites, tributos, meios de pagamento e sistemas corporativos precisam de decisão formal; nenhum preço é ativado por este protótipo.
 
 ## 1. Tese comercial e posicionamento
 
@@ -185,7 +185,7 @@ O ledger deve ser imutável/append-only do ponto de vista da aplicação. Dedupl
 - volume de tarefas por tipo/status; sucesso, erro e falha;
 - input/output/cached/reasoning tokens reportados, chamadas LLM, tool calls, retries, cache hit;
 - custo em BRL e moeda de origem por provider/model/versão/tarefa/tenant;
-- custo por sessão, TQX e tarefa bem-sucedida;
+- custo por sessão, TQX e tarefa bem-sucedida (Cost per Successful TQX);
 - armazenamento, logs, tracing, egress, APIs externas, dados e mensagens;
 - p50/p95/p99, time-to-first-token, timeout, throughput, disponibilidade;
 - utilização de franquia e alertas de 50/80/100%;
