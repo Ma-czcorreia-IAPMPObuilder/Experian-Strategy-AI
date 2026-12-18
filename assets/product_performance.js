@@ -128,7 +128,7 @@ function renderProductPerformance(){
  const selected=PM_PERF_TABS.find(x=>x.id===pmPerfTab)||PM_PERF_TABS[0];
  let body=pmPerfTab==="okrs"?pmPerfOkrs():pmPerfTab==="dictionary"?pmPerfDictionary():pmPerfTab==="lifecycle"?pmPerfLifecycle():pmPerfTab==="experiments"?pmPerfExperiments():pmPerfTab==="commercial"?pmPerfCommercial():pmPerfTab==="opsai"?pmPerfOpsAI():pmPerfExecutive();
  return '<div class="topline"><div><h1>Gestão & Performance</h1><span class="small">Product Manager IA Tech Specialist · Tech Lead · Builder</span></div>'+pmPerfStatus(selected.label,"proposal")+'</div>'+pmPerfTabs()+'<div id="pmPerfContent">'+body+'</div>'+
- '<p class="small pm-perf-foot">Documento vivo de gestão · versão proposta · indicadores reais dependem de instrumentação, piloto, fonte financeira reconciliada e validação das áreas responsáveis.</p>';
+ '<p class="small pm-perf-foot">Documento vivo de gestão · metas e modelo comercial são hipóteses a validar; faturamento, telemetria real e billing dependem de backend, integração corporativa e aprovação Financeira/Jurídica.</p>';
 }
 function bindProductPerformance(){
  document.querySelectorAll("[data-pmperf-tab]").forEach(btn=>btn.addEventListener("click",()=>{pmPerfTab=btn.dataset.pmperfTab;render();}));
@@ -139,6 +139,8 @@ function bindProductPerformance(){
   const target=document.getElementById("pmPerfKpiRows");if(target)target.innerHTML=pmPerfKpiRows(rows);
  };
  search?.addEventListener("input",apply);area?.addEventListener("change",apply);status?.addEventListener("change",apply);
+ ["price","accounts","llm","data","infra","fixed","cac"].forEach(id=>document.getElementById("pmPerfUnit_"+id)?.addEventListener("input",pmPerfUnitEconomics));
+ pmPerfUnitEconomics();
 }
 
 
