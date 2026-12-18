@@ -21,7 +21,9 @@
 - Benchmark atual reconhece o agente de IA do Serasa Recupera (03/12/2026) e o app Serasa Empresas/Descomplica (15/12/2026); o posicionamento do X passa a ser hipótese de orquestração complementar, não de substituição.
 - Tela Inicial evoluída com KPIs, composição da carteira, aging, caixa, risco, planos e atalhos para detalhe.
 - Aba Gestão & Performance com OKRs, dicionário de KPIs, Go Live, rollout, sustentação e experimentos.
-- Documentação e pacote versionado incluem benchmark, dataset, fonte e materiais de banca.
+- Aba Comercial & Billing e MLOps & LLMOps com B2B2SMB Serasa→PME, pricing como hipótese, TQX, billing/ledger/invoice como arquitetura-alvo, unit economics, RevOps, custos por tenant, observabilidade, qualidade e governança.
+- O protótipo não cobra clientes, não tem ledger/invoice/PSP/ERP conectado nem medição multi-tenant real; implantação comercial depende dos gates corporativos Financeiro/Fiscal/Jurídico/Segurança.
+- Documentação e pacote versionado incluem benchmark, dataset, fonte, plano comercial e materiais de banca.
 
 ## Riscos e críticas que a banca pode levantar
 1. A amostra é sintética; não comprova comportamento de PMEs reais.
