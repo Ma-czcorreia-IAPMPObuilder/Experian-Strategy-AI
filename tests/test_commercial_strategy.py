@@ -24,13 +24,14 @@ class CommercialProductTests(unittest.TestCase):
         self.assertIn("usage ledger", DOC)
         self.assertIn("idempotency_key", DOC)
         self.assertIn("invoice preview", DOC.lower())
-        self.assertIn("ledger multi-tenant", JS.lower())
+        self.assertIn("não existe integração de faturamento", DOC.lower())
 
     def test_commercial_unit_economics_calculator_is_local(self):
         self.assertIn("function pmPerfUnitEconomics()", JS)
         self.assertIn("Gross Margin", DOC)
         self.assertIn("CAC Payback", DOC)
         self.assertIn("não são enviados nem persistidos", JS.lower())
+        self.assertIn("function pmPerfCommercial()", JS)
 
     def test_revenue_and_ai_quality_metrics_are_documented(self):
         for term in ("MRR", "CAC", "GRR", "NRR", "Billing Accuracy", "Revenue Leakage", "Cost per Successful TQX"):
