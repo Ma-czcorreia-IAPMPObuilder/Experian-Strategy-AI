@@ -126,7 +126,7 @@ function renderDashboard(){
   const body=homeDashConfig.order.filter(id=>homeDashConfig.visible[id]).map(id=>widgets[id]).join("");
   const heroHeadline=coverage<1
     ?"Atenção: o caixa demonstrativo cobre "+coverage.toFixed(2).replace(".",",")+"x das obrigações de curto prazo. Revise os recebimentos previstos e o cenário conservador."
-    ?:"A carteira contém "+overdueRows.length+" títulos vencidos. Priorize por valor, atraso, contestação e contexto antes de qualquer contato.";
+    :"A carteira contém "+overdueRows.length+" títulos vencidos. Priorize por valor, atraso, contestação e contexto antes de qualquer contato.";
   const kpis=
     '<section class="hd-kpi-strip">'+
     '<div class="hd-stat"><small>PMEs na amostra</small><strong>'+portfolio.length+'</strong><em>100% sintéticas</em></div>'+
