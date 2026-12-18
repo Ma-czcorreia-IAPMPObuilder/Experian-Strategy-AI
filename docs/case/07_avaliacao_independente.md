@@ -18,7 +18,9 @@
 - 18 recebíveis vencidos (R$ 291.900), seis a vencer (R$ 60.500), total R$ 352.400; somas reconciliáveis.
 - Frontend e APIs leem a mesma fonte; risco, aging, caixa, ranking, Insights e planos derivam dela.
 - Estratégia de cobrança distingue contestação, atraso e vencimento futuro e filtra canais autorizados/consentidos.
-- Benchmark atual reconhece o agente de IA do Serasa Recupera, anunciado em 03/12/2026, e ajusta o posicionamento do X para uma camada operacional transversal.
+- Benchmark atual reconhece o agente de IA do Serasa Recupera (03/12/2026) e o app Serasa Empresas/Descomplica (15/12/2026); o posicionamento do X passa a ser hipótese de orquestração complementar, não de substituição.
+- Tela Inicial evoluída com KPIs, composição da carteira, aging, caixa, risco, planos e atalhos para detalhe.
+- Aba Gestão & Performance com OKRs, dicionário de KPIs, Go Live, rollout, sustentação e experimentos.
 - Documentação e pacote versionado incluem benchmark, dataset, fonte e materiais de banca.
 
 ## Riscos e críticas que a banca pode levantar
@@ -26,7 +28,7 @@
 2. Score/rating/perfil são fictícios; o índice operacional não é PD, LGD, score de bureau nem modelo calibrado.
 3. Cenários de caixa são premissas determinísticas; +5 p.p. sobre o vencido equivale a R$ 14.595, não uma previsão ou recuperação observada.
 4. Benchmark usa informações públicas de fornecedores, não teste prático, preço total, precisão ou satisfação de cliente.
-5. Serasa Experian já anunciou agente no Serasa Recupera com recomendação de cobrança amigável ou negativação. “IA recomenda cobrança” não é diferencial suficiente.
+5. Serasa Experian já anunciou o agente do Serasa Recupera (03/12/2026) e o app Serasa Empresas com Descomplica/IA de caixa e cobrança (15/12/2026). “IA recomenda cobrança” ou “dashboard financeiro” não é diferencial suficiente.
 6. O X ainda não conecta ERP, CRM, bureau ou pagamentos reais.
 7. CSV adicional fica no navegador e separado da fonte financeira principal.
 8. E2E visual, uso em dispositivo móvel e voz física precisam de homologação.
@@ -39,6 +41,11 @@
 - Fazer 5–10 entrevistas, baseline e piloto controlado com PMEs autorizadas.
 - Medir resultado conciliado, tempo até ação, aprovação/rejeição, reclamações e opt-out.
 - Planejar integração ERP/bureau autorizada, tenant, RBAC, auditoria e governança LGPD.
+
+## Atualização desta branch — 18/12/2026
+- Cockpit executivo redesenhado com quatro KPIs, composição vencido/a vencer, aging, cenários de caixa, risco operacional, decisões e planos; cada bloco mantém CTA para páginas de detalhe.
+- Nova aba Gestão & Performance e documentação integrada.
+- A conclusão de PR/Preview, CI e E2E precisa ser atualizada com os resultados da HEAD desta branch; não inferir a partir da main.
 
 ## Recomendação
 Evoluir para piloto controlado e complementaridade com sistemas de bureau/ERP/cobrança. Não ampliar autonomia nem alegar superioridade competitiva sem teste comparativo e resultado medido. Manter a nota de 92/100 como potencial autoavaliado, não como validação da banca.
