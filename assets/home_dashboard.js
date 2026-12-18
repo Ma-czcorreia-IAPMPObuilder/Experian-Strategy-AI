@@ -69,8 +69,8 @@ function renderDashboard(){
   const pendingPlans=plans.filter(p=>!/aprovad|rejeitad|conclu|encerrad/i.test(p.status||""));
   const approvedPlans=plans.filter(p=>/aprovad/i.test(p.status||""));
   const rejectedPlans=plans.filter(p=>/rejeitad/i.test(p.status||""));
-  const openActions=plans.reduce((n,p)=>n+(Array.isArray(p.actions)?p.actions.filter(a=>!/conclu|feito|cancelado/i.test(a.status||"")).length:0),0);
-  const pendingInsights=(Array.isArray(insightRecommendations)?insightRecommendations:[]).filter(x=>/aguardando|revisão|pendente/i.test(x.status||""));
+  const openActions=actionPlans.reduce((n,p)=>n+(Array.isArray(p.actions)?p.actions.filter(a=>!/conclu|feito|cancelado/i.test(a.status||"")).length:0),0);
+  const pendingInsights=insightRecommendations.filter(x=>/aguardando|revisão|pendente/i.test(x.status||""));
   const disputes=portfolio.filter(r=>r.dispute);
   const scenarios=[
     {name:"Conservador",value:snap.openingCash+current*.72+overdue*.15-snap.operatingOutflows*1.08,caption:"72% vincendos · 15% vencidos"},
@@ -91,10 +91,11 @@ function renderDashboard(){
       '<div class="hd-stacked"><span style="width:'+overdueShare.toFixed(1)+'%"></span><i style="width:'+(100-overdueShare).toFixed(1)+'%"></i></div>'+
       '<div class="hd-legend"><span><i class="overdue"></i> Vencidos '+fmtPct(overdueShare)+'</span><span><i class="current"></i> A vencer '+fmtPct(100-overdueShare)+'</span></div>'+
       '<div class="hd-subtitle">Envelhecimento dos vencidos</div>'+aging.map(x=>'<div class="hd-aging-row"><span>'+x.label+' <small>('+x.count+')</small></span>'+bar(x.value,Math.max(1,overdue))+'<b>'+money(x.value)+'</b></div>').join("")+
+      '<div class="hd-subtitle">Concentração por setor · carteira completa</div>'+sectors.map(([sector,value])=>'<div class="hd-aging-row"><span>'+esc(sector)+'</span>'+bar(value,maxSector,"proposed")+'<b>'+money(value)+'</b></div>').join("")+
       '<p class="small">'+overdueRows.length+' títulos vencidos · '+currentRows.length+' a vencer. A amostra não representa uma carteira real.</p>',
       "receivables","Explorar recebíveis"),
     risk:homeDashWidget("risk","Risco operacional","Sinais explicáveis · não é score de crédito",
-      topRisk.map((x,i)=>'<div class="hd-risk-row"><div class="hd-risk-index">'+(i+1)+'</div><div class="hd-risk-main"><b>'+esc(x.item.client)+'</b><small>'+esc(x.signal.level)+' · '+(x.item.dispute?"contestação aberta":portfolioTimingLabel(x.item))+'</small>'+bar(x.signal.score,100,x.signal.score>=70?"risk-high":"")+'</div><strong>'+x.signal.score+'/100</strong></div>').join("")+
+      topRisk.map(({item:r,signal},i)=>'<div class="hd-risk-row"><div class="hd-risk-index">'+(i+1)+'</div><div class="hd-risk-main"><b>'+esc(r.client)+'</b><small>'+esc(signal.level)+' · '+(r.dispute?"contestação aberta":portfolioTimingLabel(r))+'</small>'+bar(signal.score,100,signal.score>=70?"risk-high":"")+'</div><strong>'+signal.score+'/100</strong></div>').join("")+
       '<div class="hd-note">'+disputes.length+' caso(s) com contestação: conciliar evidências antes de retomar cobrança.</div>',
       "risk","Abrir Análises de Riscos"),
     credit:homeDashWidget("credit","Crédito e endividamento",coverage<1?"Cobertura abaixo de 1x":"Cobertura de caixa",
@@ -116,7 +117,7 @@ function renderDashboard(){
     integrations:homeDashWidget("integrations","Integrações e disponibilidade","Verificação sob demanda",
       '<div class="hd-integration"><span>Backend / agente</span><b>'+esc(statusLabel)+'</b></div><div class="hd-integration"><span>Banco Central / SGS 432</span><b>'+esc(bcbLabel)+'</b></div>'+
       '<p class="small">BrasilAPI é teste público de conectividade. SGS é contexto macroeconômico; a taxa não é usada como score ou previsão.</p>',
-      "integrations","Verificar integrações"),
+      "integrations","Ver integrações"),
     metrics:homeDashWidget("metrics","Indicadores e governança","Demonstração · sem telemetria de clientes",
       '<div class="hd-kpi-pair"><div><small>Dados de clientes reais</small><strong>0</strong></div><div><small>Ações externas</small><strong class="good">0</strong></div></div>'+
       '<p>O piloto deve instrumentar ativação, tempo até primeira ação, aprovação, resultado conciliado, NPS/CSAT, custo por tarefa e reclamações.</p>'+
