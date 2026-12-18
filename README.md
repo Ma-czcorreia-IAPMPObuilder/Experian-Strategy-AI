@@ -81,9 +81,15 @@ O simulador recomenda canal, cadência e custo por título. Score de pagamento, 
 - Avatar 2D principal da interface: `assets/avatar_x/Avatar_X_2D_Principal.png`. O avatar 3D e os estados específicos da animação são preservados.
 
 
-## Gestão & Performance
+## Gestão & Performance, Comercial e Operações de IA
 
-A aplicação inclui a aba **Gestão & Performance**, com visão executiva, OKRs trimestrais propostos, dicionário de KPIs/fórmulas/owners, ciclo POC → MVP → piloto → rollout → sustentação, gates Go Live e desenho de experimentos. Consulte [docs/management](docs/management/README.md). Os indicadores sem telemetria aparecem como “A medir”; metas são propostas, não resultados.
+A aplicação inclui a aba **Gestão & Performance**, com visão executiva, OKRs trimestrais propostos, dicionário de KPIs/fórmulas/owners, ciclo POC → MVP → piloto → rollout → sustentação, gates Go Live e experimentos. As novas seções **Comercial & Billing** e **MLOps & LLMOps** descrevem o modelo de venda do X pela Serasa Experian para PMEs, packaging, pricing como hipótese, funil, bilhetagem TQX, assinatura + franquia, billing/faturamento, cancelamento, unit economics, observabilidade, FinOps e governança de modelos/agentes. Consulte [docs/management](docs/management/README.md) e [Plano Comercial, Billing, MLOps e LLMOps](docs/commercial/GO_TO_MARKET_BILLING_MLOPS_LLMOPS.md).
+
+**Limite desta release:** a aba é blueprint comercial/operacional e simulador local de unit economics. O protótipo não registra consumo real por tenant, não possui usage ledger multi-tenant, não emite invoice, não integra gateway/ERP/PSP, não cobra clientes nem cancela contratos. Essas integrações são gates de produto empresarial e dependem de sistemas corporativos homologados e aprovação Financeira/Fiscal/Jurídica/Segurança. Indicadores sem telemetria aparecem como “A medir”; preços e metas são hipóteses, não tabela oficial nem resultados.
+
+## Contexto comercial — produto Serasa Experian para PMEs
+
+O Agente X é proposto como oferta do catálogo PME da Serasa Experian, preferencialmente integrada ao ecossistema Serasa Empresas e complementar a Descomplica/Serasa Recupera. O modelo comercial deverá ser validado com o Product Line Owner para evitar duplicidade ou canibalização. A estratégia proposta é assinatura por CNPJ + franquia de tarefas qualificadas + créditos pré-pagos e excedente somente com opt-in/teto. Nenhum preço do X foi aprovado; preços públicos dos planos atuais Serasa são apenas referência competitiva interna.
 
 ## Case para avaliação
 
