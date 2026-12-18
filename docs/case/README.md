@@ -25,6 +25,7 @@ Este diretório reúne os materiais para avaliação do desafio PM Tech Speciali
 - Sistema de Gestão & Performance: docs/management/GESTAO_E_PERFORMANCE_PM_IA_TECH.md
 - Mapa de entregáveis e documentação: docs/management/MAPA_ENTREGAVEIS_E_DOCUMENTACAO.md
 - Aba interativa Gestão & Performance: assets/product_performance.js
+- Plano Comercial, Monetização, Billing, MLOps e LLMOps: docs/commercial/GO_TO_MARKET_BILLING_MLOPS_LLMOPS.md
 
 ## Entrega e anexos
 - Pitch fornecido: Experian_Strategy_AI_Pitch_Final_2026.pptx (oito páginas, com speaker notes).
@@ -38,6 +39,8 @@ Este diretório reúne os materiais para avaliação do desafio PM Tech Speciali
 - X prepara análise, simulação, mensagem e plano; não envia WhatsApp/e-mail/SMS, não faz pagamentos nem altera cadastros.
 - Importação CSV e ERP PME Demo são locais e demonstrativos; não são conectores corporativos reais.
 - Qualquer ação externa futura exige integração autorizada, base legal, consentimento aplicável e aprovação humana (HITL).
+- A Serasa Experian é a vendedora/faturadora proposta; a PME é o cliente. Não há preço do X aprovado nem cobrança ativa nesta demonstração. Billing real exige catálogo, entitlements, metering multi-tenant, ledger, rating, invoice, PSP/ERP e homologação Financeira/Fiscal/Jurídica/Segurança.
+- O simulador de unit economics e a aba Comercial & Billing são locais e não transmitem dados nem persistem cenários.
 
 ## Como executar
 A aplicação e as funções serverless estão na raiz do repositório. Siga o README principal. O diretório raiz de deploy Vercel é o próprio repositório.
