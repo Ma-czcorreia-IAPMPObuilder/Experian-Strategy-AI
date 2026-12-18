@@ -114,10 +114,16 @@ Os binários enviados estão incorporados ao pacote ZIP desta entrega local. Ele
 - Estado de produção: Vercel deployment e monitoramento; status READY não equivale a teste E2E.
 - Evidência de execução real do agente: POST autorizado com resposta e modo openai-responses-tool-calling; CI com mocks não prova isso.
 
-## 6. Ambientes e política de release
+## 6. Ambientes e política de release — estado em 18/12/2026
 
 - Branch de implementação: feat/executive-dashboard-product-performance-20261218.
-- Base: main.
-- Vercel Root Directory documentado pelo repositório: ponto (raiz). A configuração informada no pedido mencionou simulador_local, mas essa pasta não existe na branch consultada; não alterar o root sem validação explícita da estrutura e do projeto.
-- Preview primeiro; produção apenas após aprovação explícita do Product Owner.
-- URL de produção existente: https://experian-strategy-ai.vercel.app/
+- Pull Request #15: MERGED em 18/12/2026 por squash.
+- Main commit de produção: 04426781a0e40f27a632b4c7a08483899f8864f7.
+- Vercel Root Directory: . (raiz do repositório); a pasta simulador_local não existe na estrutura efetiva.
+- Preview validado: https://experian-strategy-dj7ut7ne3-ma-czcorreia-iapmpo-builder.vercel.app (HEAD da branch antes do merge).
+- Produção: https://experian-strategy-ai.vercel.app/
+- Deployment de produção: dpl_AkgpddvqM2ueFBPNpSy1tHT8xdgZ · READY · target production · alias oficial confirmado.
+- GitHub Actions #175/#174 para HEAD 1fa509c: SUCCESS; 88 testes Python, py_compile, JS checks, build e upload do pacote.
+- A release de produto/interface e os blueprints comerciais foram promovidos. Billing real, pagamentos, dunning, cancelamento integrado e ações externas continuam desativados e exigem gates corporativos e nova aprovação.
+- Para releases futuras, manter Preview → testes → revisão do Product Owner → promoção explícita para produção.
+- Validações ainda pendentes: E2E browser/interação, POST conversacional real com LLM autorizado, integração multi-tenant, ledger e billing homologados. READY não equivale a homologação dessas capacidades.
