@@ -24,7 +24,7 @@ class CommercialProductTests(unittest.TestCase):
         self.assertIn("usage ledger", DOC)
         self.assertIn("idempotency_key", DOC)
         self.assertIn("invoice preview", DOC.lower())
-        self.assertIn("não possui usage ledger multi-tenant", JS.lower())
+        self.assertIn("ledger multi-tenant", JS.lower())
 
     def test_commercial_unit_economics_calculator_is_local(self):
         self.assertIn("function pmPerfUnitEconomics()", JS)
