@@ -44,68 +44,107 @@ function renderDashboardSettings(){
 }
 function renderDashboard(){
   const snap=financeSnapshot();
-  const coverage=snap.openingCash/snap.shortTermPayables;
-  const overduePct=snap.overdue/snap.totalReceivables*100;
+  const total=Math.max(1,snap.totalReceivables);
+  const overdueRows=portfolio.filter(r=>r.days>0);
+  const currentRows=portfolio.filter(r=>r.days===0);
+  const overdue=overdueRows.reduce((sum,r)=>sum+r.amount,0);
+  const current=currentRows.reduce((sum,r)=>sum+r.amount,0);
+  const overdueShare=overdue/total*100;
+  const coverage=snap.shortTermPayables>0?snap.openingCash/snap.shortTermPayables:0;
+  const pct=(value,base)=>base>0?Math.max(0,Math.min(100,value/base*100)):0;
+  const fmtPct=value=>Number(value||0).toFixed(1).replace(".",",")+"%";
+  const bar=(value,max,kind="")=>'<div class="hd-bar '+kind+'"><span style="width:'+pct(value,max).toFixed(1)+'%"></span></div>';
+  const aging=[
+    {label:"1–15 dias",rows:overdueRows.filter(r=>r.days<=15)},
+    {label:"16–30 dias",rows:overdueRows.filter(r=>r.days>15&&r.days<=30)},
+    {label:"31+ dias",rows:overdueRows.filter(r=>r.days>30)}
+  ].map(x=>({label:x.label,count:x.rows.length,value:x.rows.reduce((s,r)=>s+r.amount,0)}));
+  const sectorTotals={};
+  portfolio.forEach(r=>{const key=r.sector||"Outros";sectorTotals[key]=(sectorTotals[key]||0)+r.amount;});
+  const sectors=Object.entries(sectorTotals).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const maxSector=Math.max(1,...sectors.map(x=>x[1]));
   const ranked=portfolio.map(r=>({item:r,signal:riskSignal(r)})).sort((a,b)=>b.signal.score-a.signal.score);
-  const topClients=portfolio.slice().sort((a,b)=>b.amount-a.amount).slice(0,3);
-  const top=topClients[0],risk=ranked[0];
-  const actionCount=actionPlans.reduce((n,p)=>n+(p.actions||[]).filter(a=>!/conclu|feito|cancelado/i.test(a.status||"")).length,0);
-  const pending=insightRecommendations.filter(x=>/aguardando|revisão|pendente/i.test(x.status||""));
-  const plans=actionPlans.slice().sort((a,b)=>({Crítica:0,Alta:1,Média:2,Baixa:3}[a.priority]??4)-({Crítica:0,Alta:1,Média:2,Baixa:3}[b.priority]??4));
+  const topRisk=ranked.slice(0,4);
+  const plans=Array.isArray(actionPlans)?actionPlans:[];
+  const pendingPlans=plans.filter(p=>!/aprovad|rejeitad|conclu|encerrad/i.test(p.status||""));
+  const approvedPlans=plans.filter(p=>/aprovad/i.test(p.status||""));
+  const rejectedPlans=plans.filter(p=>/rejeitad/i.test(p.status||""));
+  const openActions=plans.reduce((n,p)=>n+(Array.isArray(p.actions)?p.actions.filter(a=>!/conclu|feito|cancelado/i.test(a.status||"")).length:0),0);
+  const pendingInsights=(Array.isArray(insightRecommendations)?insightRecommendations:[]).filter(x=>/aguardando|revisão|pendente/i.test(x.status||""));
+  const disputes=portfolio.filter(r=>r.dispute);
+  const scenarios=[
+    {name:"Conservador",value:snap.openingCash+current*.72+overdue*.15-snap.operatingOutflows*1.08,caption:"72% vincendos · 15% vencidos"},
+    {name:"Base",value:snap.openingCash+current*.90+overdue*.35-snap.operatingOutflows,caption:"90% vincendos · 35% vencidos"},
+    {name:"Favorável",value:snap.openingCash+current*.97+overdue*.55-snap.operatingOutflows*.96,caption:"97% vincendos · 55% vencidos"}
+  ];
+  const maxScenario=Math.max(1,...scenarios.map(x=>Math.abs(x.value)));
+  const statusLabel=homeDashRuntime.checked?homeDashRuntime.health:"Ainda não verificado";
+  const bcbLabel=homeDashRuntime.checked?homeDashRuntime.bcb:"Ainda não verificado";
   const widgets={
-    cash:homeDashWidget("cash","Saúde do caixa",coverage<1?"Atenção":"Acompanhar",
-      '<div class="home-dash-pair"><div><small>Caixa inicial</small><strong>'+money(snap.openingCash)+'</strong></div><div><small>Cobertura de obrigações</small><strong class="'+(coverage<1?"bad":"good")+'">'+coverage.toFixed(2).replace(".",",")+'x</strong></div></div>'+
-      '<p>A cobertura considera compromissos dos próximos 15 dias. Recebíveis vencidos representam '+overduePct.toFixed(1).replace(".",",")+'% da carteira total.</p>'+
-      '<div class="home-dash-guidance"><b>Orientação:</b> confirme recebimentos, negocie prazos e revise o cenário conservador antes de assumir novas parcelas.</div>',
-      "finance","Analisar fluxo de caixa"),
-    customers:homeDashWidget("customers","Clientes e recebíveis",portfolio.length+" PMEs sintéticas na amostra",
-      '<div class="home-dash-leader"><div><small>Maior exposição vencida</small><b>'+esc(top.client)+'</b></div><strong>'+money(top.amount)+'</strong></div>'+
-      topClients.map(r=>'<div class="list-row"><span>'+esc(r.client)+' · '+esc(portfolioTimingLabel(r))+'</span><b>'+money(r.amount)+'</b></div>').join("")+
-      '<p class="small">Saldo vencido total: '+money(snap.overdue)+'. Dados sintéticos.</p>',
-      "receivables","Ver carteira de clientes"),
-    risk:homeDashWidget("risk","Risco prioritário",risk.signal.level+" · sinal operacional",
-      '<div class="home-dash-leader"><div><small>Cliente para revisar</small><b>'+esc(risk.item.client)+'</b></div><strong>'+risk.signal.score+'/100</strong></div>'+
-      '<p>'+esc(portfolioTimingLabel(risk.item))+' · exposição de '+money(risk.item.amount)+'. Índice operacional demonstrativo, não score ou probabilidade de inadimplência.</p>'+
-      '<div class="home-dash-guidance"><b>Orientação:</b> '+(risk.item.dispute?"validar documentos e resolver a contestação antes de retomar cobrança.":risk.item.days>=21?"validar entrega, aceite e eventuais disputas antes de novo contato.":risk.item.days===0?"acompanhar vencimento e evitar contato antecipado.":"confirmar previsão de pagamento e registrar compromisso de forma consultiva.")+'</div>',
-      "risk","Abrir análise de riscos"),
-    credit:homeDashWidget("credit","Crédito e endividamento","Decisão financeira",
-      '<p>Compare a parcela com o fluxo conservador e avalie CET, IOF, tarifas, seguros, garantias e prazo antes de contratar ou renegociar.</p>'+
-      '<div class="home-dash-guidance"><b>Ponto de atenção:</b> a menor taxa nominal não garante o menor custo total. Preserve uma reserva operacional.</div>',
-      "finance","Comparar cenários de crédito"),
-    actions:homeDashWidget("actions","Planos de ações",actionCount+" ações pendentes",
-      '<div class="home-dash-kpi">'+actionPlans.length+'<small>planos acompanháveis</small></div>'+
-      '<p><b>Plano prioritário:</b> '+esc(plans[0]?plans[0].title:"Nenhum plano cadastrado")+'</p>'+
-      '<p>Revise responsáveis, prazos e valores. Aprovação demonstrativa não executa ações externas.</p>',
-      "plans","Revisar planos"),
-    decisions:homeDashWidget("decisions","Decisões e recomendações",pending.length+" aguardando revisão",
-      '<div class="home-dash-kpi">'+pending.length+'<small>recomendações para revisão humana</small></div>'+
-      '<p><b>Próxima recomendação:</b> '+esc(pending[0]?pending[0].title:"Nenhuma pendente")+'</p>'+
-      '<p>Edite, aprove, rejeite ou solicite contraproposta antes de transformar recomendações em planos.</p>',
+    cash:homeDashWidget("cash","Caixa e cenários","Premissas · 30 dias",
+      '<div class="hd-scenario-list">'+scenarios.map((x,i)=>'<div class="hd-scenario"><div class="hd-scenario-head"><b>'+x.name+'</b><strong class="'+(x.value>=0?"good":"bad")+'">'+money(x.value)+'</strong></div>'+bar(Math.abs(x.value),maxScenario,i===1?"proposed":"")+'<small>'+x.caption+'</small></div>').join("")+'</div>'+
+      '<div class="hd-note"><b>Cobertura imediata:</b> '+coverage.toFixed(2).replace(".",",")+'x · caixa inicial dividido por obrigações de curto prazo.</div>'+
+      '<p class="small">Cenários determinísticos e sintéticos; não são previsão, liquidez observada ou oferta de crédito.</p>',
+      "finance","Abrir Financeiro"),
+    customers:homeDashWidget("customers","Carteira de recebíveis",portfolio.length+" PMEs sintéticas",
+      '<div class="hd-kpi-pair"><div><small>Valor total</small><strong>'+money(total)+'</strong></div><div><small>Em atraso</small><strong class="bad">'+money(overdue)+'</strong></div></div>'+
+      '<div class="hd-stacked"><span style="width:'+overdueShare.toFixed(1)+'%"></span><i style="width:'+(100-overdueShare).toFixed(1)+'%"></i></div>'+
+      '<div class="hd-legend"><span><i class="overdue"></i> Vencidos '+fmtPct(overdueShare)+'</span><span><i class="current"></i> A vencer '+fmtPct(100-overdueShare)+'</span></div>'+
+      '<div class="hd-subtitle">Envelhecimento dos vencidos</div>'+aging.map(x=>'<div class="hd-aging-row"><span>'+x.label+' <small>('+x.count+')</small></span>'+bar(x.value,Math.max(1,overdue))+'<b>'+money(x.value)+'</b></div>').join("")+
+      '<p class="small">'+overdueRows.length+' títulos vencidos · '+currentRows.length+' a vencer. A amostra não representa uma carteira real.</p>',
+      "receivables","Explorar recebíveis"),
+    risk:homeDashWidget("risk","Risco operacional","Sinais explicáveis · não é score de crédito",
+      topRisk.map((x,i)=>'<div class="hd-risk-row"><div class="hd-risk-index">'+(i+1)+'</div><div class="hd-risk-main"><b>'+esc(x.item.client)+'</b><small>'+esc(x.signal.level)+' · '+(x.item.dispute?"contestação aberta":portfolioTimingLabel(x.item))+'</small>'+bar(x.signal.score,100,x.signal.score>=70?"risk-high":"")+'</div><strong>'+x.signal.score+'/100</strong></div>').join("")+
+      '<div class="hd-note">'+disputes.length+' caso(s) com contestação: conciliar evidências antes de retomar cobrança.</div>',
+      "risk","Abrir Análises de Riscos"),
+    credit:homeDashWidget("credit","Crédito e endividamento",coverage<1?"Cobertura abaixo de 1x":"Cobertura de caixa",
+      '<div class="hd-kpi-pair"><div><small>Caixa inicial</small><strong>'+money(snap.openingCash)+'</strong></div><div><small>Obrigações curtas</small><strong>'+money(snap.shortTermPayables)+'</strong></div></div>'+
+      '<div class="hd-coverage"><div><span>Índice de cobertura</span><b class="'+(coverage<1?"bad":"good")+'">'+coverage.toFixed(2).replace(".",",")+'x</b></div>'+bar(Math.min(coverage,1),1,coverage<1?"risk-high":"proposed")+'</div>'+
+      '<p class="small">Compare capacidade de pagamento e custo total antes de assumir compromissos. O simulador não inclui CET, IOF, tarifas ou seguros.</p>',
+      "finance","Comparar cenários financeiros"),
+    actions:homeDashWidget("actions","Planos e execução",plans.length+" planos locais",
+      '<div class="hd-kpi-pair"><div><small>Ações em aberto</small><strong>'+openActions+'</strong></div><div><small>Planos aguardando</small><strong>'+pendingPlans.length+'</strong></div></div>'+
+      '<div class="hd-decision-strip"><span><b>'+approvedPlans.length+'</b><small>Aprovados</small></span><span><b>'+pendingPlans.length+'</b><small>Em revisão</small></span><span><b>'+rejectedPlans.length+'</b><small>Rejeitados</small></span></div>'+
+      '<p><b>Plano prioritário:</b> '+esc(pendingPlans[0]?.title||plans[0]?.title||"Nenhum plano selecionado")+'</p>'+
+      '<p class="small">Aprovações e histórico desta versão são locais; não disparam tarefas ou comunicações externas.</p>',
+      "plans","Gerenciar planos"),
+    decisions:homeDashWidget("decisions","Decisões pendentes",pendingInsights.length+" recomendações para revisão",
+      '<div class="hd-highlight-number">'+pendingInsights.length+'</div>'+
+      '<p><b>Próxima recomendação:</b> '+esc(pendingInsights[0]?.title||"Nenhuma pendente")+'</p>'+
+      '<div class="hd-note">X recomenda e prepara. A pessoa responsável edita, aprova, rejeita ou solicita contraproposta. HITL permanece obrigatório.</div>',
       "chat","Revisar com X"),
-    integrations:homeDashWidget("integrations","Integrações e disponibilidade","Status consultado sob demanda",
-      '<div class="home-dash-status"><span>Backend / agente</span><b id="homeDashHealth">'+esc(homeDashRuntime.health)+'</b></div>'+
-      '<div class="home-dash-status"><span>Banco Central / SGS</span><b id="homeDashBcb">'+esc(homeDashRuntime.bcb)+'</b></div>'+
-      '<p class="small">A SGS oferece contexto macroeconômico. Se estiver indisponível, o sistema não inventa uma taxa.</p>',
-      "integrations","Ver integrações"),
-    metrics:homeDashWidget("metrics","Indicadores e governança","Controle humano",
-      '<div class="home-dash-pair"><div><small>Ações externas executadas</small><strong class="good">0</strong></div><div><small>Revisões pendentes</small><strong>'+(pending.length+actionCount)+'</strong></div></div>'+
-      '<p>Acompanhe adoção, qualidade das recomendações, esforço operacional e guardrails. ROI e resultados são demonstrativos.</p>',
-      "metrics","Abrir métricas")
+    integrations:homeDashWidget("integrations","Integrações e disponibilidade","Verificação sob demanda",
+      '<div class="hd-integration"><span>Backend / agente</span><b>'+esc(statusLabel)+'</b></div><div class="hd-integration"><span>Banco Central / SGS 432</span><b>'+esc(bcbLabel)+'</b></div>'+
+      '<p class="small">BrasilAPI é teste público de conectividade. SGS é contexto macroeconômico; a taxa não é usada como score ou previsão.</p>',
+      "integrations","Verificar integrações"),
+    metrics:homeDashWidget("metrics","Indicadores e governança","Demonstração · sem telemetria de clientes",
+      '<div class="hd-kpi-pair"><div><small>Dados de clientes reais</small><strong>0</strong></div><div><small>Ações externas</small><strong class="good">0</strong></div></div>'+
+      '<p>O piloto deve instrumentar ativação, tempo até primeira ação, aprovação, resultado conciliado, NPS/CSAT, custo por tarefa e reclamações.</p>'+
+      '<div class="hd-note"><b>North Star:</b> carteiras elegíveis com ação aprovada e resultado conciliado na janela.</div>',
+      "performance","Abrir Gestão & Performance")
   };
   const body=homeDashConfig.order.filter(id=>homeDashConfig.visible[id]).map(id=>widgets[id]).join("");
-  const headline=coverage<1?
-    "Atenção ao capital de giro: o caixa demonstrativo cobre "+coverage.toFixed(2).replace(".",",")+"x dos compromissos considerados. Priorize entradas confirmadas e revise o cenário conservador.":
-    actionCount+" ações aguardam acompanhamento. Confira prazos, responsáveis e recebimentos prioritários.";
-  return '<div class="page-hero home-dash-hero"><div><span class="home-dash-overline">PAINEL EXECUTIVO DA PME</span>'+
-    '<h2>Bom dia! Vamos organizar as prioridades do negócio?</h2><p>'+headline+'</p>'+
-    '<div class="actions-row"><button class="btn" data-go="'+(coverage<1?"finance":"plans")+'">'+(coverage<1?"Revisar saúde financeira":"Acompanhar plano prioritário")+'</button>'+
+  const heroHeadline=coverage<1
+    ?"Atenção: o caixa demonstrativo cobre "+coverage.toFixed(2).replace(".",",")+"x das obrigações de curto prazo. Revise os recebimentos previstos e o cenário conservador."
+    ?:"A carteira contém "+overdueRows.length+" títulos vencidos. Priorize por valor, atraso, contestação e contexto antes de qualquer contato.";
+  const kpis=
+    '<section class="hd-kpi-strip">'+
+    '<div class="hd-stat"><small>PMEs na amostra</small><strong>'+portfolio.length+'</strong><em>100% sintéticas</em></div>'+
+    '<div class="hd-stat"><small>Recebíveis totais</small><strong>'+money(total)+'</strong><em>'+currentRows.length+' títulos a vencer</em></div>'+
+    '<div class="hd-stat attention"><small>Exposição vencida</small><strong>'+money(overdue)+'</strong><em>'+fmtPct(overdueShare)+' da carteira</em></div>'+
+    '<div class="hd-stat"><small>Decisões pendentes</small><strong>'+(pendingPlans.length+pendingInsights.length)+'</strong><em>'+openActions+' ações em acompanhamento</em></div>'+
+    '</section>';
+  return '<div class="page-hero home-dash-hero"><div><span class="home-dash-overline">EXPERIAN STRATEGY AI · COCKPIT EXECUTIVO</span>'+
+    '<h2>Da carteira à decisão, com X.</h2><p>'+heroHeadline+'</p>'+
+    '<div class="actions-row"><button class="btn" data-go="'+(coverage<1?"finance":"receivables")+'">'+(coverage<1?"Revisar saúde financeira":"Priorizar recebíveis")+'</button>'+
     '<button class="btn secondary home-dash-hero-secondary" data-go="chat">Conversar com X</button></div></div>'+
     '<img src="/assets/avatar_x/Avatar_X_2D_Principal.png" alt="Agente X"></div>'+
-    '<div class="home-dash-toolbar"><div><b>Visão de hoje</b><span id="homeDashUpdatedAt" class="small">Indicadores calculados a partir da amostra demonstrativa.</span></div>'+
-    '<div class="actions-row"><button class="btn secondary" id="homeDashToggle">⚙ Personalizar painéis</button><button class="btn" id="homeDashRefresh">↻ Atualizar indicadores</button></div></div>'+
+    kpis+
+    '<div class="home-dash-toolbar"><div><b>Leitura executiva da carteira</b><span id="homeDashUpdatedAt" class="small">Indicadores calculados da fonte sintética compartilhada.</span></div>'+
+    '<div class="actions-row"><button class="btn secondary" id="homeDashToggle">⚙ Personalizar painéis</button><button class="btn" id="homeDashRefresh">↻ Atualizar integrações</button></div></div>'+
     renderDashboardSettings()+
     '<div class="home-dash-grid">'+(body||'<div class="card">Todos os painéis estão ocultos. Use Personalizar painéis para restaurar os indicadores.</div>')+'</div>'+
-    '<p class="small">Dados sintéticos. Recomendações apoiam a análise; decisões financeiras e de crédito permanecem sob responsabilidade humana. Preferências salvas somente neste navegador.</p>';
+    '<div class="hd-footer-note">Fonte: data/demo_portfolio.json · versão '+esc(portfolioMetadata?.version||"demo")+'. Todos os valores são sintéticos. Indicadores de adoção, receita, NPS, churn e ROI aguardam telemetria e piloto real.</div>';
 }
 function bindHomeDashboard(){
   const toggle=document.getElementById("homeDashToggle");
