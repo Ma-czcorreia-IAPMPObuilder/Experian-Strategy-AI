@@ -1,3 +1,13 @@
+## 2026-12-18 — comercialização Serasa PME, billing, Revenue Ops, MLOps e LLMOps
+- Explicitado o modelo B2B2SMB: Serasa Experian comercializa/contrata/fatura; PME é o cliente e usuário por CNPJ/tenant.
+- Nova aba Gestão & Performance: Comercial & Billing e MLOps & LLMOps, com ICP, canal, packaging, assinatura + franquia TQX, créditos pré-pagos, overage opt-in, funil, faturamento, cancelamento e expansion.
+- Adicionado simulador local de unit economics (MRR, ARR run-rate, COGS, gross margin, contribution e CAC payback), sem persistência ou envio.
+- Ampliado o dicionário de KPIs com MRR, gross margin, attach rate, billing accuracy, revenue leakage, metering reconciliation gap, CAC payback, logo churn, NRR e cost per successful TQX.
+- Documentado plano de billing: catálogo/entitlements, metering server-side, ledger append-only/idempotente, rating, invoice preview, ERP/fiscal/PSP, conciliação, dunning, disputa, refund e cancelamento.
+- Documentados MLOps/LLMOps: registries, eval sets, traces, OpenTelemetry GenAI, budgets, roteamento, fallback, canary/rollback, drift, qualidade e alertas FinOps.
+- Reforçados gates: não faturar clientes a partir do protótipo; billing real depende de integração corporativa homologada e aprovação Financeira, Pricing, Fiscal/Jurídico, Security/Privacy e Tecnologia.
+- Referências atualizadas de Serasa Empresas/planos, Asaas, AWS SaaS Lens, OpenTelemetry, MLflow e Receita Federal; valores de planos existentes não são apresentados como preço do X.
+
 ## 2026-12-16 — Guardrails HITL e simplificação da página de Riscos
 - Removido o cabeçalho genérico redundante da página Análises de Riscos; permanece o painel específico “Risco por cliente: sinais, impacto e mitigação” com o avatar X.
 - Substituída a navegação Métricas PM por Guardrails HITL.

@@ -49,6 +49,9 @@ jobs:
       - name: Check HITL governance JavaScript
         run: node --check assets/hitl_guardrails.js
 
+      - name: Check Product Performance dashboard JavaScript
+        run: node --check assets/product_performance.js
+
       - name: Check inline JavaScript
         run: |
           python - <<'PY'

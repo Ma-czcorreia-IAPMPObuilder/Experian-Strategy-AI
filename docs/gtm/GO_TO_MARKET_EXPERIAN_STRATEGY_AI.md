@@ -39,3 +39,18 @@ Não prometer recuperação, redução de inadimplência ou ROI sem piloto medid
 O benchmark em docs/benchmark/BENCHMARK_MERCADO_PME_2026-12.md identifica players em três categorias: bureaus/risco (Serasa Experian, SPC Brasil, Equifax BoaVista e Quod), ERP/gestão financeira (Conta Azul, Omie e Nibo) e cobrança/pagamento (Asaas). O agente de IA do Serasa Recupera anunciado em 03/12/2026 recomenda cobrança amigável ou negativação a partir de Score e dados de dívida; portanto, o X não deve se posicionar apenas como “IA que recomenda cobrança”.
 
 Hipótese de posicionamento: X atua como camada de decisão operacional para PME, conectando caixa, recebíveis, contexto setorial/persona, contestação, risco interno, cenários e planos supervisionados. A proposta é complementar sistemas de registro, bureau e motor de cobrança. Diferenciação e disposição a pagar ainda dependem de discovery, benchmark prático e piloto; não há evidência de superioridade ou ROI comercial.
+
+
+## Modelo comercial — produto Serasa Experian para PMEs (18/12/2026)
+
+A Serasa Experian é a vendedora/contratante/faturadora proposta e a PME é o cliente pagante e usuário por CNPJ/tenant. A distribuição deve começar pelo ecossistema Serasa Empresas (in-app/self-service e cross-sell), com inside sales para operações mais complexas, inbound e parceiros/embedded somente após homologação. X é hipótese de add-on/bundle complementar a Descomplica e Serasa Recupera; Product Line deve aprovar catálogo e evitar sobreposição/canibalização.
+
+**Packaging a validar:** assinatura mensal por CNPJ + franquia incluída de Tarefas Qualificadas X (TQX) + créditos pré-pagos; excedente pós-pago somente com opt-in e teto. TQX é uma tarefa de valor definida por catálogo e critério de sucesso, não tokens. Não existe preço público aprovado do X. Preços públicos de produtos atuais Serasa são contexto de portfólio, não preço sugerido para o X.
+
+**Revenue Operations:** medir pipeline/lead qualification, trial-to-paid, win rate, sales cycle, attach rate, activation, TTV, ARPA, MRR/ARR, gross/contribution margin, CAC/payback, GRR/NRR, churn voluntário/involuntário, expansão MRR e motivo de cancelamento.
+
+**Fases:** discovery/pricing research → POC de custo e quality → MVP interno com billing sandbox → piloto PME com invoice preview e sem cobrança enquanto não homologado → validação de preço, attach e unit economics → Go/No-Go e rollout gradual → CS/retention/expansion.
+
+**Billing e limites:** metering no backend, idempotency key, ledger append-only, rating/versionamento de preço, invoice preview, integração corporativa fiscal/ERP/PSP, dunning, reconciliação, disputa/refund e cancelamento. Falha de ledger bloqueia cobrança variável. A demonstração não cobra nem gera invoices.
+
+Detalhamento e fontes públicas: docs/commercial/GO_TO_MARKET_BILLING_MLOPS_LLMOPS.md.

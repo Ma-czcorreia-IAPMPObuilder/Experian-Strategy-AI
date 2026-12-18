@@ -130,7 +130,7 @@ def main():
     DIST.mkdir(exist_ok=True)
     package=DIST/"Experian_Strategy_AI_Entregaveis"
     if package.exists(): shutil.rmtree(package)
-    for folder in ["apresentacao","documentacao","referencias_visuais","fonte","dados"]:
+    for folder in ["apresentacao","documentacao","referencias_visuais","fonte","dados","midia"]:
         (package/folder).mkdir(parents=True)
     assets={"logo":to_png("assets/serasa-symbol.webp") or to_png("assets/serasa-symbol.png"),
             "avatar2d":to_png("assets/avatar_x/Avatar_X_2D_Principal.png"),
@@ -142,7 +142,7 @@ def main():
     make_pitch(pitch,assets)
 
     # Human-readable product/case documentation and market benchmark.
-    for rel in ["README.md","CHANGELOG.md","STATUS_E_VALIDACAO.md","docs/case","docs/product","docs/benchmark","docs/gtm","docs/support"]:
+    for rel in ["README.md","CHANGELOG.md","STATUS_E_VALIDACAO.md","docs/case","docs/product","docs/benchmark","docs/gtm","docs/support","docs/management","docs/commercial"]:
         src=ROOT/rel
         if src.exists():
             dst=package/"documentacao"/Path(rel).name
@@ -155,6 +155,11 @@ def main():
         if src.exists():
             dst=package/"fonte"/Path(clean).name
             copy_filtered(src,dst)
+
+    # Keep an attachments folder available for supplied pitch/video assets when checked into docs/case/media.
+    media_src=ROOT/"docs/case/media"
+    if media_src.exists():
+        copy_filtered(media_src,package/"midia")
 
     # Keep the canonical dataset visible as a separately inspectable data deliverable.
     dataset=ROOT/"data/demo_portfolio.json"
@@ -169,7 +174,7 @@ def main():
 
     (package/"README_DO_PACOTE.md").write_text(
         "# Pacote de Entregáveis — Experian Strategy AI\n\n"
-        "Conteúdo: apresentações editáveis e PDFs; documentos do case, produto, benchmark, escala e governança; código-fonte seguro; testes; workflow de CI; dataset canônico de 24 PMEs sintéticas; avatares e referências visuais.\n\n"
+        "Conteúdo: apresentações editáveis e PDFs; documentos do case, produto, benchmark, escala e governança; framework Gestão & Performance; plano comercial, billing, MLOps/LLMOps; mapa de entregáveis; código-fonte seguro; testes; workflow de CI; dataset canônico de 24 PMEs sintéticas; avatares e referências visuais. Arquivos em docs/case/media são copiados para midia/.\n\n"
         "## Execução local\n"
         "Consulte fonte/README.md. O aplicativo é Python serverless + frontend web. Não copie .env real ou segredos para este pacote. Configure variáveis privadas no ambiente local/Vercel.\n\n"
         "## Dataset demonstrativo\n"
