@@ -157,3 +157,24 @@ O workflow `.github/workflows/case-deliverables.yml` executa testes, validação
 A área **Guardrails HITL** substitui a antiga tela de Métricas PM. Ela reúne a linha de base obrigatória de segurança, regras complementares configuráveis, responsáveis principal/substituto, fila de casos, registro de decisão humana e acompanhamento de encerramento com ou sem intervenção humana. Guardrails obrigatórios não podem ser desativados; casos que exigem revisão humana não podem ser encerrados como resolvidos sem ação humana.
 
 O console desta versão é demonstrativo: regras, matriz, casos e eventos são salvos no armazenamento local do navegador e podem ser exportados em JSON. Isso não equivale a RBAC, segregação de funções, trilha imutável, SSO ou workflow corporativo. Nenhuma comunicação, cobrança, pagamento, contratação ou decisão de crédito é executada. Consulte docs/product/GUARDRAILS_HITL_GOVERNANCA.md.
+
+
+
+## Release comercial e operacional — Serasa PME (18/12/2026)
+
+A release foi integrada ao main e publicada em produção. O Agente X passa a apresentar, no produto, o blueprint de comercialização B2B2SMB pela Serasa Experian para PMEs, junto com plano de vendas, packaging, billing, Revenue Operations, MLOps/LLMOps, FinOps, observabilidade de consumo/custos/qualidade e KPIs de retenção/expansão.
+
+**Produção:** https://experian-strategy-ai.vercel.app/  
+**Main commit:** 04426781a0e40f27a632b4c7a08483899f8864f7  
+**PR #15:** https://github.com/Ma-czcorreia-IAPMPObuilder/Experian-Strategy-AI/pull/15 (merged)  
+**Vercel deployment:** dpl_AkgpddvqM2ueFBPNpSy1tHT8xdgZ · READY.
+
+**Importante:** o modelo de preço/franquia do X é hipótese e não está aprovado. A seção Comercial & Billing contém blueprint e simulador local; não implementa faturamento, metering multi-tenant, usage ledger, invoice, PSP/ERP, emissão fiscal, cobrança ou cancelamento real. Nenhuma PME é faturada. A ativação financeira exige homologação e aprovação de Product Line/Pricing, Finanças, Fiscal/Jurídico, Billing Ops, Security/Privacy e Tecnologia. Ações externas permanecem sujeitas a HITL.
+
+Ver:
+- [Plano Comercial, Billing, MLOps e LLMOps](docs/commercial/GO_TO_MARKET_BILLING_MLOPS_LLMOPS.md)
+- [Sistema de Gestão & Performance](docs/management/GESTAO_E_PERFORMANCE_PM_IA_TECH.md)
+- [Mapa de Entregáveis e Documentação](docs/management/MAPA_ENTREGAVEIS_E_DOCUMENTACAO.md)
+- [Checklist de entrega e gates pendentes](docs/case/09_checklist_de_entrega.md)
+
+Evidência técnica da HEAD promovida (antes do squash): GitHub Actions #175/#174, 88 testes Python aprovados, py_compile, JavaScript checks, pacote gerado e upload. Browser E2E e POST conversacional real seguem como gates específicos; status READY confirma deployment, não validação E2E.
