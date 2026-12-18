@@ -45,3 +45,35 @@ Consulte docs/management/GESTAO_E_PERFORMANCE_PM_IA_TECH.md para o dicionário i
 
 ## Eventos a instrumentar no piloto
 onboarding_completed, first_analysis_completed, tool_call_started, tool_call_succeeded, tool_call_failed, insight_presented, insight_edited, insight_approved, insight_rejected, counterproposal_submitted, human_handoff_created, outcome_reconciled.
+
+
+## Métricas comerciais, billing e observabilidade
+
+O produto será comercializado pela Serasa Experian para PMEs no modelo B2B2SMB. A Serasa é vendedora/faturadora; PME é cliente e usuário por CNPJ/tenant. O plano detalhado está em docs/commercial/GO_TO_MARKET_BILLING_MLOPS_LLMOPS.md.
+
+### Receita e expansão
+- MRR/ARR, ARPA, bookings, attach rate, trial-to-paid, win rate, sales cycle.
+- CAC por canal, CAC payback, LTV e contribuição por coorte.
+- Gross margin, contribution margin, custo de suporte e cost-to-serve.
+- GRR, NRR, logo churn, revenue churn, upgrade/downgrade, expansion MRR e reativação.
+- Cancelamentos por motivo, churn voluntário/involuntário e dunning recovery.
+
+### Billing e integridade de receita
+- Usage events recebidos, válidos, faturáveis e deduplicados.
+- TQX consumidas, franquia remanescente, overage autorizado e utilização por plano.
+- Billing Accuracy, Metering Reconciliation Gap, Revenue Leakage, refund/credit rate, chargeback, disputes e invoice timeliness.
+- Reconciliação entre API trace, usage ledger, rating, invoice e pagamento por tenant e período.
+- Uma falha de metering/ledger deve bloquear cobrança variável. Nenhuma cobrança pode ser calculada apenas no frontend ou com base em logs incompletos.
+
+### FinOps e LLMOps
+- Tokens input/output/cache/reasoning reportados pelo provider, requests, tool calls, retries, cache hit, latency p50/p95/p99.
+- Custo por sessão, tenant, TQX e tarefa bem-sucedida; dados, APIs, canais, infraestrutura, observabilidade e suporte.
+- Task Success, groundedness, factuality, tool calling, fallback, override, prompt injection, drift e reclamações.
+- Budgets/quotas por tenant, alertas de franquia, cost anomaly, circuit breaker e rollback.
+
+### Instrumentação futura
+Eventos mínimos propostos: lead_qualified, trial_started, checkout_completed, subscription_activated, onboarding_completed, first_value_completed, task_started, task_succeeded, task_failed, usage_metered, usage_reconciled, invoice_preview_created, invoice_issued, payment_succeeded, payment_failed, refund_issued, subscription_downgraded, subscription_cancelled, renewal_completed, expansion_completed e outcome_reconciled.
+
+Cada evento deve ter tenant pseudonimizado, contrato/plano/versão, timestamp, request/trace, status, unidade, billable flag/reason, versão de rate card e referência de origem. Evitar PII e prompt bruto em métricas/labels. Billing ledger, observability traces e analytics event stream têm finalidades distintas; precisam de reconciliação, controles de acesso e políticas próprias.
+
+**Limite atual:** métricas comerciais reais, billing e consumo por tenant estão A MEDIR. A nova aba comercial possui simulador local, não captura ou fatura consumo real.
