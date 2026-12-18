@@ -12,6 +12,7 @@ Este diretório reúne os materiais para avaliação do desafio PM Tech Speciali
 7. Avaliação independente indicativa — scorecard, ressalvas e gaps; não é nota oficial.
 8. Arquitetura e guardrails — desenho, autonomia em fases e side effects bloqueados.
 9. Checklist de entrega — estado e evidências da release.
+10. Respostas à banca e evidências — oito questões do desafio, sizing transparente, arquitetura, aprendizados, riscos e próximos passos.
 
 ## Documentação consolidada do produto
 - Histórico consolidado dos projetos: docs/product/CONSOLIDATED_PROJECT_HISTORY.md
@@ -21,6 +22,14 @@ Este diretório reúne os materiais para avaliação do desafio PM Tech Speciali
 - Jornada completa do usuário com X: docs/product/JORNADA_COMPLETA_USUARIO_X.md
 - Métricas PM: docs/product/METRICAS_PM_NORTH_STAR_KR_ROI.md
 - One-page executivo em HTML: docs/product/ONE_PAGE_EXECUTIVO.html
+- Sistema de Gestão & Performance: docs/management/GESTAO_E_PERFORMANCE_PM_IA_TECH.md
+- Mapa de entregáveis e documentação: docs/management/MAPA_ENTREGAVEIS_E_DOCUMENTACAO.md
+- Aba interativa Gestão & Performance: assets/product_performance.js
+
+## Entrega e anexos
+- Pitch fornecido: Experian_Strategy_AI_Pitch_Final_2026.pptx (oito páginas, com speaker notes).
+- Vídeo demonstrativo fornecido: experian-strategy-ai-equis.mp4 (31 segundos, 1280×720).
+- Os binários anexados são incluídos no pacote ZIP de entrega local; o histórico Git desta branch preserva o código e a documentação, não os binários enviados nesta conversa.
 
 ## Dados e integridade
 - Carteira, score, rating, perfil, comportamento e custos de cobrança são sintéticos.
