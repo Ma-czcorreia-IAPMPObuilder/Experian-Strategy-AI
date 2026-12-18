@@ -16,7 +16,7 @@ class CommercialProductTests(unittest.TestCase):
     def test_serasa_is_seller_and_sme_is_customer(self):
         self.assertIn("B2B2SMB", DOC)
         self.assertIn("Serasa Experian", DOC)
-        self.assertIn("PME é cliente", DOC)
+        self.assertIn("PME é a cliente", DOC)
         self.assertIn("add-on integrado", DOC)
 
     def test_billing_is_not_enabled_from_demo_frontend(self):
@@ -30,7 +30,7 @@ class CommercialProductTests(unittest.TestCase):
         self.assertIn("function pmPerfUnitEconomics()", JS)
         self.assertIn("Gross Margin", DOC)
         self.assertIn("CAC Payback", DOC)
-        self.assertIn("sem persistência ou transmissão", JS)
+        self.assertIn("não são enviados nem persistidos", JS.lower())
 
     def test_revenue_and_ai_quality_metrics_are_documented(self):
         for term in ("MRR", "CAC", "GRR", "NRR", "Billing Accuracy", "Revenue Leakage", "Cost per Successful TQX"):
