@@ -40,3 +40,20 @@ A amostra tem 24 PMEs fictícias de diferentes portes e setores e diferencia atr
 
 ## Benchmark e estratégia de integração
 O benchmark público cobre Serasa Experian (incluindo Serasa Recupera), SPC Brasil, Equifax BoaVista, Quod, Conta Azul, Omie, Nibo e Asaas. A direção de escala é complementar esses sistemas: ingestão autorizada e auditável em modo somente leitura, resolução de identidade, contexto operacional e recomendação explicável com HITL. Não replicar motor de score nem executar cobrança concorrente sem acordo contratual.
+
+
+## Comercialização, billing e segregação multi-tenant
+O produto será vendido pela Serasa Experian para PMEs no modelo B2B2SMB. A arquitetura alvo precisa incluir tenant/contrato/CNPJ separados, entitlements por SKU, quotas por plano, medição de consumo no servidor, ledger append-only e idempotente, rating versionado, invoice preview e integrações corporativas de faturamento/fiscal/ERP/PSP. O frontend nunca calcula fatura nem mantém credenciais de pagamento.
+
+Uso técnico (tokens, latência, tool calls, storage, API, retries) deve ser medido separadamente da unidade faturável (Tarefa Qualificada X/TQX). O cliente deve compreender franquia, preço unitário, overage, teto, consumo atual e período. Erro, retry duplicado, health check, avaliação interna ou falha de provedor não gera cobrança automática. Falha ou lacuna de metering deve bloquear a cobrança variável até reconciliação.
+
+## MLOps, LLMOps, FinOps e Revenue Operations
+- Versionar datasets/features/modelos/prompts/tools; registrar owner, origem, região, custo e aprovação.
+- Avaliação offline e online por tarefa/risco; factualidade, groundedness, task success, tool calling, drift, viés, prompt injection e reclamações.
+- Tracing correlacionado API → agente → LLM → tool → HITL → outcome → evento de consumo; sem PII/prompt bruto em labels.
+- Custo por tenant/tarefa bem-sucedida e budgets; monitorar tokens, retries, cache, infraestrutura, dados, egress e observabilidade.
+- Billing accuracy, revenue leakage, metering gap, refund/credit rate e conciliação invoice/pagamento.
+- MRR/ARR, attach rate, ARPA, gross margin, CAC payback, churn, GRR/NRR, expansão e cost-to-serve.
+
+O blueprint detalhado e métricas operacionais estão em docs/commercial/GO_TO_MARKET_BILLING_MLOPS_LLMOPS.md. Na release atual, nenhuma integração de billing, ledger multi-tenant ou cobrança está ativa.
+
