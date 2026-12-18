@@ -5,7 +5,9 @@ const PM_PERF_TABS=[
  {id:"okrs",label:"OKRs trimestrais"},
  {id:"dictionary",label:"Dicionário de KPIs"},
  {id:"lifecycle",label:"Go Live & operação"},
- {id:"experiments",label:"GTM & experimentos"}
+ {id:"experiments",label:"GTM & experimentos"},
+ {id:"commercial",label:"Comercial & billing"},
+ {id:"opsai",label:"MLOps & LLMOps"}
 ];
 const PM_PERF_KPIS=[
  {id:"NSM",name:"North Star — resultado conciliado",area:"Valor do cliente",formula:"Carteiras elegíveis com ≥1 ação aprovada e resultado real conciliado na janela ÷ carteiras elegíveis analisadas × 100",owner:"PM + Financeiro/Operações",cadence:"Mensal por coorte",target:"Definir após baseline",status:"A medir",note:"Não contar simulação como resultado real."},
@@ -124,7 +126,7 @@ function pmPerfExperiments(){
 }
 function renderProductPerformance(){
  const selected=PM_PERF_TABS.find(x=>x.id===pmPerfTab)||PM_PERF_TABS[0];
- let body=pmPerfTab==="okrs"?pmPerfOkrs():pmPerfTab==="dictionary"?pmPerfDictionary():pmPerfTab==="lifecycle"?pmPerfLifecycle():pmPerfTab==="experiments"?pmPerfExperiments():pmPerfExecutive();
+ let body=pmPerfTab==="okrs"?pmPerfOkrs():pmPerfTab==="dictionary"?pmPerfDictionary():pmPerfTab==="lifecycle"?pmPerfLifecycle():pmPerfTab==="experiments"?pmPerfExperiments():pmPerfTab==="commercial"?pmPerfCommercial():pmPerfTab==="opsai"?pmPerfOpsAI():pmPerfExecutive();
  return '<div class="topline"><div><h1>Gestão & Performance</h1><span class="small">Product Manager IA Tech Specialist · Tech Lead · Builder</span></div>'+pmPerfStatus(selected.label,"proposal")+'</div>'+pmPerfTabs()+'<div id="pmPerfContent">'+body+'</div>'+
  '<p class="small pm-perf-foot">Documento vivo de gestão · versão proposta · indicadores reais dependem de instrumentação, piloto, fonte financeira reconciliada e validação das áreas responsáveis.</p>';
 }
@@ -137,4 +139,100 @@ function bindProductPerformance(){
   const target=document.getElementById("pmPerfKpiRows");if(target)target.innerHTML=pmPerfKpiRows(rows);
  };
  search?.addEventListener("input",apply);area?.addEventListener("change",apply);status?.addEventListener("change",apply);
+}
+
+
+/* Commercial model, Revenue Operations, billing and FinOps — strategy specification, not live billing */
+function pmPerfCommercial(){
+ const refs=[
+  ["Serasa Empresas · planos mensais públicos","A página pública apresenta Essencial, Controle e Controle Total como planos mensais; valores exibidos no momento da consulta: R$ 130, R$ 323 e R$ 390/mês. São preços de produtos existentes, não tabela de preço do Agente X.","https://empresas.serasaexperian.com.br/planos-pos"],
+  ["Serasa Empresas · pacotes de crédito","A oferta pública combina planos/serviços e pacotes de créditos para consultas avulsas, com validade indicada na página. Referência para testar assinatura + pacote, sem copiar mecânica ou preço automaticamente.","https://empresas.serasaexperian.com.br/pme/melhores-ofertas"],
+  ["Asaas · consumo/transação","Referência externa de billing por uso: preço por serviço/uso e tarifas publicadas conforme evento/serviço contratado. Não é recomendação de fornecedor nem benchmark direto de preço de software.","https://www.asaas.com/precos-e-taxas"]
+ ];
+ const cards=[
+  ["Aquisição","Self-service no app Serasa Empresas; cross-sell contextual na base; inside sales para PMEs de maior complexidade; parcerias/contadores/ERPs quando homologados."],
+  ["Ativação","Onboarding guiado por CNPJ/tenant; importação segura; primeiro insight; primeira ação revisada; integração com sucesso e medição do time-to-value."],
+  ["Retenção","Health score de adoção/valor; onboarding assistido; alertas de baixa utilização; revisão de resultados; suporte e recuperação de conta em risco."],
+  ["Expansão","Mais usuários, entidades/CNPJs, integrações autorizadas, capacidade de análise e módulos avançados; oferecer aumento de plano só com valor percebido."]
+ ];
+ const tiers=[
+  ["Essencial · Start","Entrada no ecossistema e visibilidade básica","Assinatura por CNPJ/mês + franquia incluída de tarefas qualificadas","Limite conservador; jornada de cockpit, análises básicas e histórico curto."],
+  ["Gestão · Plus","Rotina financeira/recebíveis e preparação de planos","Assinatura + franquia média + pacotes pré-pagos adicionais","Mais usuários, relatórios, cenários, maior cota e integrações elegíveis."],
+  ["Avançado · Pro","Operação recorrente com governança e múltiplos fluxos","Assinatura + franquia alta + overage com opt-in","Permissões avançadas, trilha, SLA e integrações/volumes conforme contrato."],
+  ["Corporate / parceiro","Redes, franquias, contabilidades e embedded","Contrato anual/mínimo de consumo + volume negociado","Multi-entidade, SSO/RBAC, suporte dedicado, API e governança empresarial."]
+ ];
+ return '<section class="pm-perf-section"><div class="pm-perf-section-head"><div><h2>Modelo comercial Serasa Experian para PMEs</h2><p class="small">B2B2SMB: Serasa Experian comercializa, fatura e atende; PME é cliente, usuário e titular dos dados. O X deve ser posicionado como add-on/benefício integrado à jornada Serasa Empresas, sujeito a validação de portfólio e pricing.</p></div>'+pmPerfStatus("Modelo proposto · sem contrato","proposal")+'</div>'+
+ '<div class="pm-perf-market-alert"><b>Guardrail de portfólio:</b> Serasa Experian já publica planos mensais Essencial, Controle e Controle Total, além de pacotes de créditos para serviços pontuais. A decisão de go-to-market deve considerar bundling, attach rate e canibalização com Descomplica, Recupera e demais ofertas; não lançar uma tabela paralela sem alinhamento do Product Line Owner. Os valores públicos dos planos existentes não são preço sugerido do X. <a href="https://empresas.serasaexperian.com.br/planos-pos" target="_blank" rel="noopener">Planos pós-pagos</a> · <a href="https://empresas.serasaexperian.com.br/pme/melhores-ofertas" target="_blank" rel="noopener">Ofertas PME</a>.</div>'+
+ '<div class="pm-perf-audience-grid">'+cards.map(x=>'<article><b>'+x[0]+'</b><p>'+x[1]+'</p></article>').join("")+'</div>'+
+ '<h3 class="pm-perf-subtitle">Arquitetura de empacotamento e monetização — hipótese para teste</h3><div class="pm-perf-table-wrap"><table class="pm-perf-table"><thead><tr><th>Pacote</th><th>Job to be done</th><th>Modelo de cobrança</th><th>Entitlement / limites</th></tr></thead><tbody>'+tiers.map(x=>'<tr><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td><td>'+x[2]+'</td><td>'+x[3]+'</td></tr>').join("")+'</tbody></table></div>'+
+ '<div class="pm-perf-callout"><b>Recomendação de pricing:</b> testar assinatura fixa por CNPJ/tenant + franquia transparente de tarefas de valor + pacote adicional pré-pago e, apenas com opt-in, excedente pós-pago com teto de gasto. Não cobrar tokens diretamente da PME; traduzir consumo em unidades de tarefa/crédito compreensíveis. Cobrar somente uma tarefa concluída e elegível à cobrança. Erro, timeout, duplicidade, retry interno e fallback não solicitado não geram dupla cobrança. Não vincular preço à negativação, decisão de crédito ou valor recuperado sem revisão jurídica, regulatória e de incentivos.</div>'+
+ '<h3 class="pm-perf-subtitle">Funil comercial e Revenue Operations</h3><div class="pm-perf-phase-grid">'+[
+ ["Pré-venda","Lead source/UTM, ICP, segmentação por porte/setor, necessidade, consentimento, lead score não discriminatório, qualificação, demonstração e proposta."],
+ ["Conversão","Trial/piloto com escopo, owner, critérios de ativação, contrato, preço, franquia, limites, forma de pagamento e política de cancelamento."],
+ ["Onboarding","Ativar CNPJ, verificar identidade e papéis, conectar fonte autorizada, tutorial, primeira análise e primeira ação de valor com HITL."],
+ ["CS e retenção","Health score, adoção por coorte, uso da franquia, tickets, incidentes, ROI validado e motivos de cancelamento; playbook de recuperação sem dark patterns."],
+ ["Expansão","Attach rate, cross-sell elegível, upgrade voluntário, novo CNPJ/unidade, mais seats, integrações e expansão de franquia com consentimento."],
+ ["Parceiros","Contadores, ERP e canais; contrato de indicação/revenda, split de receita, atribuição, treinamento, auditoria e suporte L1/L2."]
+ ].map((x,i)=>'<article><span>ETAPA 0'+(i+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></article>').join("")+'</div>'+
+ '<h3 class="pm-perf-subtitle">Billing, faturamento e cobrança</h3><div class="pm-perf-gates">'+[
+ ["Entitlements e catálogo","SKU versionado por plano, limites por CNPJ/tenant, seats, feature flags, franquias, validade, upgrade/downgrade e trial."],
+ ["Metering e ledger","Evento de consumo assinado no backend, idempotency key, tenant, SKU, quantidade, timestamp, status, rate card e referência de evidência; ledger imutável e reversões por crédito/estorno."],
+ ["Rating e invoice preview","Agrupar consumo por período; aplicar franquia, pacote, excedente permitido, descontos, impostos/tributos e arredondamentos conforme contrato. Exibir prévia antes do fechamento."],
+ ["Faturamento e pagamento","Conectar ao billing/ERP homologado da Serasa; gerar documento fiscal e cobrança, conciliar Pix/boleto/cartão ou meio contratado; não armazenar dados de cartão."],
+ ["Dunning e inadimplência","Notificação adequada e graduada, grace period, retry com limites, suporte, bloqueio proporcional e política de reativação; não efetuar cobrança duplicada."],
+ ["Disputa e cancelamento","Extrato de uso inteligível, contestação, SLA, crédito/estorno, downgrade/encerramento, exportação e retenção conforme contrato/LGPD."]
+ ].map((x,i)=>'<div><span>'+('0'+(i+1)).slice(-2)+'</span><div><b>'+x[0]+'</b><p>'+x[1]+'</p></div>'+pmPerfStatus("Controle obrigatório","block")+'</div>').join("")+'</div>'+
+ '<div class="pm-perf-callout"><b>Fiscal/contratual:</b> validar emissão de NFS-e, classificação do serviço, tributos, retenção, termos de renovação, reajuste, reembolso e cancelamento com Fiscal/Jurídico. A Receita Federal comunicou em 14/08/2026 obrigatoriedade da NFS-e nacional para ME/EPP do Simples a partir de 01/11/2026 e efeitos de CBS/IBS em 01/01/2027; o emissor e o enquadramento da Serasa precisam de validação própria. <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/agosto/simples-nacional-nfs-e-nacional-sera-obrigatoria-para-me-e-epp-a-partir-de-1o-de-novembro-de-2026/" target="_blank" rel="noopener">Receita Federal · NFS-e nacional</a>.</div>'+
+ '<h3 class="pm-perf-subtitle">Simulador de unit economics — preencher com dados aprovados</h3><p class="small">Não contém preço ou custo real. Insira hipóteses do Financeiro/FinOps; valores não são enviados nem persistidos.</p>'+
+ '<div class="pm-perf-calculator">'+[
+  ["price","Preço mensal por CNPJ (R$)","0"],["accounts","CNPJs ativos pagantes","0"],["llm","Custo IA/LLM por CNPJ/mês (R$)","0"],["data","Dados, API e canais por CNPJ/mês (R$)","0"],["infra","Infra + suporte variável por CNPJ/mês (R$)","0"],["fixed","Opex fixo mensal do produto (R$)","0"],["cac","CAC por novo CNPJ (R$)","0"]
+ ].map(x=>'<label>'+x[1]+'<input type="number" min="0" step="0.01" inputmode="decimal" id="pmPerfUnit_'+x[0]+'" value="'+x[2]+'"></label>').join("")+'</div>'+
+ '<div class="pm-perf-calculator-results" id="pmPerfUnitResults" aria-live="polite"><b>Preencha os campos com dados reais.</b><p>MRR, ARR, margem bruta, contribuição e CAC payback serão calculados localmente.</p></div>'+
+ '<div class="pm-perf-callout"><b>Decisão de preço:</b> medir willingness-to-pay por segmento com pesquisa e experimento; validar valor percebido, elasticidade, attach rate e custo marginal por tarefa. A tabela de planos deve refletir o portfólio completo Serasa e evitar canibalização.</div></section>';
+}
+function pmPerfUnitEconomics(){
+ const get=id=>Math.max(0,Number(document.getElementById("pmPerfUnit_"+id)?.value)||0);
+ const price=get("price"),accounts=get("accounts"),llm=get("llm"),data=get("data"),infra=get("infra"),fixed=get("fixed"),cac=get("cac");
+ const variable=llm+data+infra, mrr=price*accounts, cogs=variable*accounts, gross=mrr-cogs, gm=mrr>0?gross/mrr*100:null, contribution=gross-fixed, contributionPerAccount=accounts?contribution/accounts:0;
+ const payback=contributionPerAccount>0?cac/contributionPerAccount:null;
+ const moneyFmt=n=>pmPerfMoney(n);
+ const result=document.getElementById("pmPerfUnitResults");if(!result)return;
+ result.innerHTML='<div class="pm-perf-result-grid">'+[
+  ["MRR",moneyFmt(mrr)],["ARR run-rate",moneyFmt(mrr*12)],["COGS mensal",moneyFmt(cogs)],["Margem bruta",gm===null?"A medir":gm.toFixed(1).replace(".",",")+"%"],["Contribuição após Opex fixo",moneyFmt(contribution)],["CAC payback",payback===null?"A medir":payback.toFixed(1).replace(".",",")+" meses"]
+ ].map(x=>'<article><small>'+x[0]+'</small><b>'+x[1]+'</b></article>').join("")+'</div><p class="small">COGS considera IA/LLM + dados/APIs/canais + infraestrutura/suporte variável. Contribuição = receita − COGS − Opex fixo. CAC payback usa contribuição por CNPJ e é apenas uma aproximação; incluir margem, impostos, descontos, inadimplência, comissões e coortes antes de decidir preço.</p>';
+}
+function pmPerfOpsAI(){
+ const domains=[
+ ["MLOps · ciclo de modelos","Data/feature lineage; dataset e label versionados; model registry; validação de drift, bias e performance por segmento; shadow/canary; rollback por model ID; champion/challenger e aprovação de domínio."],
+ ["LLMOps · camada de agente","Prompt registry/versionamento; model/provider routing; tool schema e allowlist; RAG/data lineage; eval sets por tarefa/risco; red team; guardrails de entrada/saída; fallback explícito; cache; budgets e rate limits."],
+ ["Observabilidade ponta a ponta","Trace único correlaciona API → agente → modelo → tools → banco → HITL → outcome. Métricas por tenant/plan/feature/model/prompt/version/environment, sem PII em labels de alta cardinalidade."],
+ ["FinOps e chargeback interno","Tokens input/output/cached/reasoning quando disponíveis; tool calls, embeddings, storage, egress, data provider, retries, infra e suporte; preço vigente por modelo e região; alocação por tarefa bem-sucedida e tenant."],
+ ["Qualidade online","Amostragem de traces, annotation humana, groundedness, factualidade, task success, tool success, prompt injection, refusals, overrides e reclamações; revisão de incidentes e atualização do eval set."],
+ ["Governança e privacidade","Minimização, pseudonimização, retenção, criptografia, RBAC, segregação tenant, consentimento/base legal, DPA, fornecedores, transferência internacional, opt-out e RIPD quando aplicável."]
+ ];
+ const alerts=[
+ ["Custo por tarefa acima do budget","Throttle/rotear modelo mais econômico, limitar contexto, cache autorizado, rever prompt e avaliar qualidade antes de trocar modelo."],
+ ["Latência P95/P99 ou erro acima do SLO","Circuit breaker, timeout, retry limitado e idempotente, fallback claramente identificado e status para o cliente."],
+ ["Qualidade / groundedness degradou","Pausar rollout do prompt/modelo, rever traces, fazer replay offline, regressão e aprovação de SMEs."],
+ ["Tenant com consumo fora do perfil","Anomaly detection, rate limit, revisão de abuso/credencial e contato proativo; nunca interromper sem policy e grace period."],
+ ["Falha de metering ou ledger","Fail closed para faturamento variável: registrar em buffer seguro e reconciliation; não emitir cobrança baseada em evento incompleto/duplicado."],
+ ["Incidente de dados ou guardrail HITL","Bloquear função afetada, preservar evidência redigida, acionar Security/Privacy e processo de incident response."]
+ ];
+ return '<section class="pm-perf-section"><div class="pm-perf-section-head"><div><h2>MLOps, LLMOps, observabilidade e FinOps</h2><p class="small">Arquitetura alvo para produção multi-tenant da Serasa Experian. Instrumentação de consumo real ainda requer backend, eventos, data platform e conectores corporativos.</p></div>'+pmPerfStatus("Blueprint de produção","proposal")+'</div>'+
+ '<div class="pm-perf-market-alert"><b>Separar três razões de medir:</b> (1) qualidade/serviço para o cliente; (2) custo e uso por tenant para FinOps; (3) unidades de cobrança para faturamento. Um evento pode alimentar os três, mas suas regras, arredondamentos, retenção e reconciliação não podem ser confundidos.</div>'+
+ '<div class="pm-perf-phase-grid">'+domains.map((x,i)=>'<article><span>DOMÍNIO 0'+(i+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></article>').join("")+'</div>'+
+ '<h3 class="pm-perf-subtitle">Pipeline técnico de dados e billing</h3>'+
+ '<div class="pm-perf-pipeline">'+["API Gateway / Agent Runtime","OpenTelemetry traces + usage events","Event stream / durable queue","Usage ledger imutável + deduplicação","Rating / entitlement / invoice preview","Data warehouse / FinOps / BI","Billing ERP / fiscal / cobrança"].map((x,i)=>'<div><span>'+(i+1)+'</span><b>'+x+'</b></div>').join("")+'</div>'+
+ '<div class="pm-perf-callout"><b>Campos mínimos do evento:</b> event_id, idempotency_key, tenant_id pseudonimizado, contract_id, plan/SKU, feature, operation, request/trace_id, timestamp, status, billable flag/reason, input/output/cached tokens quando retornados, model/provider/version, prompt version, tool name/version, retry count, duration, cost currency/value and pricing table version. Nunca colocar prompt bruto, CNPJ/CPF, nome, e-mail ou conteúdo de recebíveis em labels métricas; evidências detalhadas ficam em repositório restrito, redigido e com retenção.</div>'+
+ '<h3 class="pm-perf-subtitle">Monitoramento e gestão de incidentes</h3><div class="pm-perf-gates">'+alerts.map((x,i)=>'<div><span>'+("0"+(i+1)).slice(-2)+'</span><div><b>'+x[0]+'</b><p>'+x[1]+'</p></div>'+pmPerfStatus("Alerta/runbook","measure")+'</div>').join("")+'</div>'+
+ '<h3 class="pm-perf-subtitle">Métricas operacionais e de qualidade</h3><div class="pm-perf-audience-grid">'+[
+ ["Consumo","Tokens reais e billable, requests, tool calls, retries, cache hit, tokens por tarefa e consumo por CNPJ/tenant."],
+ ["Custo","R$/tarefa concluída, R$/sessão, R$/tenant, custo por modelo/provider, custo de dados, infra, observabilidade e suporte."],
+ ["Performance","P50/P95/P99 end-to-end, time-to-first-token, duração por tool, erro, timeout, throughput e disponibilidade."],
+ ["Qualidade","Task success, groundedness, factualidade, tool selection, override, fallback, reclamação, resposta sem fonte e risco."],
+ ["Financeiro","MRR/ARR, gross/contribution margin, ARPA, CAC payback, churn, GRR/NRR, desconto, crédito/estorno e revenue leakage."],
+ ["Cliente","Ativação, TTV, uso de franquia, renovação, CSAT/NPS/CES, cancelamento, motivo, reativação e expansão."]
+ ].map(x=>'<article><b>'+x[0]+'</b><p>'+x[1]+'</p></article>').join("")+'</div>'+
+ '<h3 class="pm-perf-subtitle">Maturidade e rollout de modelos</h3><ol class="pm-perf-experiment-steps"><li>Offline: datasets de referência, avaliação determinística, SMEs, segurança, custo e qualidade baseline.</li><li>Shadow: executar versão candidata sem afetar recomendação/decisão, comparar outcomes e consumo.</li><li>Canary: pequena coorte interna/PME autorizada com feature flag, budget e rollback.</li><li>Gradual rollout: aumentar grupos somente quando SLO, custo por tarefa e guardrails se mantiverem estáveis.</li><li>Post-release: traces amostrados, revisão humana, monitoramento de drift, feedback, incidentes e retraining/re-prompt sob controle de versão.</li></ol>'+
+ '<p class="small">Referências técnicas: OpenTelemetry GenAI semantic conventions para token usage e duração; MLflow Tracing/Evaluation para traces e avaliação contínua; AWS SaaS Lens para separar consumo por tenant de billing/usage events. Consultar fontes e versões na documentação comercial.</p></section>';
 }
