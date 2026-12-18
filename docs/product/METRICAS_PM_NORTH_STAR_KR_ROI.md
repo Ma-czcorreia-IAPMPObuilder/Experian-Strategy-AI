@@ -17,11 +17,11 @@ A versão atual é uma demonstração funcional de uma carteira sintética com 2
 Esses valores medem a cobertura da amostra, não a adoção ou o resultado comercial.
 
 ## North Star proposta para o piloto
-**Percentual de carteiras elegíveis com pelo menos uma ação aprovada por responsável e resultado conciliado dentro da janela definida.**
+**Percentual de carteiras elegíveis com pelo menos uma ação aprovada por responsável e resultado financeiro real conciliado dentro da janela definida.**
 
 Numerador: carteiras elegíveis que têm ação aprovada e recebimento/resultado conciliado no período.  
 Denominador: carteiras elegíveis analisadas no mesmo período.  
-A métrica só é calculável depois de integrar aprovação auditável e conciliação de recebimentos autorizados.
+A métrica só é calculável depois de integrar aprovação auditável e conciliação de recebimentos autorizados. Resultado simulado ou apenas aprovação no plano não conta no numerador.
 
 ## KRs e guardrails para discovery/piloto
 - Tempo até primeira recomendação e primeiro plano.
@@ -39,6 +39,9 @@ ROI ainda não calculável. Faltam tempo poupado medido, custo-hora, custo real 
 
 ## Guardrails
 Ação externa sem aprovação = zero. Dados pessoais reais na base canônica = zero. Consulta a base privada sem contrato/base legal = zero. Acompanhar reclamações, opt-out, contato indevido, incidentes, edição/rejeição, qualidade do dado e drift.
+
+## Framework integrado
+Consulte docs/management/GESTAO_E_PERFORMANCE_PM_IA_TECH.md para o dicionário integrado de KPIs, fórmulas, owners, cadências, OKRs trimestrais, semáforos, DORA, operação, rollout, Go Live, experimentos e níveis de reporte. A mesma visão está disponível na aba Gestão & Performance da aplicação.
 
 ## Eventos a instrumentar no piloto
 onboarding_completed, first_analysis_completed, tool_call_started, tool_call_succeeded, tool_call_failed, insight_presented, insight_edited, insight_approved, insight_rejected, counterproposal_submitted, human_handoff_created, outcome_reconciled.
