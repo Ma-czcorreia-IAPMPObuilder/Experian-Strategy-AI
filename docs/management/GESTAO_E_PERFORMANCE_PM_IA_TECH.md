@@ -358,3 +358,32 @@ Multi-tenancy, isolamento de dados, SSO/RBAC, persistência central, auditoria a
 - DORA: https://dora.dev/capabilities/
 - NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework
 - ANPD, RIPD: https://www.gov.br/anpd/pt-br/assuntos/assuntos-regulatorios/relatorio-de-impacto-a-protecao-de-dados-pessoais-ripd
+
+
+
+## 16. Comercialização, billing, Revenue Operations e MLOps/LLMOps
+
+A comercialização proposta é B2B2SMB: a Serasa Experian vende/contrata/fatura o produto no seu portfólio PME; o CNPJ/tenant PME é cliente e usuário. X deve ser posicionado como add-on ou bundle integrado ao Serasa Empresas, sujeito a aprovação do Product Line Owner e análise de canibalização. Ver plano detalhado em docs/commercial/GO_TO_MARKET_BILLING_MLOPS_LLMOPS.md.
+
+### Modelo comercial resumido
+- ICP por porte, maturidade financeira, recorrência/volume de recebíveis e capacidade de onboarding.
+- Canais: self-service/in-app, inbound educativo, inside sales, Customer Success e parceiros/embedded aprovados.
+- Oferta: assinatura por CNPJ/mês + franquia de Tarefas Qualificadas X + créditos pré-pagos opcionais; overage pós-pago apenas com opt-in e teto de gasto.
+- A unidade de cobrança é uma tarefa de valor de catálogo, não tokens; somente sucesso verificável e elegibilidade contratual geram consumo faturável.
+- Preços públicos do portfólio Serasa são contexto para evitar sobreposição, não pricing autorizado do X.
+
+### Indicadores adicionais
+- MRR/ARR, ARPA, attach rate, trial-to-paid, win rate, pipeline coverage, CAC, CAC payback, expansion MRR.
+- Logo churn, GRR, NRR, churn voluntário/involuntário, motivos de cancelamento e reativação.
+- Gross margin, contribution margin, cost-to-serve, COGS por tarefa bem-sucedida, custo por tenant.
+- Billing Accuracy, Revenue Leakage, Metering Reconciliation Gap, refund/credit rate, dunning recovery e dispute rate.
+- TQX billable volume, uso de franquia, overage opt-in e consumo próximo do limite.
+
+### Billing controls
+Catálogo e entitlements → metering de eventos no backend → ledger append-only/idempotente → rating por versão de preço → invoice preview → integração fiscal/ERP/PSP homologada → reconciliação consumo/invoice/pagamento. Falha de metering/ledger bloqueia cobrança variável; correções são lançamentos compensatórios auditáveis. Cancelamento diferencia churn voluntário, involuntário, downgrade e pausa, com data efetiva, exportação, retenção/apagamento e política sem dark patterns.
+
+### MLOps/LLMOps controls
+Model/prompt/dataset registry; lineage; eval set; shadow/canary/rollback; drift, fairness e performance; tool allowlist/schema/version; tracing fim-a-fim; input/output/cached/reasoning token usage quando retornados; latency/errors/retries; custo por sessão/tenant/tarefa; guardrails de prompt injection, PII/DLP e budgets; revisão humana e feedback controlado.
+
+**Limite do protótipo:** a nova aba Comercial & Billing é blueprint e simulador local de unit economics. Ainda não existe captura de consumo multi-tenant, usage ledger, invoice, gateway/ERP/PSP, cobrança ou cancelamento real. Não habilitar faturamento a cliente a partir do frontend demonstrativo. Requer gates Financeiro, Pricing, Fiscal/Jurídico, Security/Privacy, Billing Ops e Technology.
+
